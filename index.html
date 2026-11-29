@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Hofstein Speaker Site</title>
+<meta name="description" content="Personal finance seminars where the audience picks the topics. For cruise lines, K-12 schools, colleges, and trade shows. Nothing is sold from the stage.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daniel Hofstein, personal finance speaker">
+<meta property="og:description" content="Personal finance seminars where the audience picks the topics. For cruise lines, K-12 schools, colleges, and trade shows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700&amp;family=Libre+Franklin:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: a quiet, left-aligned document in banknote inks. The numbered board is the one loud thing. */
+  --paper: #F2F4EE;
+  --surface: #FFFFFF;
+  --ink: #15231C;
+  --muted: #55645B;
+  --rule: #C9D1C6;
+  --own: #1F6B4F;
+  --time: #235A8C;
+  --nerve: #8C2F3D;
+  --rules: #8A5A0B;
+  --on-tile: #FFFFFF;
+  --display: "Besley", Rockwell, "Clarendon", Georgia, serif;
+  --body: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #101813;
+    --surface: #18221C;
+    --ink: #E7ECE4;
+    --muted: #A3AFA6;
+    --rule: #2F3D35;
+    --own: #6CC5A0;
+    --time: #86B7E6;
+    --nerve: #E896A2;
+    --rules: #E0B25A;
+    --on-tile: #101813;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #101813;
+  --surface: #18221C;
+  --ink: #E7ECE4;
+  --muted: #A3AFA6;
+  --rule: #2F3D35;
+  --own: #6CC5A0;
+  --time: #86B7E6;
+  --nerve: #E896A2;
+  --rules: #E0B25A;
+  --on-tile: #101813;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+img, svg { max-width: 100%; }
+.wrap { max-width: 68rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+  margin: 0;
+}
+h1 { font-size: clamp(2rem, 6.4vw, 3.375rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.5rem, 3.8vw, 2.125rem); }
+h3 { font-size: 1.1875rem; line-height: 1.25; }
+p { margin: 0; max-width: 62ch; }
+ul, ol, dl, dd { margin: 0; padding: 0; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--time); outline-offset: 3px; border-radius: 2px; }
+.lead { font-size: 1.125rem; }
+.muted { color: var(--muted); }
+.stack { display: grid; gap: 1rem; align-content: start; }
+.stack-lg { display: grid; gap: 1.75rem; align-content: start; }
+
+.skip {
+  position: absolute; left: 0.75rem; top: -4rem;
+  background: var(--ink); color: var(--paper);
+  padding: 0.625rem 1rem; border-radius: 6px; font-weight: 600; z-index: 10;
+}
+.skip:focus { top: 0.75rem; }
+
+/* Header */
+.site-head { border-bottom: 1px solid var(--rule); }
+.site-head .wrap {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 0.25rem 1rem; padding-block: 0.875rem;
+}
+.brand { display: grid; text-decoration: none; flex: 1 1 0; min-width: 0; }
+.brand-name { font-family: var(--display); font-weight: 700; font-size: 1.3125rem; line-height: 1.15; }
+.brand-what { font-size: 0.8125rem; color: var(--muted); }
+.site-nav { order: 3; width: 100%; }
+.site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
+.site-nav a {
+  display: inline-block; padding: 0.5rem 0 0.375rem;
+  font-size: 0.875rem; font-weight: 500; text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.site-nav a:hover { border-bottom-color: var(--rule); }
+.site-nav a[aria-current="page"] { border-bottom-color: var(--ink); }
+@media (min-width: 62rem) {
+  .site-nav { order: 0; width: auto; }
+  .site-nav ul { gap: 0 1.125rem; }
+  .site-nav a { font-size: 0.9375rem; }
+  .site-head .wrap { gap: 0.25rem 1.5rem; }
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  background: var(--ink); color: var(--paper);
+  border: 2px solid var(--ink); border-radius: 6px;
+  padding: 0.6875rem 1.25rem;
+  font: inherit; font-weight: 600; line-height: 1.3;
+  text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: transparent; color: var(--ink); }
+.btn-small { padding: 0.4375rem 0.9375rem; font-size: 0.9375rem; }
+.btn-quiet { background: transparent; color: var(--ink); }
+.btn-quiet:hover { background: var(--ink); color: var(--paper); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.textlink { font-weight: 600; }
+
+/* Page shells */
+.js [data-page] { display: none; }
+.js [data-page].is-active { display: block; }
+[data-page] > .band:first-child { padding-top: 2.5rem; }
+.band { padding-block: 2.5rem; }
+.band + .band { border-top: 1px solid var(--rule); }
+.page-head { display: grid; gap: 1.125rem; }
+.cols { display: grid; gap: 2rem; }
+@media (min-width: 56rem) {
+  .band { padding-block: 3.5rem; }
+  [data-page] > .band:first-child { padding-top: 3.5rem; }
+  .cols-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; }
+  .cols-main { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3.5rem; }
+}
+
+/* Home hero */
+.hero { display: grid; gap: 2.25rem; }
+@media (min-width: 62rem) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 4rem; align-items: start; }
+}
+
+/* Three doors */
+.doors { list-style: none; display: grid; border-top: 2px solid var(--ink); }
+.doors a {
+  display: grid; gap: 0.25rem;
+  padding: 0.9375rem 0.25rem; text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+.doors a:hover { background: var(--surface); }
+.door-name { font-family: var(--display); font-weight: 700; font-size: 1.25rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.door-what { color: var(--muted); font-size: 0.9375rem; }
+
+/* The board */
+.board-box { display: grid; gap: 0.875rem; }
+.board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.tile {
+  aspect-ratio: 1 / 1; min-height: 2.75rem;
+  border: 0; border-radius: 4px; padding: 0;
+  background: var(--tile); color: var(--on-tile);
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(1rem, 4.4vw, 1.3125rem);
+  font-variant-numeric: lining-nums;
+  cursor: pointer;
+}
+.tile:hover { filter: brightness(1.12); }
+.tile[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
+.k-own { --tile: var(--own); }
+.k-time { --tile: var(--time); }
+.k-nerve { --tile: var(--nerve); }
+.k-rules { --tile: var(--rules); }
+.pick {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 8px;
+  padding: 1rem 1.125rem;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.125rem 1rem; align-items: start;
+  min-height: 8.5rem;
+}
+.pick-num {
+  grid-row: span 3;
+  font-family: var(--display); font-weight: 700; font-size: 2.75rem; line-height: 1;
+  color: var(--tile); min-width: 2ch;
+}
+.pick-kind { font-size: 0.8125rem; font-weight: 600; color: var(--tile); }
+.pick-tease { color: var(--muted); font-size: 0.9375rem; }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.8125rem; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 0.375rem; }
+.swatch { width: 0.75rem; height: 0.75rem; border-radius: 2px; background: var(--tile); }
+
+/* Lists */
+.do-list { list-style: none; display: grid; gap: 0.875rem; }
+.do-list li { display: grid; gap: 0.125rem; padding-left: 1rem; border-left: 3px solid var(--rule); }
+.do-list strong { font-weight: 600; }
+.do-list span { color: var(--muted); font-size: 0.9375rem; }
+.steps { list-style: none; counter-reset: step; display: grid; gap: 1.125rem; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0 0.5rem; }
+.steps li::before {
+  content: counter(step);
+  font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.2;
+  grid-row: span 2;
+}
+.steps strong { font-weight: 600; }
+.steps span { color: var(--muted); font-size: 0.9375rem; }
+.plain { list-style: none; display: grid; gap: 0.5rem; }
+.plain li { padding-left: 1.125rem; position: relative; }
+.plain li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 0.5rem; height: 2px; background: var(--ink); }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips li { border: 1px solid var(--ink); border-radius: 999px; padding: 0.25rem 0.75rem; font-size: 0.9375rem; font-weight: 500; }
+
+/* Talk menu */
+.talks { list-style: none; display: grid; border-top: 2px solid var(--ink); }
+.talks li { display: grid; gap: 0.25rem; padding: 0.9375rem 0; border-bottom: 1px solid var(--rule); }
+.talks h3 { font-size: 1.125rem; }
+.talks p { color: var(--muted); font-size: 0.9375rem; }
+
+/* Term sheets */
+.sheet { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); }
+.sheet th, .sheet td { display: block; text-align: left; vertical-align: top; }
+.sheet th { font-weight: 600; font-size: 0.875rem; padding: 0.75rem 0 0; color: var(--muted); }
+.sheet td { padding: 0.125rem 0 0.75rem; border-bottom: 1px solid var(--rule); }
+@media (min-width: 40rem) {
+  .sheet th, .sheet td { display: table-cell; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); font-size: 1rem; }
+  .sheet th { width: 11rem; padding-right: 1.5rem; }
+}
+
+/* Outcomes table */
+.outcomes { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); }
+.outcomes caption { text-align: left; color: var(--muted); padding-bottom: 0.5rem; }
+.outcomes th, .outcomes td { display: block; text-align: left; vertical-align: top; }
+.outcomes th { font-family: var(--display); font-weight: 700; font-size: 1.125rem; padding: 0.875rem 0 0; }
+.outcomes td { padding: 0.25rem 0 0.875rem; border-bottom: 1px solid var(--rule); }
+@media (min-width: 40rem) {
+  .outcomes th, .outcomes td { display: table-cell; padding: 0.875rem 0; border-bottom: 1px solid var(--rule); }
+  .outcomes th { width: 9rem; }
+}
+
+/* FAQ */
+.faq { display: grid; gap: 1.25rem; }
+.faq dt { font-weight: 600; }
+.faq dd { color: var(--muted); max-width: 62ch; margin-top: 0.25rem; }
+
+/* Call band */
+.call { background: var(--surface); border-block: 1px solid var(--rule); padding-block: 2.25rem; }
+.band + .call, .call + .band { border-top: 0; }
+.call .wrap { display: grid; gap: 1rem; justify-items: start; }
+
+/* Placeholders: every one is labeled so nothing reads as real proof */
+.slot {
+  border: 2px dashed var(--muted); border-radius: 8px;
+  padding: 1.125rem; display: grid; gap: 0.25rem; align-content: center;
+  color: var(--muted); font-size: 0.9375rem; min-height: 7rem;
+}
+.slot strong { color: var(--ink); font-weight: 600; }
+.slot-tall { min-height: 15rem; }
+.slot-wide { aspect-ratio: 16 / 9; min-height: 0; max-width: 44rem; }
+.slots { display: grid; gap: 1rem; }
+@media (min-width: 48rem) { .slots-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Facts */
+.facts { list-style: none; display: grid; border-top: 2px solid var(--ink); }
+.facts li { padding: 0.6875rem 0; border-bottom: 1px solid var(--rule); }
+
+/* Form */
+.form { display: grid; gap: 1rem; }
+.field { display: grid; gap: 0.3125rem; }
+.field label { font-weight: 600; font-size: 0.9375rem; }
+.field input, .field select {
+  font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--muted); border-radius: 6px; padding: 0.625rem 0.75rem; width: 100%;
+}
+.field-row { display: grid; gap: 1rem; }
+@media (min-width: 30rem) { .field-row { grid-template-columns: 1fr 1fr; } }
+.result { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.125rem; display: grid; gap: 0.75rem; }
+.result pre { margin: 0; white-space: pre-wrap; font: inherit; font-size: 0.9375rem; color: var(--muted); }
+[hidden] { display: none !important; }
+
+/* Footer */
+.site-foot { border-top: 2px solid var(--ink); padding-block: 2rem 2.5rem; font-size: 0.9375rem; }
+.site-foot .wrap { display: grid; gap: 1rem; }
+.foot-nav { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.125rem; }
+.foot-nav a { display: inline-block; padding: 0.25rem 0; }
+
+/* Documents each buyer handles: a daily program, a session plan, a note home, a listing, and a report */
+h4 { font-family: var(--display); font-weight: 700; font-size: 1.0625rem; line-height: 1.25; text-wrap: balance; margin: 0; }
+html:not(.js) .js-only { display: none; }
+.doc {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 8px;
+  padding: 1.125rem; display: grid; gap: 1rem; align-content: start;
+}
+@media (min-width: 40rem) { .doc { padding: 1.5rem; } }
+.doc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
+.doc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.doc-note { color: var(--muted); font-size: 0.875rem; }
+.paste { margin: 0; white-space: pre-wrap; max-width: 62ch; }
+.paste-title { font-family: var(--display); font-weight: 700; font-size: 1.1875rem; line-height: 1.25; }
+.note { border-left: 3px solid var(--ink); padding: 0.125rem 0 0.125rem 1rem; }
+
+.seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.seg button {
+  font: inherit; font-weight: 600; font-size: 0.9375rem; line-height: 1.3;
+  background: transparent; color: var(--ink);
+  border: 0; border-right: 1px solid var(--ink);
+  padding: 0.4375rem 0.875rem; min-width: 2.75rem; min-height: 2.5rem; cursor: pointer;
+}
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button:focus-visible { outline-offset: -4px; }
+
+.program { list-style: none; display: grid; border-top: 2px solid var(--ink); }
+.program li { display: grid; gap: 0.25rem 1.25rem; padding: 0.9375rem 0; border-bottom: 1px solid var(--rule); }
+.program .when { font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.program p { color: var(--muted); font-size: 0.9375rem; margin-top: 0.25rem; }
+@media (min-width: 40rem) {
+  .program li { grid-template-columns: 6rem minmax(0, 1fr); }
+  .program .when { padding-top: 0.125rem; }
+}
+
+.agenda { list-style: none; display: grid; border-top: 2px solid var(--ink); }
+.agenda li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0 0.75rem; padding: 0.625rem 0; border-bottom: 1px solid var(--rule); }
+.agenda .t { font-weight: 600; font-variant-numeric: tabular-nums; }
+.agenda strong { display: block; font-weight: 600; }
+.agenda .d { color: var(--muted); font-size: 0.9375rem; }
+
+.nolist { list-style: none; display: grid; border-top: 2px solid var(--ink); }
+.nolist li { padding: 0.6875rem 0; border-bottom: 1px solid var(--rule); }
+.nolist strong { font-weight: 600; }
+@media (min-width: 48rem) { .nolist { grid-template-columns: 1fr 1fr; column-gap: 3.5rem; } }
+
+.fits { list-style: none; display: grid; border-top: 2px solid var(--ink); }
+.fits li { display: grid; gap: 0.25rem; align-content: start; padding: 0.9375rem 0; border-bottom: 1px solid var(--rule); }
+.fits h3 { font-size: 1.0625rem; }
+.fits p { color: var(--muted); font-size: 0.9375rem; }
+@media (min-width: 48rem) { .fits { grid-template-columns: 1fr 1fr; column-gap: 3.5rem; } }
+
+.crosswalk { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); }
+.crosswalk th, .crosswalk td { text-align: left; vertical-align: top; padding: 0.625rem 1rem 0.625rem 0; border-bottom: 1px solid var(--rule); }
+.crosswalk thead th { font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.crosswalk tbody th { font-weight: 600; }
+.crosswalk td:last-child, .crosswalk th:last-child { padding-right: 0; white-space: nowrap; }
+@media (max-width: 39.99rem) {
+  .crosswalk thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .crosswalk tr { display: grid; gap: 0.125rem; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+  .crosswalk th, .crosswalk td { display: block; padding: 0; border: 0; }
+  .crosswalk td::before { content: attr(data-label) ": "; font-weight: 600; font-size: 0.875rem; color: var(--muted); }
+}
+
+.report { display: grid; border-top: 2px solid var(--ink); }
+.report div { display: grid; gap: 0.125rem 1rem; padding: 0.625rem 0; border-bottom: 1px solid var(--rule); }
+.report dt { font-weight: 600; font-size: 0.875rem; color: var(--muted); }
+@media (min-width: 40rem) { .report div { grid-template-columns: 10.5rem minmax(0, 1fr); } }
+.blank { display: inline-block; width: 2.75rem; border-bottom: 1px solid var(--muted); }
+
+.video { aspect-ratio: 16 / 9; max-width: 44rem; }
+@media (min-width: 56rem) { .stick { position: sticky; top: 1.5rem; align-self: start; } }
+.video iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 8px; }
+
+/* Header with six links: short labels on phones, full labels once the row has room */
+.site-nav a { position: relative; }
+.nav-short { display: none; }
+@media (max-width: 61.99rem) {
+  .nav-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nav-short { display: inline; }
+}
+@media (max-width: 23.5rem) {
+  .site-nav ul { gap: 0 0.5rem; }
+  .site-nav a { font-size: 0.8125rem; }
+}
+
+/* The book */
+cite { font-style: italic; }
+.book-hero { display: grid; gap: 2rem; align-items: start; }
+@media (min-width: 48rem) { .book-hero { grid-template-columns: 16rem minmax(0, 1fr); gap: 3.5rem; } }
+.portrait { display: block; width: 100%; max-width: 22rem; height: auto; border-radius: 8px; }
+/* Quotes: the organizer leads at full width, attendees follow in two columns */
+.quotes { display: grid; border-top: 2px solid var(--ink); }
+.quote { margin: 0; padding: 1.125rem 0; border-bottom: 1px solid var(--rule); display: grid; gap: 0.625rem; align-content: start; }
+.quote blockquote { margin: 0; }
+.quote blockquote p { font-family: var(--display); font-weight: 500; font-size: 1.0625rem; line-height: 1.45; max-width: 34rem; }
+.quote figcaption { font-size: 0.875rem; color: var(--muted); }
+.quote figcaption strong { display: block; color: var(--ink); font-weight: 600; }
+.quote-lead { padding-block: 1.5rem; }
+.quote-lead blockquote p { font-size: 1.3125rem; line-height: 1.35; max-width: 46rem; }
+.quotes .slot { margin-block: 1rem; align-self: center; }
+@media (min-width: 48rem) {
+  .quotes { grid-template-columns: 1fr 1fr; column-gap: 3.5rem; }
+  .quote-lead { grid-column: 1 / -1; }
+  .quotes > .quote:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .quote-lead blockquote p { font-size: 1.625rem; }
+}
+.cover { display: block; width: 100%; max-width: 16rem; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule), 0 10px 24px -12px rgba(0, 0, 0, 0.45); }
+.book-card {
+  display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; align-items: center;
+  padding: 0.875rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px;
+  text-decoration: none;
+}
+.book-card:hover { border-color: var(--ink); }
+.book-card img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.book-card strong { display: block; font-family: var(--display); font-weight: 700; font-size: 1.0625rem; line-height: 1.25; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.book-card .what { display: block; color: var(--muted); font-size: 0.9375rem; margin-top: 0.25rem; }
+.cols > .doc { align-self: start; }
+@media (min-width: 48rem) { .fits.fits-1 { grid-template-columns: 1fr; } }
+.shelf { list-style: none; display: grid; border-top: 2px solid var(--ink); }
+.shelf li { display: grid; gap: 0.25rem; padding: 0.9375rem 0; border-bottom: 1px solid var(--rule); }
+.shelf h3 { font-size: 1.0625rem; }
+.shelf p { color: var(--muted); font-size: 0.9375rem; max-width: 62ch; }
+.shelf .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile { transition: filter 120ms ease; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip-link">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#home">
+      <span class="brand-name">Daniel Hofstein</span>
+      <span class="brand-what">Personal finance speaker, Las Vegas</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#cruise" data-nav="cruise"><span class="nav-long">Cruise lines</span><span class="nav-short" aria-hidden="true">Cruise</span></a></li>
+        <li><a href="#schools" data-nav="schools"><span class="nav-long">K-12 schools</span><span class="nav-short" aria-hidden="true">K-12</span></a></li>
+        <li><a href="#colleges" data-nav="colleges">Colleges</a></li>
+        <li><a href="#trade-shows" data-nav="trade-shows">Trade shows</a></li>
+        <li><a href="#talks" data-nav="talks">Talks</a></li>
+        <li><a href="#about" data-nav="about">About</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-small" href="#book">Book a call</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============================== HOME ============================== -->
+<section data-page="home" class="is-active" aria-labelledby="home-h">
+  <div class="band">
+    <div class="wrap hero">
+      <div class="stack-lg">
+        <div class="page-head">
+          <h1 id="home-h" tabindex="-1">The personal finance seminar where the audience picks the topics.</h1>
+          <p class="lead">A board of numbered frameworks, a countdown clock, and a bell. The room calls a number, plays a short game, and leaves with one idea it can use on Monday. There is no sales pitch.</p>
+          <div class="actions">
+            <a class="btn" href="#book">Book a call</a>
+            <a class="textlink" href="#talks">See the talks</a>
+          </div>
+        </div>
+        <div class="stack">
+          <h2 id="doors-h">Who are you booking for?</h2>
+          <ul class="doors" aria-labelledby="doors-h">
+            <li><a href="#cruise"><span class="door-name">Cruise lines</span><span class="door-what">Special-interest enrichment for sea days. Three to six 45-minute talks, and no sales pitch.</span></a></li>
+            <li><a href="#schools"><span class="door-name">K-12 schools</span><span class="door-what">Financial literacy that holds a gym full of eighth graders. Grade-band sessions built on the standards, with nothing sold, ever.</span></a></li>
+            <li><a href="#colleges"><span class="door-name">Colleges</span><span class="door-what">First paychecks, student loans, 401(k)s, and options apps, with takeaways you can measure.</span></a></li>
+            <li><a href="#trade-shows"><span class="door-name">Trade shows, associations, and employers</span><span class="door-what">Keynotes, breakouts, and 15-minute sessions on the show floor. No pitch, and no flight to pay for in Las Vegas.</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="board-box" aria-labelledby="board-h">
+        <h2 id="board-h">Pick a number.</h2>
+        <p class="muted">This is the board. In the room, the audience shouts a number and that decides the next few minutes. Go ahead.</p>
+        <div class="board" id="board" role="group" aria-label="Tonight's board of 30 frameworks"></div>
+        <div class="pick k-time" id="pick" aria-live="polite">
+          <div class="pick-num" id="pick-num">72</div>
+          <div class="pick-kind" id="pick-kind">Time</div>
+          <h3 id="pick-title">The Rule of 72</h3>
+          <p class="pick-tease" id="pick-tease">Divide 72 by an interest rate and you get the years it takes money to double. For you, or against you.</p>
+        </div>
+        <ul class="legend" aria-label="What the four colors mean">
+          <li class="k-own"><span class="swatch"></span>Own: what to buy</li>
+          <li class="k-time"><span class="swatch"></span>Time: how money grows</li>
+          <li class="k-nerve"><span class="swatch"></span>Nerve: your own brain</li>
+          <li class="k-rules"><span class="swatch"></span>Rules: your system</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack-lg">
+        <h2>How an hour works</h2>
+        <ol class="steps">
+          <li><strong>The bell.</strong><span>A volunteer rings the opening bell, and a 45-minute clock starts where everyone can see it.</span></li>
+          <li><strong>The board.</strong><span>Thirty numbered frameworks. The room picks one by shout, by vote, or by question slip.</span></li>
+          <li><strong>The game.</strong><span>Every number is a short game with one idea attached. People guess, vote, stand up, and bid on a $20 bill.</span></li>
+          <li><strong>Encore or next.</strong><span>The room decides whether to go deeper or move on, so no two sessions are the same.</span></li>
+          <li><strong>The bell, again.</strong><span>When the clock hits zero, I stop. Mid-sentence, if necessary.</span></li>
+        </ol>
+      </div>
+      <div class="stack-lg">
+        <div class="stack">
+          <h2>What never happens</h2>
+          <p>A product pitch. No funds, no insurance, no accounts to open, and no sign-up sheet at the back of the room.</p>
+          <p>No stock tips either. Nobody should take those from a stranger with a microphone, and that includes me.</p>
+          <p>I did write a book. It is never pitched from the stage, and whether it is at your event is your call.</p>
+        </div>
+        <div class="stack">
+          <h2>What people leave able to do</h2>
+          <ul class="plain">
+            <li>Use the Rule of 72 on any interest rate</li>
+            <li>Find the fees they are paying</li>
+            <li>Explain why owning the whole market beats picking</li>
+            <li>Spot the four signs of a scam</li>
+            <li>Name one change to make on Monday</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-main">
+      <div class="stack">
+        <h2>About Daniel</h2>
+        <p>I train analysts at investment banks, private equity firms, and consulting firms. That means I explain money for a living to people who are paid to already understand it.</p>
+        <ul class="facts">
+          <li>More than five years training analysts in accounting, modeling, valuation, M&amp;A, and LBOs</li>
+          <li>Former investment banker in real estate, gaming, and lodging, with an MBA from Emory</li>
+          <li>Published author, with a second book in progress</li>
+          <li>Former blackjack dealer and pit boss on the Las Vegas Strip</li>
+          <li>Inventor of two casino games. One won best table game at an industry trade show</li>
+        </ul>
+        <p><a class="textlink" href="#about">Read the full story</a></p>
+      </div>
+      <div class="slots">
+        <img class="portrait" src="assets/daniel-hofstein.jpg" width="800" height="1000" alt="Daniel Hofstein" loading="lazy" decoding="async">
+        <a class="book-card" href="#13th-grade">
+          <img src="assets/13th-grade-cover-thumb.jpg" width="240" height="384" alt="Cover of 13th Grade: Real World 101" loading="lazy" decoding="async">
+          <span><strong>13th Grade: Real World 101</strong><span class="what">What every high school student should have been taught.</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap stack-lg">
+      <h2 data-video-heading="See it and hear about it">Hear about it</h2>
+      <div class="slot slot-wide" role="img" aria-label="Placeholder for a video clip" data-video-slot hidden>
+        <strong>Placeholder: video clip, 60 to 90 seconds</strong>
+        <span>A clip from a live session goes here.</span>
+      </div>
+      <div class="quotes">
+        <figure class="quote quote-lead">
+          <blockquote><p>“Of all the speakers we’ve brought in, I’ve never had so many attendees personally thank me for booking someone. We’ve already asked him to come back.”</p></blockquote>
+          <figcaption><strong>Ariel Barrett</strong><span>Organizer. Booked Daniel for her group’s online sessions, 2026.</span></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote><p>“In one hour, I learned more about money than I did in four years of college. I only wish someone had taught me this 20 years ago.”</p></blockquote>
+          <figcaption><strong>Kevin Pacpaco</strong><span>Attendee, online sessions organized by Ariel Barrett, 2026</span></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote><p>“I never thought finance could be this much fun. I came because I thought I should learn something, and I stayed because I genuinely didn’t want it to end.”</p></blockquote>
+          <figcaption><strong>Sam Gensburg</strong><span>Attendee, online sessions organized by Ariel Barrett, 2026</span></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote><p>“Somehow, the person who knew nothing about finance and the person who worked in finance for 30 years both walked away having learned something new.”</p></blockquote>
+          <figcaption><strong>Scott Hollander</strong><span>Attendee, online sessions organized by Ariel Barrett, 2026</span></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote><p>“Of everything I experienced this week, the finance seminar was the one I kept talking about. Believe me, nobody was more surprised by that than I was.”</p></blockquote>
+          <figcaption><strong>Kirsten Larsen</strong><span>Attendee, online sessions organized by Ariel Barrett, 2026</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="call">
+    <div class="wrap">
+      <h2>Tell me about the room.</h2>
+      <p>Give me the audience, the date, and the size of the room. I&rsquo;ll tell you which version fits and what it needs.</p>
+      <a class="btn" href="#book">Book a call</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CRUISE LINES ============================== -->
+<section data-page="cruise" aria-labelledby="cruise-h">
+  <div class="band">
+    <div class="wrap page-head">
+      <h1 id="cruise-h" tabindex="-1">Sea-day talks guests come back for.</h1>
+      <p class="lead">A special-interest enrichment series about money, luck, and risk, from a former Las Vegas pit boss who now trains analysts at investment banks. Each talk runs 45 minutes, ends on the bell, and comes with no sales pitch.</p>
+      <div class="actions">
+        <a class="btn" href="#book">Book a call</a>
+        <a class="textlink sheet-link" href="sheets/daniel-hofstein-cruise-lines.pdf" data-sheet="daniel-hofstein-cruise-lines.pdf">One-page speaker sheet (PDF)</a>
+      </div>
+      <p class="muted sheet-note" hidden></p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap stack-lg">
+      <div class="stack">
+        <h2>Build the series</h2>
+        <p>Pick the number of sea days you need to fill. Every talk stands alone and uses a different board, so guests who come to all of them never see a repeat.</p>
+      </div>
+      <div class="doc">
+        <div class="doc-head">
+          <h3>The lineup for <span id="series-count">six</span> sea days</h3>
+          <div class="seg js-only" role="group" aria-label="Number of sea days" id="series-seg">
+            <button type="button" data-days="3" aria-pressed="false">3</button>
+            <button type="button" data-days="4" aria-pressed="false">4</button>
+            <button type="button" data-days="5" aria-pressed="false">5</button>
+            <button type="button" data-days="6" aria-pressed="true">6</button>
+          </div>
+        </div>
+        <ol class="program" id="series-list">
+          <li data-talk="trouble"><span class="when">Sea day 1</span><div><h4>You Only Know Enough to Get in Trouble</h4><p>Three money questions that sound easier than they are, answered by the whole room at once. Then the audience picks numbers off a board and decides what the rest of the talk covers.</p></div></li>
+          <li data-talk="cards"><span class="when">Sea day 2</span><div><h4>Learn to Count Cards in Five Minutes or Less</h4><p>A former Las Vegas pit boss teaches the whole room to count cards, out loud, with one deck. Then he explains why it is a terrible way to get rich, and what a real edge looks like.</p></div></li>
+          <li data-talk="four"><span class="when">Sea day 3</span><div><h4>The Four Percent</h4><p>Twenty-five sealed envelopes, and the reason most stocks have done worse than Treasury bills. A talk about why picking winners is harder than it looks.</p></div></li>
+          <li data-talk="penny"><span class="when">Sea day 4</span><div><h4>The Penny, the Moon, and the Ten Best Days</h4><p>Fold a sheet of paper 42 times and guess how thick it gets. Most guesses are off by a few hundred thousand miles. Compound growth, explained with a sheet of paper and a calendar.</p></div></li>
+          <li data-talk="luck"><span class="when">Sea day 5</span><div><h4>The Luckiest Person in the Room</h4><p>Everyone stands. A coin is flipped until one guest is left, and that guest explains their strategy. A talk about telling skill from luck.</p></div></li>
+          <li data-talk="decide"><span class="when">Sea day 6</span><div><h4>Decide Once</h4><p>The natural last talk of a series. A money system that runs without you: automatic saving, a simple mix, and one checkup a year.</p></div></li>
+        </ol>
+        <div class="doc-foot js-only">
+          <button class="btn btn-quiet btn-small" type="button" id="series-copy">Copy this lineup</button>
+          <span class="doc-note" id="series-status" role="status"></span>
+        </div>
+        <p class="doc-note">The descriptions are written for the daily program. Every talk is 45 minutes.</p>
+      </div>
+      <p>A missed port turns into a sea day? Every talk uses a different board, so there is always one more ready.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack-lg">
+        <h2>What guests do, not just hear</h2>
+        <ul class="do-list">
+          <li><strong>Pick the topic.</strong><span>Guests choose from a board of numbered frameworks, so every talk follows the room.</span></li>
+          <li><strong>Learn to count cards in five minutes or less.</strong><span>Then find out why it is a terrible retirement plan.</span></li>
+          <li><strong>Guess the pennies in the jar.</strong><span>The crowd&rsquo;s guess beats almost everyone in it, which turns out to explain the stock market.</span></li>
+          <li><strong>Play the coin-flip game.</strong><span>Everyone stands. One person is left. That person explains their strategy.</span></li>
+          <li><strong>Vote encore or next.</strong><span>After every topic, the room decides whether to go deeper or move on.</span></li>
+          <li><strong>Come back tomorrow.</strong><span>Finished topics stay crossed off on a board that lasts the whole voyage.</span></li>
+        </ul>
+      </div>
+      <div class="stack-lg">
+        <div class="stack">
+          <h2>The Vegas story</h2>
+          <p>I started on the casino floor. I dealt blackjack on the Las Vegas Strip, ran a pit, and invented two casino games. One of them won best table game at an industry trade show.</p>
+          <p>Then I went into investment banking, earned an MBA at Emory, and spent more than five years training analysts at investment banks, private equity firms, and consulting firms.</p>
+          <p>Guests get the stories from both careers, and one talk where the whole room learns to count cards.</p>
+        </div>
+        <div class="doc">
+          <div class="doc-head"><h3>Bio for the daily program</h3></div>
+          <p class="paste" id="bio-cruise">Daniel Hofstein dealt blackjack and ran a pit on the Las Vegas Strip, then invented two casino games. One won best table game at an industry trade show. He went on to investment banking, earned an MBA at Emory, and has spent more than five years training analysts at investment banks, private equity firms, and consulting firms. He is a published author.</p>
+          <div class="doc-foot js-only">
+            <button class="btn btn-quiet btn-small" type="button" data-copy="bio-cruise">Copy bio</button>
+            <span class="doc-note" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" data-video-band hidden>
+    <div class="wrap stack-lg">
+      <h2>See a talk before you book one</h2>
+      <div class="slot slot-wide" role="img" aria-label="Placeholder for a video clip" data-video-slot hidden>
+        <strong>Placeholder: video clip, 60 to 90 seconds</strong>
+        <span>A clip of a live talk, in front of an audience, goes here.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="call">
+    <div class="wrap">
+      <h2>Planning a season?</h2>
+      <p>Tell me the ship, the itinerary, and how many sea days you need to fill.</p>
+      <a class="btn" href="#book">Book a call</a>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack-lg">
+        <div class="stack">
+          <h2>The run sheet</h2>
+          <p class="muted">Formats, logistics, and AV.</p>
+        </div>
+        <table class="sheet">
+          <tbody>
+            <tr><th scope="row">Length</th><td>45 minutes per talk. The closing bell is part of the act, so it ends on time.</td></tr>
+            <tr><th scope="row">Series</th><td>Three to six talks, one per sea day. Single talks work too.</td></tr>
+            <tr><th scope="row">Spare talk</th><td>Ready if a port is missed.</td></tr>
+            <tr><th scope="row">Room</th><td>Theater or lounge, from a few dozen guests to a full house.</td></tr>
+            <tr><th scope="row">On screen</th><td>The board, the countdown clock, and slides you can read from the back row.</td></tr>
+            <tr><th scope="row">Selling</th><td>None from the stage. Nothing is promoted, and no guest details are collected.</td></tr>
+            <tr><th scope="row">Books</th><td>Only where your line allows it, through your shop or a signing you schedule.</td></tr>
+            <tr><th scope="row">Guest phones</th><td>Not needed. Everything runs on paper, hands, and voices.</td></tr>
+            <tr><th scope="row">Ship wifi</th><td>Not needed.</td></tr>
+            <tr><th scope="row">AV</th><td>One screen with HDMI, one handheld or headset microphone, and a small table.</td></tr>
+            <tr><th scope="row">I bring</th><td>Laptop, clicker, adapters, backups, and every prop.</td></tr>
+            <tr><th scope="row">Setup</th><td>15 minutes before the start time.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stack-lg">
+        <h2>Questions agencies and cruise directors ask</h2>
+        <dl class="faq">
+          <div><dt>Will you sell anything to our guests?</dt><dd>Not from the stage, and never a financial product. No sign-up sheets, and no contact details collected. I have written a book. If your line allows a signing or stocks it in the shop, good. If not, it stays in my cabin.</dd></div>
+          <div><dt>Is a finance talk right for our guests?</dt><dd>If finance talks worry you, it is probably because of sales pitches or personal advice. Neither happens here. The series is stories and games about money, luck, and risk, and it works for guests who never plan to open a brokerage account.</dd></div>
+          <div><dt>Is this investment advice?</dt><dd>No. Guests get ways to think about money. They never get a recommendation to buy or sell anything.</dd></div>
+          <div><dt>Is it right for a general audience?</dt><dd>Yes. No politics, no religion, and nothing that needs a finance background. The board for ships leaves out topics that only apply in one country, so it works on international sailings.</dd></div>
+          <div><dt>Does it need guest phones or internet?</dt><dd>No. Questions come in on paper slips. Votes are by voice and by hand.</dd></div>
+          <div><dt>Do you take live questions from the floor?</dt><dd>Questions come in writing, and I choose which ones to answer from the stage. I&rsquo;m glad to stay afterward wherever you prefer.</dd></div>
+          <div><dt>How much support do you need from our team?</dt><dd>A screen, a microphone, and 15 minutes to set up. I bring the rest.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="call">
+    <div class="wrap">
+      <h2>Fill the sea days.</h2>
+      <p>One call covers the series, the dates, and the room.</p>
+      <a class="btn" href="#book">Book a call</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== K-12 SCHOOLS ============================== -->
+<section data-page="schools" aria-labelledby="schools-h">
+  <div class="band">
+    <div class="wrap page-head">
+      <h1 id="schools-h" tabindex="-1">Financial literacy that holds a gym full of eighth graders.</h1>
+      <p class="lead">Assemblies, classroom sessions, and parent nights where students play the lesson instead of sitting through it. Organized around the national standards and mapped to your state&rsquo;s requirement before the visit. No products and no sales, ever.</p>
+      <div class="actions">
+        <a class="btn" href="#book">Book a call</a>
+        <a class="textlink sheet-link" href="sheets/daniel-hofstein-k12-schools.pdf" data-sheet="daniel-hofstein-k12-schools.pdf">One-page speaker sheet (PDF)</a>
+      </div>
+      <p class="muted sheet-note" hidden></p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap stack-lg">
+      <div class="stack">
+        <h2>Nothing that ends in a parent email</h2>
+        <p>You get the slides and the session plan before the visit. Anything you want out comes out.</p>
+      </div>
+      <ul class="nolist">
+        <li><strong>No products.</strong> No accounts to open, no sign-up sheets, and no coupons. Not even my own book.</li>
+        <li><strong>No student data.</strong> Nothing is collected from students or families.</li>
+        <li><strong>No gambling or casino content.</strong> None of my Las Vegas years are in the K-12 program.</li>
+        <li><strong>No stock picks.</strong> Students learn how to think about money, not what to buy.</li>
+        <li><strong>No betting games.</strong> No student wins, loses, or bids money.</li>
+        <li><strong>No politics, and no devices.</strong> Paper, hands, and voices.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack-lg stick">
+        <h2>What students do, not just hear</h2>
+        <ul class="do-list">
+          <li><strong>Vote on what comes next.</strong><span>Students choose the topics from a board of numbers.</span></li>
+          <li><strong>Stand up, sit down.</strong><span>Quick games get every student moving in the first two minutes.</span></li>
+          <li><strong>Guess the price.</strong><span>What did a movie ticket cost the year their teacher graduated?</span></li>
+          <li><strong>Fold the paper.</strong><span>A sheet of paper folded 42 times shows why saving early matters.</span></li>
+          <li><strong>Guess the jar.</strong><span>The whole room&rsquo;s guess goes up against the best individual guess.</span></li>
+          <li><strong>Spot the scam.</strong><span>Older students judge five offers: real, or too good to be true.</span></li>
+        </ul>
+      </div>
+      <div class="doc">
+        <div class="doc-head">
+          <h3>A session, minute by minute</h3>
+          <div class="seg js-only" role="group" aria-label="Grade band" id="plan-seg">
+            <button type="button" data-band="k5" aria-pressed="false">K-5</button>
+            <button type="button" data-band="68" aria-pressed="true">6-8</button>
+            <button type="button" data-band="912" aria-pressed="false">9-12</button>
+          </div>
+        </div>
+
+        <div class="stack" data-band-panel="k5">
+          <h4>Grades K-5: a sample 30 minutes</h4>
+          <ol class="agenda">
+            <li><span class="t">0:00</span><div><strong>Stand up, sit down.</strong><span class="d">&ldquo;Stand up if you have ever saved up for something.&rdquo; Every student is moving inside two minutes.</span></div></li>
+            <li><span class="t">0:03</span><div><strong>The bell and the board.</strong><span class="d">A student rings the opening bell. The class picks the numbers from here on.</span></div></li>
+            <li><span class="t">0:06</span><div><strong>Need or want?</strong><span class="d">Stand for a need, sit for a want. The arguments are the lesson.</span></div></li>
+            <li><span class="t">0:12</span><div><strong>Spend, save, give.</strong><span class="d">Three jars and a pile of pennies. The class decides where each one goes.</span></div></li>
+            <li><span class="t">0:18</span><div><strong>Guess the jar.</strong><span class="d">Everyone guesses the pennies in the jar. The class guess goes up against the best single guess.</span></div></li>
+            <li><span class="t">0:24</span><div><strong>One penny, doubled.</strong><span class="d">A penny that keeps doubling, on the big screen. This is why saved money can grow.</span></div></li>
+            <li><span class="t">0:28</span><div><strong>The closing bell.</strong><span class="d">One question to ask at home tonight.</span></div></li>
+          </ol>
+          <p><strong>Students leave able to:</strong> tell a need from a want, split money into spend, save, and give, and explain why saved money can grow.</p>
+          <p class="doc-note">Standards topics: spending and saving.</p>
+        </div>
+
+        <div class="stack" data-band-panel="68">
+          <h4>Grades 6-8: a sample 40 minutes</h4>
+          <ol class="agenda">
+            <li><span class="t">0:00</span><div><strong>Stand up, sit down.</strong><span class="d">Quick questions get every student moving in the first two minutes.</span></div></li>
+            <li><span class="t">0:03</span><div><strong>The bell and the board.</strong><span class="d">A student rings the opening bell. The room picks the numbers.</span></div></li>
+            <li><span class="t">0:05</span><div><strong>Guess the price.</strong><span class="d">What did a movie ticket cost the year your teacher graduated? That is inflation.</span></div></li>
+            <li><span class="t">0:13</span><div><strong>The price in hours.</strong><span class="d">A pair of sneakers, priced in hours of work instead of dollars.</span></div></li>
+            <li><span class="t">0:20</span><div><strong>Fold the paper.</strong><span class="d">Guess how thick a sheet gets after 42 folds, then learn the Rule of 72.</span></div></li>
+            <li><span class="t">0:28</span><div><strong>The $100 month.</strong><span class="d">The room votes a month of spending into a budget, one line at a time.</span></div></li>
+            <li><span class="t">0:36</span><div><strong>Lightning round.</strong><span class="d">Three more numbers off the board, 20 seconds each.</span></div></li>
+            <li><span class="t">0:39</span><div><strong>The closing bell.</strong><span class="d">One question to ask at home tonight.</span></div></li>
+          </ol>
+          <p><strong>Students leave able to:</strong> build a simple budget, estimate how long money takes to double, explain what inflation does to prices, and compare a price with the hours of work it costs.</p>
+          <p class="doc-note">Standards topics: earning income, spending, and saving.</p>
+        </div>
+
+        <div class="stack" data-band-panel="912">
+          <h4>Grades 9-12: a sample 45 minutes</h4>
+          <ol class="agenda">
+            <li><span class="t">0:00</span><div><strong>Three questions.</strong><span class="d">Three money questions that sound easier than they are. Hands up for each answer.</span></div></li>
+            <li><span class="t">0:05</span><div><strong>The bell and the board.</strong><span class="d">A student rings the opening bell. The room picks the numbers.</span></div></li>
+            <li><span class="t">0:07</span><div><strong>The first paycheck.</strong><span class="d">A real pay stub on the screen: gross, net, and where the difference went.</span></div></li>
+            <li><span class="t">0:15</span><div><strong>The only guaranteed 24%.</strong><span class="d">What a credit card balance costs, and the payment that never pays it off.</span></div></li>
+            <li><span class="t">0:23</span><div><strong>Spot the scam.</strong><span class="d">Five offers. Real, or too good to be true? Four warning signs to take home.</span></div></li>
+            <li><span class="t">0:31</span><div><strong>One stock or all of them.</strong><span class="d">What a stock, a bond, and an index fund are, and why owning everything is hard to beat.</span></div></li>
+            <li><span class="t">0:40</span><div><strong>Lightning round.</strong><span class="d">Three more numbers off the board, 20 seconds each.</span></div></li>
+            <li><span class="t">0:43</span><div><strong>The closing bell.</strong><span class="d">One move to make this week.</span></div></li>
+          </ol>
+          <p><strong>Students leave able to:</strong> read a first paycheck, explain how credit card interest works, describe a stock, a bond, and an index fund, and name the four warning signs of a scam.</p>
+          <p class="doc-note">Standards topics: earning income, managing credit, investing, and managing risk.</p>
+        </div>
+
+        <p class="doc-note">The picks change with the room. The opening, the bell, and the close do not.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="call">
+    <div class="wrap">
+      <h2>One visit, several sessions.</h2>
+      <p>Tell me the grades, the schedule, and the space. I&rsquo;ll send back a plan for the day.</p>
+      <a class="btn" href="#book">Book a call</a>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap stack-lg">
+      <div class="stack">
+        <h2>Where it fits the standards</h2>
+        <p>Each activity sits in one or more of the six topic areas of the National Standards for Personal Financial Education: earning income, spending, saving, investing, managing credit, and managing risk.</p>
+      </div>
+      <table class="crosswalk">
+        <thead>
+          <tr><th scope="col">Activity</th><th scope="col">What students do</th><th scope="col">Topic areas</th><th scope="col">Grades</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Need or want?</th><td data-label="Students">Sort everyday purchases by standing or sitting</td><td data-label="Topics">Spending</td><td data-label="Grades">K-5</td></tr>
+          <tr><th scope="row">Spend, save, give</th><td data-label="Students">Divide a pile of pennies across three jars</td><td data-label="Topics">Spending and saving</td><td data-label="Grades">K-5</td></tr>
+          <tr><th scope="row">Guess the price</th><td data-label="Students">Guess what things cost a generation ago</td><td data-label="Topics">Spending and saving</td><td data-label="Grades">6-8</td></tr>
+          <tr><th scope="row">The price in hours</th><td data-label="Students">Price a purchase in hours of work</td><td data-label="Topics">Earning income and spending</td><td data-label="Grades">6-8</td></tr>
+          <tr><th scope="row">Fold the paper</th><td data-label="Students">Estimate 42 folds, then use the Rule of 72</td><td data-label="Topics">Saving and investing</td><td data-label="Grades">6-12</td></tr>
+          <tr><th scope="row">The first paycheck</th><td data-label="Students">Read a real pay stub, line by line</td><td data-label="Topics">Earning income</td><td data-label="Grades">9-12</td></tr>
+          <tr><th scope="row">The only guaranteed 24%</th><td data-label="Students">Run the numbers on a credit card balance</td><td data-label="Topics">Managing credit</td><td data-label="Grades">9-12</td></tr>
+          <tr><th scope="row">Spot the scam</th><td data-label="Students">Judge five offers and name four warning signs</td><td data-label="Topics">Managing risk</td><td data-label="Grades">6-12</td></tr>
+          <tr><th scope="row">One stock or all of them</th><td data-label="Students">Compare owning one company with owning all of them</td><td data-label="Topics">Investing</td><td data-label="Grades">9-12</td></tr>
+        </tbody>
+      </table>
+      <p>Send me your state or district requirement before the visit, and the session plan will show where each activity fits.</p>
+      <p class="note"><strong>Nevada schools.</strong> State law requires financial literacy instruction in grades 3 through 12 (NRS 389.074). These sessions cover topic areas the statute names, including saving and investing, credit and debt, and fraud.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack">
+        <h2>What goes home to families</h2>
+        <p>A note you can send as is, or edit. It says what the session is, and what it is not.</p>
+      </div>
+      <div class="doc">
+        <div class="doc-head"><h3>The note home</h3></div>
+        <p class="paste" id="note-home">Dear families,
+
+On [date], students in [grades] at [school] will take part in a financial literacy session led by Daniel Hofstein. Students will play short games about earning, saving, and spending, and they will vote on which topics get covered.
+
+Nothing is sold or promoted. No products or accounts are offered, and no student information is collected. The content is matched to grade level, and [principal or teacher] has reviewed it.
+
+Tonight, ask your student: [question from the session].
+
+Questions? Contact [name and email].</p>
+        <div class="doc-foot js-only">
+          <button class="btn btn-quiet btn-small" type="button" data-copy="note-home">Copy note</button>
+          <span class="doc-note" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack-lg">
+        <div class="stack">
+          <h2>The permission slip</h2>
+          <p class="muted">Formats, logistics, and AV.</p>
+        </div>
+        <table class="sheet">
+          <tbody>
+            <tr><th scope="row">Formats</th><td>Assembly, classroom session, or parent night.</td></tr>
+            <tr><th scope="row">Length</th><td>30 to 45 minutes for students. 60 minutes for a parent night.</td></tr>
+            <tr><th scope="row">Group size</th><td>One classroom to the whole school.</td></tr>
+            <tr><th scope="row">Versions</th><td>K-5, 6-8, and 9-12, each with its own activities.</td></tr>
+            <tr><th scope="row">Scheduling</th><td>Several sessions in one day on a single visit, or a series across the year.</td></tr>
+            <tr><th scope="row">Selling</th><td>None, ever. No products, no sign-ups, and no student data collected.</td></tr>
+            <tr><th scope="row">Student devices</th><td>Not needed.</td></tr>
+            <tr><th scope="row">AV</th><td>A projector or screen, and a microphone for assemblies.</td></tr>
+            <tr><th scope="row">Before the visit</th><td>The slides, a session plan for teachers, and a note for families. You can cut anything.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stack-lg">
+        <h2>Questions principals ask</h2>
+        <dl class="faq">
+          <div><dt>Is anything sold or promoted to students or parents?</dt><dd>No. Never. No products, no accounts to open, no sign-up sheets, and no data collected. That includes my own book.</dd></div>
+          <div><dt>Can we see the content first?</dt><dd>Yes. You get the slides and the session plan before the visit. Anything you want out comes out.</dd></div>
+          <div><dt>Is the content age-appropriate?</dt><dd>Each grade band has its own version. Younger students work on needs, wants, and saving. Investing and credit wait until high school.</dd></div>
+          <div><dt>Does the program include gambling or casino content?</dt><dd>No. My biography includes years working in Las Vegas casinos, and it is on the About page in full. None of it is part of the K-12 program.</dd></div>
+          <div><dt>Will it meet our state&rsquo;s financial literacy requirement?</dt><dd>Requirements differ by state. In Nevada, where I live, state law requires financial literacy instruction in grades 3 through 12, and the sessions cover topic areas that law names. Send me your state or district requirement and I&rsquo;ll map the session plan to it before the visit, so you can see the fit before you commit.</dd></div>
+          <div><dt>What does it cost?</dt><dd>It depends on the number of sessions and on travel. You get a single quote after the call.</dd></div>
+          <div><dt>Do students need phones or laptops?</dt><dd>No. Paper, hands, and voices.</dd></div>
+          <div><dt>What about visitor screening?</dt><dd>I&rsquo;ll complete whatever visitor check-in or background screening your district requires.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="call">
+    <div class="wrap">
+      <h2>Tell me the grades and the date.</h2>
+      <p>One call covers the schedule, the space, and what you need covered.</p>
+      <a class="btn" href="#book">Book a call</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== COLLEGES ============================== -->
+<section data-page="colleges" aria-labelledby="colleges-h">
+  <div class="band">
+    <div class="wrap page-head">
+      <h1 id="colleges-h" tabindex="-1">A money session students show up for.</h1>
+      <p class="lead">First paychecks, student loans, 401(k)s, and the options app on their phone. Taught by someone who trains new analysts at investment banks and private equity firms, in a format where the room picks the topics.</p>
+      <div class="actions">
+        <a class="btn" href="#book">Book a call</a>
+        <a class="textlink sheet-link" href="sheets/daniel-hofstein-colleges.pdf" data-sheet="daniel-hofstein-colleges.pdf">One-page speaker sheet (PDF)</a>
+      </div>
+      <p class="muted sheet-note" hidden></p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack-lg">
+        <h2>What students do, not just hear</h2>
+        <ul class="do-list">
+          <li><strong>Pick the topics.</strong><span>Students vote from a live board on their phones, or by shouting.</span></li>
+          <li><strong>Bet on a coin that pays 60%.</strong><span>The odds are in their favor. In the original experiment, more than a quarter of the players still went broke.</span></li>
+          <li><strong>Find the luckiest person in the room.</strong><span>Then ask them for stock tips, and see why that is a bad idea.</span></li>
+          <li><strong>Read a real pay stub.</strong><span>Gross, net, and where the difference went.</span></li>
+          <li><strong>Run the numbers on a 24% credit card.</strong><span>Including the monthly payment that never pays it off.</span></li>
+          <li><strong>Answer before and after.</strong><span>Live polls at the start and the end show what changed.</span></li>
+        </ul>
+      </div>
+      <div class="stack-lg">
+        <div class="stack">
+          <h2>What it covers</h2>
+          <ul class="chips">
+            <li>The first paycheck</li>
+            <li>Student loans</li>
+            <li>The 401(k) and the match</li>
+            <li>Credit cards</li>
+            <li>Index funds and fees</li>
+            <li>Options and trading apps</li>
+            <li>Scams</li>
+          </ul>
+        </div>
+        <div class="stack">
+          <h2>The Wall Street part</h2>
+          <p>For more than five years I have trained analysts at investment banks, private equity firms, and consulting firms in accounting, financial modeling, valuation, M&amp;A, and LBOs. Before that I worked in investment banking and earned an MBA at Emory.</p>
+          <p>Students get the same directness new analysts get, minus the spreadsheets.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap stack-lg">
+      <h2>Where it fits on campus</h2>
+      <ul class="fits">
+        <li><h3>Orientation and first-year programs</h3><p>Credit cards, the first paycheck from a campus job, and how student loans work, before the mistakes get expensive.</p></li>
+        <li><h3>Career centers</h3><p>The offer letter, decoded: salary, benefits, the 401(k) match, and what the first paycheck looks like after taxes.</p></li>
+        <li><h3>Business schools and finance clubs</h3><p>From someone who trains new analysts at investment banks: how professionals think about risk, and why most of them do not beat an index fund.</p></li>
+        <li><h3>Student life and residence life</h3><p>An evening event that plays like a game show, with a board, a bell, and a room that picks the topics.</p></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack-lg">
+        <div class="stack">
+          <h2>Takeaways you can measure.</h2>
+          <p>A typical session covers the outcomes below. The exact list depends on the board you approve. By the end, students can:</p>
+          <ul class="plain">
+            <li>Read a pay stub and explain the gap between gross and net pay</li>
+            <li>Work out what a credit card balance costs at a given interest rate</li>
+            <li>Explain what an employer 401(k) match is worth</li>
+            <li>Explain why a low-cost index fund is hard to beat</li>
+            <li>Name four warning signs of a scam</li>
+          </ul>
+        </div>
+        <div><a class="btn" href="#book">Book a call</a></div>
+      </div>
+      <div class="doc">
+        <div class="doc-head"><h3>The one-page report</h3></div>
+        <p class="doc-note">Sample layout. The numbers come from your session.</p>
+        <dl class="report">
+          <div><dt>Session</dt><dd>Date, host office, and room</dd></div>
+          <div><dt>Attendance</dt><dd><span class="blank">&nbsp;</span> students</dd></div>
+          <div><dt>Topics the room picked</dt><dd>In the order they were picked</dd></div>
+          <div><dt>Poll, before and after</dt><dd><span class="blank">&nbsp;</span>% before and <span class="blank">&nbsp;</span>% after, for each question</dd></div>
+          <div><dt>Commitments on the way out</dt><dd>What students said they would do next, by count</dd></div>
+          <div><dt>Questions students asked</dt><dd>The top three, word for word</dd></div>
+        </dl>
+        <p class="doc-note">You get it after the session, ready to forward.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack-lg">
+        <div class="stack">
+          <h2>What goes on your event calendar</h2>
+          <p>A listing you can paste as is. Swap in the date and the room.</p>
+        </div>
+        <div class="stack">
+          <h3>Lines for the poster</h3>
+          <ul class="plain">
+            <li>Thirty numbers. One hour. You pick.</li>
+            <li>Your first paycheck is smaller than you think.</li>
+            <li>Bet on a coin that pays 60%. See how you do.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="doc">
+        <div class="doc-head"><h3>The listing</h3></div>
+        <div class="paste" id="listing"><strong class="paste-title">You Only Know Enough to Get in Trouble</strong>
+A money session where the room picks the topics
+
+Thirty numbers go up on a board, and the audience picks which ones get covered. Bet on a coin that pays 60%. Read a real pay stub. Find out what a 24% credit card costs. Led by Daniel Hofstein, who trains new analysts at investment banks and private equity firms. No lecture, no stock tips, and no sales pitch.
+
+[Day, date, and time]. [Room]. [Free for students.] Bring your phone.</div>
+        <div class="doc-foot js-only">
+          <button class="btn btn-quiet btn-small" type="button" data-copy="listing">Copy listing</button>
+          <span class="doc-note" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack-lg">
+        <div class="stack">
+          <h2>The syllabus</h2>
+          <p class="muted">Formats, logistics, and AV.</p>
+        </div>
+        <table class="sheet">
+          <tbody>
+            <tr><th scope="row">Length</th><td>45, 60, or 90 minutes. The 45-minute version fits a 50-minute class.</td></tr>
+            <tr><th scope="row">Formats</th><td>Orientation session, standalone workshop, or guest session for a class.</td></tr>
+            <tr><th scope="row">Series</th><td>A single session, or an orientation session with a deeper workshop later in the term.</td></tr>
+            <tr><th scope="row">Group size</th><td>A seminar room to a full auditorium.</td></tr>
+            <tr><th scope="row">Selling</th><td>No pitch, no financial products, and no stock tips.</td></tr>
+            <tr><th scope="row">Books</th><td>Only if you want them: copies of 13th Grade for attendees as part of the booking, or a table afterward.</td></tr>
+            <tr><th scope="row">Phones</th><td>Used for votes and questions. A paper version works without them.</td></tr>
+            <tr><th scope="row">AV</th><td>A screen, a microphone, and guest wifi if phones are used.</td></tr>
+            <tr><th scope="row">Promotion</th><td>A paste-ready listing and poster lines, on this page.</td></tr>
+            <tr><th scope="row">Afterward</th><td>A one-page summary of what the room chose and what changed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stack-lg">
+        <h2>Questions program staff ask</h2>
+        <dl class="faq">
+          <div><dt>Will students come?</dt><dd>Nobody can promise attendance. The interest is there: in <a href="https://www.cfp.net/news/2026/02/gen-z-college-students-hungry-for-financial-education-new-cfp-board-study-finds">CFP Board&rsquo;s 2026 report on college students</a>, 65% of the 2,025 undergraduates surveyed said they want to learn more about personal finance. What I add is a title that does not read like a finance lecture, a listing you can paste, and a format built around the audience.</dd></div>
+          <div><dt>Is this a pitch for a product, an app, or a course?</dt><dd>No. No financial product, app, or course is sold or promoted. I have written a book, and it is at your event only if you want it there.</dd></div>
+          <div><dt>Will students get stock tips?</dt><dd>No. They get ways to think about money, including why to distrust anyone handing out tips.</dd></div>
+          <div><dt>What about students with no money to invest?</dt><dd>Most of the session is about paychecks, debt, and saving. Investing comes after those, in the session and in life.</dd></div>
+          <div><dt>Can we choose the topics?</dt><dd>You approve the board in advance. The students choose from it on the day.</dd></div>
+          <div><dt>Can it fit a class period?</dt><dd>Yes. The 45-minute version fits a 50-minute class.</dd></div>
+          <div><dt>How do we report on it?</dt><dd>You get a one-page summary after the session, with the topics chosen and the poll results.</dd></div>
+          <div><dt>What does it cost?</dt><dd>It depends on the format, the number of sessions, and travel. You get a single quote after the call.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="call">
+    <div class="wrap">
+      <h2>Put it on the calendar.</h2>
+      <p>One call covers the audience, the date, and the room.</p>
+      <a class="btn" href="#book">Book a call</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== TRADE SHOWS, ASSOCIATIONS, AND EMPLOYERS ============================== -->
+<section data-page="trade-shows" aria-labelledby="trade-shows-h">
+  <div class="band">
+    <div class="wrap page-head">
+      <h1 id="trade-shows-h" tabindex="-1">A conference session nobody checks email through.</h1>
+      <p class="lead">Keynotes, breakouts, and 15-minute sessions on the show floor, for trade shows, association meetings, and employers. The audience picks the topics off a board, so even the fourth run of the day is a different session. No product, no pitch, and no flight to pay for if your show is in Las Vegas.</p>
+      <div class="actions">
+        <a class="btn" href="#book">Book a call</a>
+        <a class="textlink sheet-link" href="sheets/daniel-hofstein-trade-shows.pdf" data-sheet="daniel-hofstein-trade-shows.pdf">One-page speaker sheet (PDF)</a>
+      </div>
+      <p class="muted sheet-note" hidden></p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack">
+        <h2>Pick the slot</h2>
+        <p>The format is a board, a clock, and a bell, so it stretches or shrinks to the slot you have. The clock is on screen the whole time, and the session ends when it does.</p>
+        <p>Every run uses a different board. The opening, the bell, and the close stay the same.</p>
+      </div>
+      <div class="doc">
+        <div class="doc-head">
+          <h3>What fits in the time</h3>
+          <div class="seg js-only" role="group" aria-label="Session length in minutes" id="slot-seg">
+            <button type="button" data-slot="15" aria-pressed="false">15</button>
+            <button type="button" data-slot="45" aria-pressed="false">45</button>
+            <button type="button" data-slot="60" aria-pressed="true">60</button>
+            <button type="button" data-slot="90" aria-pressed="false">90</button>
+          </div>
+        </div>
+
+        <div class="stack" data-slot-panel="15">
+          <h4>15 minutes: on the show floor</h4>
+          <p>A theater in the exhibit hall, with seats for a few dozen and room to stand. A ten-minute clock, two or three numbers off the board, and a lightning round.</p>
+          <p>Run it four times a day and no two are the same, which gives attendees a reason to walk back past your exhibitors.</p>
+        </div>
+        <div class="stack" data-slot-panel="45">
+          <h4>45 minutes: a breakout or education session</h4>
+          <p>A 32-minute clock inside a 45-minute slot. Six or seven numbers, with at least one game that gets the whole room on its feet.</p>
+          <p>It is built for a general audience, which also makes it a fit for a guest or partner program.</p>
+        </div>
+        <div class="stack" data-slot-panel="60">
+          <h4>60 minutes: a keynote or general session</h4>
+          <p>A 45-minute clock. Nine or ten numbers, written questions from the room, and a closing piece after the bell.</p>
+          <p>It works for a ballroom or for the first session of the morning, when people need a reason to be on time.</p>
+        </div>
+        <div class="stack" data-slot-panel="90">
+          <h4>90 minutes: a workshop</h4>
+          <p>Two halves with a full-room game in the middle, and more time for the questions people wrote down on the way in.</p>
+          <p>The longer clock leaves room for the numbers rewritten for your industry.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack-lg">
+        <h2>What attendees do, not just hear</h2>
+        <ul class="do-list">
+          <li><strong>Pick the number.</strong><span>Attendees choose from a board of numbered frameworks, by shout, by vote, or by written question.</span></li>
+          <li><strong>Bid on a $20 bill.</strong><span>An auction that goes wrong in front of everyone, and explains a lot of bad decisions.</span></li>
+          <li><strong>Bet on a coin that pays 60%.</strong><span>The odds are in their favor. In the original experiment, more than a quarter of the players still went broke.</span></li>
+          <li><strong>Learn to count cards in five minutes or less.</strong><span>Useful background for a week in Las Vegas, and a lesson in what a real edge looks like.</span></li>
+          <li><strong>Guess the pennies in the jar.</strong><span>The crowd&rsquo;s guess beats almost everyone in it, which turns out to explain the stock market.</span></li>
+          <li><strong>Vote encore or next.</strong><span>After every topic, the room decides whether to go deeper or move on.</span></li>
+        </ul>
+      </div>
+      <div class="stack-lg">
+        <h2>Why it works at a show</h2>
+        <ul class="fits fits-1">
+        <li><h3>Repeat sessions are new sessions</h3><p>The audience picks from a different board each time, so a session that runs four times gives people four reasons to come back to the floor.</p></li>
+        <li><h3>No pitch</h3><p>No product, no lead capture, and no slide that sends people to a sales page. Your education committee can see the content first.</p></li>
+        <li><h3>Rewritten for your industry</h3><p>A few numbers on the board are rewritten for your members: how they get paid, what they owe, and what they are saving for.</p></li>
+        <li><h3>Local in Las Vegas</h3><p>I live here. For a show in Las Vegas there is no flight, no hotel, and no travel day.</p></li>
+        <li><h3>Works without the wifi</h3><p>Paper slips, hands, and voices run the whole session. The phone version is there for the halls where the wifi cooperates.</p></li>
+        <li><h3>I have worked a booth</h3><p>One of the two casino games I invented won best table game at an industry trade show, and I was the one working the booth.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="call">
+    <div class="wrap">
+      <h2>Have a slot to fill?</h2>
+      <p>Tell me the show, the audience, and the length of the slot.</p>
+      <a class="btn" href="#book">Book a call</a>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack-lg">
+        <div class="stack">
+          <h2>Ready for your call for speakers</h2>
+          <p>A title, a short pitch, a description, and three learning objectives: the pieces most submission forms ask for. Copy them as they are, or tell me the form&rsquo;s limits and I will cut them to fit.</p>
+        </div>
+        <div class="stack">
+          <h3>Also on this site</h3>
+          <ul class="plain">
+            <li><a class="textlink" href="#about">A bio you can paste, in two lengths</a></li>
+            <li><a class="textlink" href="#talks">Other session titles</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="doc">
+        <div class="doc-head"><h3>The session, on paper</h3></div>
+        <div class="paste" id="session-kit"><strong>Session title</strong>
+You Only Know Enough to Get in Trouble: 100 Frameworks for Investing
+
+<strong>Short pitch</strong>
+A personal finance session run as a game. Thirty numbered frameworks go up on a board, a clock starts, and the audience picks what gets covered. Each number is a short game with one idea attached. No two sessions are the same, nothing is pitched, and everyone leaves with one change to make on Monday.
+
+<strong>Description</strong>
+Personal finance is the one topic every attendee has in common. This session hands the room the controls. Thirty numbered frameworks go up on a board, a volunteer rings an opening bell, and a countdown clock starts. From there the audience picks: by shout, by vote, or by written question. Each number is a short game with one idea attached. Attendees bid on a $20 bill, bet on a coin that pays 60%, guess the pennies in a jar, and learn the Rule of 72 by using it. After each one, the room votes to go deeper or move on. When the clock hits zero, the session stops. The content is general education: how money grows, what fees cost, how to tell skill from luck, and how to spot a scam. There are no stock tips and no products. The presenter is a former Las Vegas pit boss and investment banker who now trains analysts at investment banks, private equity firms, and consulting firms.
+
+<strong>Learning objectives</strong>
+After this session, attendees will be able to:
+1. Use the Rule of 72 to estimate how fast money grows, or how fast a debt does.
+2. Find the fees they are paying and explain what those fees cost over time.
+3. Name four warning signs of a scam before acting on an offer.</div>
+        <div class="doc-foot js-only">
+          <button class="btn btn-quiet btn-small" type="button" data-copy="session-kit">Copy all four</button>
+          <span class="doc-note" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap stack-lg">
+      <h2>Lunch hours and member meetings</h2>
+      <ul class="fits">
+        <li><h3>Employers</h3><p>A lunch-and-learn or a benefits-week session. Employees get education, not advice: no products, no enrollment forms, and nothing collected. The board can lean on what your benefits team wants people to look at, like the 401(k) match.</p></li>
+        <li><h3>Associations</h3><p>Chapter meetings, annual conferences, and board retreats. Personal finance is the one topic every member has in common, whatever they do for a living.</p></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack-lg">
+        <div class="stack">
+          <h2>The spec sheet</h2>
+          <p class="muted">Formats, logistics, and AV.</p>
+        </div>
+        <table class="sheet">
+          <tbody>
+            <tr><th scope="row">Formats</th><td>Keynote, breakout, show-floor theater, workshop, or guest program.</td></tr>
+            <tr><th scope="row">Length</th><td>15, 45, 60, or 90 minutes.</td></tr>
+            <tr><th scope="row">Repeats</th><td>A different board every run, so repeat sessions are different sessions.</td></tr>
+            <tr><th scope="row">Group size</th><td>A few dozen at a floor theater to a full ballroom.</td></tr>
+            <tr><th scope="row">Custom</th><td>A few numbers rewritten for your industry.</td></tr>
+            <tr><th scope="row">Selling</th><td>No pitch, no products, and no lead capture.</td></tr>
+            <tr><th scope="row">Sponsors</th><td>A sponsor can host the session and be thanked from the stage. Its products stay out of the content.</td></tr>
+            <tr><th scope="row">Books</th><td>Only if you want them: copies for attendees, or a signing where you put it.</td></tr>
+            <tr><th scope="row">Phones and wifi</th><td>Not needed.</td></tr>
+            <tr><th scope="row">AV</th><td>One screen, one microphone, and a small table.</td></tr>
+            <tr><th scope="row">Travel</th><td>None for a show in Las Vegas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stack-lg">
+        <h2>Questions show organizers ask</h2>
+        <dl class="faq">
+          <div><dt>Is it a sales pitch?</dt><dd>No. No product, no lead capture, and nothing promoted from the stage. I have written a book, and it is at your event only if you want it there.</dd></div>
+          <div><dt>Will it fit our industry?</dt><dd>Personal finance is the one topic every attendee has in common. On top of that, a few numbers on the board are rewritten for your members.</dd></div>
+          <div><dt>Can it run more than once?</dt><dd>Yes. Every run uses a different board, so the 2 p.m. session is not the 10 a.m. session.</dd></div>
+          <div><dt>Does it qualify for continuing education credit?</dt><dd>That is up to your accrediting body. You get the description and the learning objectives the application will ask for.</dd></div>
+          <div><dt>Can a sponsor underwrite it?</dt><dd>Yes. The sponsor hosts the room and gets the thanks. The content stays the same, and the sponsor&rsquo;s products stay out of it.</dd></div>
+          <div><dt>Do you need the hall&rsquo;s wifi?</dt><dd>No. The session runs on paper slips, hands, and voices.</dd></div>
+          <div><dt>Is this investment advice?</dt><dd>No. Attendees get ways to think about money. They never get a recommendation to buy or sell anything.</dd></div>
+          <div><dt>What does it cost?</dt><dd>It depends on the format and the number of sessions. You get a single quote after the call, with no travel in it for a Las Vegas show.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="call">
+    <div class="wrap">
+      <h2>Put it on the agenda.</h2>
+      <p>One call covers the show, the slot, and the room.</p>
+      <a class="btn" href="#book">Book a call</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== TALKS ============================== -->
+<section data-page="talks" aria-labelledby="talks-h">
+  <div class="band">
+    <div class="wrap page-head">
+      <h1 id="talks-h" tabindex="-1">The talks</h1>
+      <p class="lead">Every talk runs on the same engine: a board, a clock, and a bell. The audience picks what gets covered, and there is no sales pitch.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-main">
+      <div class="stack-lg">
+        <div class="stack">
+          <h2>100 Frameworks for Investing</h2>
+          <p class="lead">You only know enough to get in trouble.</p>
+          <p>The flagship. A soup-to-nuts guide to getting rich slow. Thirty frameworks go on the board, the room gets through about fifteen, and the rest are a reason to come back.</p>
+        </div>
+        <table class="sheet">
+          <tbody>
+            <tr><th scope="row">Length</th><td>45, 60, or 90 minutes.</td></tr>
+            <tr><th scope="row">For</th><td>Adults, college students, and guests at sea.</td></tr>
+            <tr><th scope="row">Format</th><td>One talk, or a series where every session uses a different board.</td></tr>
+            <tr><th scope="row">Selling</th><td>No pitch from the stage.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stack">
+        <h3>What the audience does</h3>
+        <ul class="plain">
+          <li>Rings the opening bell</li>
+          <li>Learns to count cards in five minutes</li>
+          <li>Bets on a coin that pays 60%</li>
+          <li>Guesses the pennies in the jar</li>
+          <li>Finds out who the luckiest person in the room is</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap stack-lg">
+      <h2>Talks for a series</h2>
+      <p>Each stands alone. Together they cover the whole list.</p>
+      <ol class="talks">
+        <li><h3>You Only Know Enough to Get in Trouble</h3><p>The opener. Three money questions that sound easier than they are, then a sampler from the whole board.</p></li>
+        <li><h3>Learn to Count Cards in Five Minutes or Less</h3><p>The room learns to keep a count out loud, then learns what a real edge looks like and why most investors do not have one.</p></li>
+        <li><h3>The Four Percent</h3><p>Why most stocks have done worse than Treasury bills, and what that means for anyone who picks their own.</p></li>
+        <li><h3>The Penny, the Moon, and the Ten Best Days</h3><p>Compound growth, explained with a sheet of paper and a calendar.</p></li>
+        <li><h3>The Luckiest Person in the Room</h3><p>How to tell skill from luck, and why confidence is not evidence.</p></li>
+        <li><h3>Decide Once</h3><p>A money system that runs without you: automatic saving, a simple mix, and one checkup a year.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack">
+        <h2>For schools</h2>
+        <p>Grade-band sessions for K-5, 6-8, and 9-12, built around the national standards and run as games. No casino content and no sales.</p>
+        <p><a class="textlink" href="#schools">See the K-12 page</a></p>
+      </div>
+      <div class="stack">
+        <h2>Custom talks</h2>
+        <p>Have a conference theme, a specific audience, or a topic you need covered? I build custom talks on request, on the same engine.</p>
+        <p><a class="textlink" href="#book">Book a call to talk it through</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="call">
+    <div class="wrap">
+      <h2>Not sure which talk fits?</h2>
+      <p>Tell me the audience and I&rsquo;ll tell you.</p>
+      <a class="btn" href="#book">Book a call</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ABOUT ============================== -->
+<section data-page="about" aria-labelledby="about-h">
+  <div class="band">
+    <div class="wrap cols cols-main">
+      <div class="stack-lg">
+        <div class="page-head">
+          <h1 id="about-h" tabindex="-1">About Daniel Hofstein</h1>
+          <p class="lead">A blackjack dealer, an investment banker, and a trainer of analysts, in that order. Now I teach the part of money most people never get taught.</p>
+        </div>
+        <div class="stack">
+          <p>I started on the casino floor. I dealt blackjack on the Las Vegas Strip, ran a pit, and invented two casino games. One of them won best table game at an industry trade show.</p>
+          <p>Then I went into investment banking, covering real estate, gaming, and lodging, and earned an MBA at Emory.</p>
+          <p>For more than five years I have trained analysts at investment banks, private equity firms, and consulting firms in accounting, financial modeling, valuation, M&amp;A, and LBOs.</p>
+          <p>I have written one book, <a href="#13th-grade">13th Grade: Real World 101</a>, and am working on a second. I live in Las Vegas.</p>
+        </div>
+        <div class="stack">
+          <h2>Three things I will not do</h2>
+          <ul class="plain">
+            <li>Pitch anything from the stage</li>
+            <li>Hand out stock tips</li>
+            <li>Run past the bell</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slots">
+        <img class="portrait" src="assets/daniel-hofstein.jpg" width="800" height="1000" alt="Daniel Hofstein" loading="lazy" decoding="async">
+        <div class="stack">
+          <a class="book-card" href="#13th-grade">
+            <img src="assets/13th-grade-cover-thumb.jpg" width="240" height="384" alt="Cover of 13th Grade: Real World 101" loading="lazy" decoding="async">
+            <span><strong>13th Grade: Real World 101</strong><span class="what">My first book: what every high school student should have been taught.</span></span>
+          </a>
+          <p class="muted">The book is never pitched from the stage. Whether it is at your event is your call.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap stack-lg">
+      <h2>The short version</h2>
+      <ul class="facts">
+        <li>Former blackjack dealer and pit boss on the Las Vegas Strip</li>
+        <li>Inventor of two casino games. One won best table game at an industry trade show</li>
+        <li>Former investment banker in real estate, gaming, and lodging</li>
+        <li>MBA, Emory University</li>
+        <li>More than five years training analysts at investment banks, private equity firms, and consulting firms</li>
+        <li>Published author, with a second book in progress</li>
+      </ul>
+      <div class="slot slot-wide" role="img" aria-label="Placeholder for a video clip" data-video-slot hidden>
+        <strong>Placeholder: video clip, 60 to 90 seconds</strong>
+        <span>A clip from a live session goes here.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap stack-lg">
+      <div class="stack">
+        <h2>A bio you can paste</h2>
+        <p>For a daily program, a newsletter, or an event listing.</p>
+      </div>
+      <div class="cols cols-2">
+        <div class="doc">
+          <div class="doc-head"><h3>The full one</h3></div>
+          <p class="paste" id="bio-full">Daniel Hofstein dealt blackjack and ran a pit on the Las Vegas Strip, then invented two casino games. One won best table game at an industry trade show. He went on to investment banking, earned an MBA at Emory, and has spent more than five years training analysts at investment banks, private equity firms, and consulting firms. He is a published author.</p>
+          <div class="doc-foot js-only">
+            <button class="btn btn-quiet btn-small" type="button" data-copy="bio-full">Copy bio</button>
+            <span class="doc-note" role="status"></span>
+          </div>
+        </div>
+        <div class="doc">
+          <div class="doc-head"><h3>The short one</h3></div>
+          <p class="paste" id="bio-short">Daniel Hofstein is a former Las Vegas pit boss and investment banker who trains analysts at investment banks, private equity firms, and consulting firms.</p>
+          <div class="doc-foot js-only">
+            <button class="btn btn-quiet btn-small" type="button" data-copy="bio-short">Copy bio</button>
+            <span class="doc-note" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="call">
+    <div class="wrap">
+      <h2>Want to hear it in person first?</h2>
+      <p>A call is the fastest way to find out whether I fit your room.</p>
+      <a class="btn" href="#book">Book a call</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== THE BOOK ============================== -->
+<section data-page="13th-grade" aria-labelledby="13th-grade-h">
+  <div class="band">
+    <div class="wrap book-hero">
+      <img class="cover" src="assets/13th-grade-cover.jpg" width="800" height="1280" alt="Cover of 13th Grade: Real World 101, by Daniel G. Hofstein" loading="lazy" decoding="async">
+      <div class="stack-lg">
+        <div class="page-head">
+          <h1 id="13th-grade-h" tabindex="-1">13th Grade: Real World 101</h1>
+          <p class="lead">What every high school student should have been taught.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://www.amazon.com/dp/1732237506" rel="noopener">Paperback on Amazon</a>
+          <a class="btn btn-quiet" href="https://www.amazon.com/dp/B07C4GBLR9" rel="noopener">Ebook on Amazon</a>
+        </div>
+        <div class="stack">
+          <p>My first book. It covers money, taxes, jobs, law, and college (or not college).</p>
+          <p>There is also an audiobook, narrated by an AI voice, on <a href="https://www.amazon.com/dp/B07C4GBLR9" rel="noopener">the book’s Amazon page</a>.</p>
+          <p>Two shorter books are printed inside it in full: Benjamin Franklin&rsquo;s <cite>The Way to Wealth</cite>, and <cite>you, You, YOU are the Philosopher</cite>, by my grandfather, Alvin Chester.</p>
+          <p>If the cost is the obstacle, email me.</p>
+          <p data-email-slot><a class="textlink" href="mailto:danielhofsteinspeaker@gmail.com">danielhofsteinspeaker@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap stack-lg">
+      <h2>For a room, not one reader</h2>
+      <ul class="fits">
+        <li><h3>More than 20 copies</h3><p>Ordering for a class, a campus, or a conference? Orders of more than 20 copies come straight from me, by email.</p></li>
+        <li><h3>Signed copies</h3><p>I sign books for free. Email me for a signed copy and the current price with shipping.</p></li>
+        <li><h3>At a seminar</h3><p>The book is never pitched from the stage. Whether it is at your event is your call.</p></li>
+        <li><h3>In K-12 schools</h3><p>Nothing is sold or promoted to students or families, and that includes this book.</p></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap stack-lg">
+      <h2>Also on the shelf</h2>
+      <ul class="shelf">
+        <li>
+          <h3><cite>The Way to Wealth</cite>, by Benjamin Franklin</h3>
+          <p>A public domain work. I published an inexpensive edition because everyone should read it.</p>
+          <p class="links"><a class="textlink" href="https://www.amazon.com/dp/1980800332" rel="noopener">Paperback</a><a class="textlink" href="https://www.amazon.com/dp/B07C2TCR39" rel="noopener">Ebook</a><a class="textlink" href="https://www.audible.com/pd/The-Way-to-Wealth-Audiobook/B07F2Q8L8W" rel="noopener">Audiobook</a></p>
+        </li>
+        <li>
+          <h3><cite>you, You, YOU are the Philosopher</cite>, by Alvin Chester</h3>
+          <p>My grandfather&rsquo;s guide to developing your own personal philosophy. I edited it and helped him publish it.</p>
+          <p class="links"><a class="textlink" href="https://www.amazon.com/dp/1520242611" rel="noopener">Paperback</a><a class="textlink" href="https://www.amazon.com/dp/B01DPGI71O" rel="noopener">Ebook</a></p>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="call">
+    <div class="wrap">
+      <h2>Want the seminar that goes with it?</h2>
+      <p>The audience picks the topics. A call is the fastest way to find out whether it fits your room.</p>
+      <a class="btn" href="#book">Book a call</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== BOOK A CALL ============================== -->
+<section data-page="book" aria-labelledby="book-h">
+  <div class="band">
+    <div class="wrap page-head">
+      <h1 id="book-h" tabindex="-1">Book a call</h1>
+      <p class="lead">Pick a time on the calendar, or send me the basics and I&rsquo;ll reply with times. Either way, you will know quickly whether I fit your room.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols cols-2">
+      <div class="stack-lg">
+        <h2>Pick a time</h2>
+        <div id="calendar">
+          <a class="btn" href="https://calendar.app.google/34nNXvaNUgAk4H3YA" rel="noopener">Open the calendar</a>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <h2>Or send the basics</h2>
+        <form class="form" id="book-form" novalidate>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-org">Organization</label>
+            <input id="f-org" name="organization" type="text" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="f-aud">Audience type</label>
+            <select id="f-aud" name="audience" required>
+              <option value="">Choose one</option>
+              <option>Cruise line or booking agency</option>
+              <option>K-12 school or district</option>
+              <option>College or university</option>
+              <option>Trade show, conference, or association</option>
+              <option>Employer</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-from">Earliest date</label>
+              <input id="f-from" name="from" type="date" required>
+            </div>
+            <div class="field">
+              <label for="f-to">Latest date</label>
+              <input id="f-to" name="to" type="date" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-size">Group size</label>
+            <input id="f-size" name="size" type="text" inputmode="numeric" placeholder="For example, 250" required>
+          </div>
+          <p class="muted" id="form-error" role="alert" hidden></p>
+          <div class="actions">
+            <button class="btn" type="submit" id="submit-btn">Prepare my request</button>
+          </div>
+          <p class="muted">I use these details to reply to you, and for nothing else.</p>
+        </form>
+
+        <div class="result" id="form-result" hidden tabindex="-1">
+          <h3 id="result-h">Your request is ready to send.</h3>
+          <pre id="form-summary"></pre>
+          <div class="actions">
+            <button class="btn btn-quiet btn-small" type="button" id="copy-btn">Copy request</button>
+            <a class="textlink" id="mail-link" href="#book" hidden>Open in your email app</a>
+          </div>
+          <p class="muted" id="result-note"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap stack">
+      <h2>What happens on the call</h2>
+      <ul class="plain">
+        <li>You describe the audience, the date, and the room</li>
+        <li>I tell you which version fits, and what it needs</li>
+        <li>You get a one-page outline afterward to share with whoever signs off</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>Daniel Hofstein</strong>, personal finance speaker. Las Vegas, Nevada.</p>
+    <ul class="foot-nav" aria-label="Footer">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#cruise">Cruise lines</a></li>
+      <li><a href="#schools">K-12 schools</a></li>
+      <li><a href="#colleges">Colleges</a></li>
+      <li><a href="#trade-shows">Trade shows</a></li>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#13th-grade">The book</a></li>
+      <li><a href="#book">Book a call</a></li>
+    </ul>
+    <p class="muted">Talks are education, not individual investment advice. Nothing is sold from the stage.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---- Site settings: fill these in to make booking live ---- */
+  var SITE = {
+    bookingEmail: "danielhofsteinspeaker@gmail.com",   /* for example "hello@yourdomain.com" */
+    calendarUrl: "https://calendar.app.google/34nNXvaNUgAk4H3YA",   /* the booking page link */
+    calendarEmbedUrl: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3-w_KolPjho795EQSfY832DckkRW3aVWmRD5I2qWp7AJkYk4CuCsgv1IRPxjgHCso-PvVUAxvr?gv=true",   /* the src address from the booking page's inline embed code. Empty means the page shows the button only. */
+    formEndpoint: "",   /* for example "https://formspree.io/f/abcdwxyz". Empty means the form hands the visitor a ready-to-send request. */
+    videoUrl: ""        /* an embed address, for example "https://www.youtube.com/embed/VIDEO_ID" */
+  };
+  var inClaude = typeof window.claude !== "undefined";
+
+  var root = document.documentElement;
+  root.classList.add("js");
+
+  /* ---- Pages ---- */
+  var TITLES = {
+    home: "Daniel Hofstein Speaker Site",
+    cruise: "Cruise Lines | Daniel Hofstein",
+    schools: "K-12 Schools | Daniel Hofstein",
+    colleges: "Colleges | Daniel Hofstein",
+    "trade-shows": "Trade Shows and Associations | Daniel Hofstein",
+    "13th-grade": "13th Grade | Daniel Hofstein",
+    talks: "Talks | Daniel Hofstein",
+    about: "About | Daniel Hofstein",
+    book: "Book a Call | Daniel Hofstein"
+  };
+  var pages = Array.prototype.slice.call(document.querySelectorAll("[data-page]"));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-nav]"));
+
+  function currentRoute() {
+    var name = (location.hash || "").replace(/^#/, "");
+    return Object.prototype.hasOwnProperty.call(TITLES, name) ? name : "home";
+  }
+
+  function show(name, moveFocus) {
+    pages.forEach(function (p) {
+      p.classList.toggle("is-active", p.getAttribute("data-page") === name);
+    });
+    navLinks.forEach(function (a) {
+      if (a.getAttribute("data-nav") === name) { a.setAttribute("aria-current", "page"); }
+      else { a.removeAttribute("aria-current"); }
+    });
+    document.title = TITLES[name];
+    if (moveFocus) {
+      window.scrollTo(0, 0);
+      var h = document.getElementById(name + "-h");
+      if (h) { h.focus({ preventScroll: true }); }
+    }
+  }
+
+  window.addEventListener("hashchange", function () {
+    if ((location.hash || "") === "#main") { return; }
+    show(currentRoute(), true);
+  });
+  show(currentRoute(), false);
+
+  document.getElementById("skip-link").addEventListener("click", function (e) {
+    e.preventDefault();
+    document.getElementById("main").focus();
+  });
+
+  /* ---- The board ---- */
+  var KIND = { own: "Own", time: "Time", nerve: "Nerve", rules: "Rules" };
+  var TILES = [
+    [2, "nerve", "Losses Hurt Twice", "Why a $100 loss feels twice as big as a $100 win, and what that does to a portfolio."],
+    [3, "own", "Three Funds and You’re Done", "The whole investable world in three cheap funds, and the one decision left after that."],
+    [4, "own", "The Four Percent", "Twenty-five sealed envelopes show why almost all of the stock market’s gains come from a handful of companies."],
+    [5, "nerve", "Real or Random?", "Five price charts. Some are real stocks and some are coin flips. The room votes."],
+    [6, "rules", "Six Months of Oh-No Money", "What an emergency fund is for, which is not what most people think."],
+    [9, "own", "Nine Out of Ten Pros", "Name a fund manager who beat the market for 20 years. Take your time."],
+    [10, "time", "The Ten Best Days", "The market’s best days and worst days arrive together, which is bad news for anyone trying to dodge one of them."],
+    [12, "own", "Twelve Percent, Guaranteed", "Scam or legit? Five offers, one vote each, and four warning signs to take home."],
+    [13, "nerve", "Unlucky or Wrong?", "A good decision can end badly and a bad one can pay off. The room sorts out which is which."],
+    [15, "own", "The Vending Machine", "What you would pay for a machine that earns $1,000 a year, and why that is all a stock price is."],
+    [20, "nerve", "The $20 Bill Auction", "A $20 bill sells for more than $20, live, and everyone learns about sunk costs."],
+    [21, "own", "Learn to Count Cards in Five Minutes or Less", "The room counts a deck out loud, then finds out why it is a terrible retirement plan."],
+    [24, "rules", "The Only Guaranteed 24%", "The one investment with a guaranteed return, hiding on a credit card statement."],
+    [25, "rules", "What’s Your Number?", "Multiply any monthly expense by 300 to see what it really costs."],
+    [26, "rules", "Twenty-Six Paydays", "Why a decision made once beats one you have to make every payday."],
+    [27, "own", "The Free Steak Dinner", "A 30-second sales pitch, and a room that shouts every time it spots a trick."],
+    [28, "own", "The Coin That Pays 60%", "Everyone gets $25 and a coin tilted in their favor. A surprising number go broke."],
+    [30, "rules", "Your Mortgage Is a Leveraged Buyout", "What Wall Street calls an LBO, most people call a house."],
+    [40, "rules", "A Thousand Paychecks", "How many working years a 10% savings rate costs you, and how many a 25% rate gives back."],
+    [41, "rules", "The 401(k) Menu", "Three things to find in any workplace plan, starting with the free money."],
+    [42, "time", "Forty-Two Folds", "Fold a sheet of paper 42 times and guess how thick it gets. Most guesses are off by a few hundred thousand miles."],
+    [44, "rules", "Who’s Richer?", "Two neighbors, one new truck, and two balance sheets."],
+    [46, "nerve", "Two, Four, Six", "A number game that shows how people fool themselves, in about four minutes."],
+    [47, "nerve", "The First Number You Hear", "Half the room sees one number, half sees another, and it changes what everyone guesses."],
+    [50, "time", "Fifty Cents on the Dollar", "The Price Is Right, inflation edition."],
+    [72, "time", "The Rule of 72", "Divide 72 by an interest rate and you get the years it takes money to double. For you, or against you."],
+    [87, "time", "1987", "The day the Dow fell 22.6%, and what you would have done."],
+    [88, "nerve", "The Luckiest Person in the Room", "Everyone stands, a coin is flipped, and the last one standing explains their strategy."],
+    [90, "nerve", "90% Sure", "Five questions that show how much more confident we are than correct."],
+    [99, "own", "The 99% Trap", "A 1% fee sounds like keeping 99%. Over 40 years it is closer to 69%."]
+  ];
+
+  var board = document.getElementById("board");
+  var pick = document.getElementById("pick");
+  var pickNum = document.getElementById("pick-num");
+  var pickKind = document.getElementById("pick-kind");
+  var pickTitle = document.getElementById("pick-title");
+  var pickTease = document.getElementById("pick-tease");
+  var tileButtons = [];
+
+  function choose(i) {
+    var t = TILES[i];
+    tileButtons.forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+    pick.className = "pick k-" + t[1];
+    pickNum.textContent = String(t[0]);
+    pickKind.textContent = KIND[t[1]];
+    pickTitle.textContent = t[2];
+    pickTease.textContent = t[3];
+  }
+
+  TILES.forEach(function (t, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "tile k-" + t[1];
+    b.textContent = String(t[0]);
+    b.setAttribute("aria-label", "Number " + t[0] + ", " + KIND[t[1]] + ": " + t[2]);
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () { choose(i); });
+    board.appendChild(b);
+    tileButtons.push(b);
+  });
+  choose(25);
+
+  /* ---- Copy buttons: paste-ready bios, lineups, notes, and listings ---- */
+  function copyText(text, statusEl) {
+    var say = function (msg) { if (statusEl) { statusEl.textContent = msg; } };
+    var failed = function () { say("Copy did not work here. Select the text and copy it by hand."); };
+    try {
+      navigator.clipboard.writeText(text).then(function () { say("Copied."); }, failed);
+    } catch (err) { failed(); }
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (!btn) { return; }
+    var src = document.getElementById(btn.getAttribute("data-copy"));
+    if (src) { copyText(src.innerText.trim(), btn.parentNode.querySelector("[role='status']")); }
+  });
+
+  /* ---- Cruise lines: build the series by number of sea days ---- */
+  var LINEUPS = {
+    3: ["trouble", "cards", "decide"],
+    4: ["trouble", "cards", "luck", "decide"],
+    5: ["trouble", "cards", "four", "luck", "decide"],
+    6: ["trouble", "cards", "four", "penny", "luck", "decide"]
+  };
+  var COUNT_WORDS = { 3: "three", 4: "four", 5: "five", 6: "six" };
+  var seriesList = document.getElementById("series-list");
+  var seriesStatus = document.getElementById("series-status");
+  var seriesButtons = Array.prototype.slice.call(document.querySelectorAll("#series-seg button"));
+  var seriesTalks = {};
+  Array.prototype.forEach.call(seriesList.children, function (li) {
+    seriesTalks[li.getAttribute("data-talk")] = li;
+  });
+
+  function setSeries(days) {
+    var order = LINEUPS[days];
+    Object.keys(seriesTalks).forEach(function (key) {
+      seriesTalks[key].hidden = order.indexOf(key) === -1;
+    });
+    order.forEach(function (key, i) {
+      var li = seriesTalks[key];
+      li.querySelector(".when").textContent = "Sea day " + (i + 1);
+      seriesList.appendChild(li);
+    });
+    document.getElementById("series-count").textContent = COUNT_WORDS[days];
+    seriesButtons.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-days") === String(days)));
+    });
+    seriesStatus.textContent = "";
+  }
+  seriesButtons.forEach(function (b) {
+    b.addEventListener("click", function () { setSeries(Number(b.getAttribute("data-days"))); });
+  });
+  setSeries(6);
+
+  document.getElementById("series-copy").addEventListener("click", function () {
+    var lines = ["Enrichment series with Daniel Hofstein. Each talk is 45 minutes.", ""];
+    Array.prototype.forEach.call(seriesList.children, function (li) {
+      if (li.hidden) { return; }
+      lines.push(li.querySelector(".when").textContent + ": " + li.querySelector("h4").textContent);
+      lines.push(li.querySelector("p").textContent);
+      lines.push("");
+    });
+    copyText(lines.join("\n").trim(), seriesStatus);
+  });
+
+  /* ---- K-12: one sample session per grade band ---- */
+  var planButtons = Array.prototype.slice.call(document.querySelectorAll("#plan-seg button"));
+  var planPanels = Array.prototype.slice.call(document.querySelectorAll("[data-band-panel]"));
+  function setBand(band) {
+    planPanels.forEach(function (p) { p.hidden = p.getAttribute("data-band-panel") !== band; });
+    planButtons.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-band") === band));
+    });
+  }
+  planButtons.forEach(function (b) {
+    b.addEventListener("click", function () { setBand(b.getAttribute("data-band")); });
+  });
+  setBand("68");
+
+  /* ---- Video clip: appears once its address is set ---- */
+  if (/^https:\/\//.test(SITE.videoUrl)) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-video-heading]"), function (h) {
+      h.textContent = h.getAttribute("data-video-heading");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-video-slot]"), function (slot) {
+      var holder = document.createElement("div");
+      if (inClaude) {
+        /* Inside Claude a page cannot embed another site, so the clip opens as a link. */
+        var watch = document.createElement("a");
+        watch.className = "btn btn-quiet";
+        watch.href = SITE.videoUrl;
+        watch.rel = "noopener";
+        watch.textContent = "Watch the clip";
+        holder.appendChild(watch);
+      } else {
+        holder.className = "video";
+        var clip = document.createElement("iframe");
+        clip.src = SITE.videoUrl;
+        clip.title = "Daniel Hofstein speaking, video clip";
+        clip.loading = "lazy";
+        clip.allow = "fullscreen; picture-in-picture";
+        clip.setAttribute("allowfullscreen", "");
+        holder.appendChild(clip);
+      }
+      slot.parentNode.replaceChild(holder, slot);
+      var band = holder.closest("[data-video-band]");
+      if (band) { band.hidden = false; }
+    });
+  }
+
+  /* ---- Trade shows: what fits in each slot length ---- */
+  var slotButtons = Array.prototype.slice.call(document.querySelectorAll("#slot-seg button"));
+  var slotPanels = Array.prototype.slice.call(document.querySelectorAll("[data-slot-panel]"));
+  function setSlot(minutes) {
+    slotPanels.forEach(function (p) { p.hidden = p.getAttribute("data-slot-panel") !== minutes; });
+    slotButtons.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-slot") === minutes));
+    });
+  }
+  slotButtons.forEach(function (b) {
+    b.addEventListener("click", function () { setSlot(b.getAttribute("data-slot")); });
+  });
+  setSlot("60");
+
+  /* ---- Email address: shown wherever a page says "email me", once it is set ---- */
+  if (SITE.bookingEmail) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-email-slot]"), function (slot) {
+      var mail = document.createElement("a");
+      mail.className = "textlink";
+      mail.href = "mailto:" + SITE.bookingEmail;
+      mail.textContent = SITE.bookingEmail;
+      slot.textContent = "";
+      slot.classList.remove("muted");
+      slot.appendChild(mail);
+    });
+  }
+
+  /* ---- Booking calendar ---- */
+  if (/^https:\/\//.test(SITE.calendarUrl)) {
+    var cal = document.getElementById("calendar");
+    cal.textContent = "";
+    var open = document.createElement("a");
+    open.className = "btn";
+    open.href = SITE.calendarUrl;
+    open.rel = "noopener";
+    open.textContent = "Open the calendar";
+    cal.appendChild(open);
+    if (!inClaude && /^https:\/\//.test(SITE.calendarEmbedUrl)) {
+      var frame = document.createElement("iframe");
+      frame.src = SITE.calendarEmbedUrl;
+      frame.title = "Booking calendar";
+      frame.loading = "lazy";
+      frame.style.cssText = "width:100%;height:42rem;border:1px solid var(--rule);border-radius:8px;margin-top:1rem;background:var(--surface)";
+      cal.appendChild(frame);
+    }
+  }
+
+  /* ---- Booking form ----
+     With a form address set, on a real web host, the form sends.
+     Otherwise it builds a request the visitor sends themselves, and it never claims to have sent anything. */
+  var form = document.getElementById("book-form");
+  var result = document.getElementById("form-result");
+  var resultHead = document.getElementById("result-h");
+  var summary = document.getElementById("form-summary");
+  var formError = document.getElementById("form-error");
+  var mailLink = document.getElementById("mail-link");
+  var resultNote = document.getElementById("result-note");
+  var copyBtn = document.getElementById("copy-btn");
+  var submitBtn = document.getElementById("submit-btn");
+  var canSend = /^https:\/\//.test(SITE.formEndpoint) && !inClaude;
+  var SUBMIT_LABEL = canSend ? "Send my request" : "Prepare my request";
+  submitBtn.textContent = SUBMIT_LABEL;
+
+  function showPrepared(text, org, sendFailed) {
+    resultHead.textContent = sendFailed ? "That did not send. Your request is ready to copy." : "Your request is ready to send.";
+    summary.textContent = text;
+    copyBtn.hidden = false;
+    copyBtn.textContent = "Copy request";
+    if (SITE.bookingEmail) {
+      mailLink.href = "mailto:" + SITE.bookingEmail +
+        "?subject=" + encodeURIComponent("Speaking inquiry: " + org) +
+        "&body=" + encodeURIComponent(text);
+      mailLink.hidden = false;
+      resultNote.textContent = "Send it to " + SITE.bookingEmail + ". Nothing has been sent yet.";
+    } else {
+      mailLink.hidden = true;
+      resultNote.textContent = "Placeholder: this form has no inbox yet. Add a booking email in the site settings and this request will open as a ready-to-send email.";
+    }
+    result.hidden = false;
+    result.focus();
+  }
+
+  function showSent(text) {
+    resultHead.textContent = "Sent.";
+    summary.textContent = text;
+    copyBtn.hidden = true;
+    mailLink.hidden = true;
+    resultNote.textContent = "Your request is on its way to Daniel. He will reply to the email address you gave.";
+    result.hidden = false;
+    result.focus();
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var missing = Array.prototype.filter.call(form.elements, function (el) {
+      return el.required && !String(el.value).trim();
+    });
+    if (missing.length) {
+      formError.textContent = "Please fill in every field. The first empty one is “" +
+        form.querySelector("label[for='" + missing[0].id + "']").textContent + ".”";
+      formError.hidden = false;
+      missing[0].focus();
+      return;
+    }
+    var d = form.elements;
+    if (!/^\S+@\S+\.\S+$/.test(d.email.value.trim())) {
+      formError.textContent = "That email address does not look complete.";
+      formError.hidden = false;
+      d.email.focus();
+      return;
+    }
+    formError.hidden = true;
+    var org = d.organization.value.trim();
+    var fields = {
+      name: d.name.value.trim(),
+      email: d.email.value.trim(),
+      organization: org,
+      audience: d.audience.value,
+      earliest_date: d.from.value,
+      latest_date: d.to.value,
+      group_size: d.size.value.trim()
+    };
+    var text = [
+      "Speaking inquiry for Daniel Hofstein",
+      "",
+      "Name: " + fields.name,
+      "Email: " + fields.email,
+      "Organization: " + fields.organization,
+      "Audience type: " + fields.audience,
+      "Date range: " + fields.earliest_date + " to " + fields.latest_date,
+      "Group size: " + fields.group_size
+    ].join("\n");
+
+    if (!canSend) { showPrepared(text, org, false); return; }
+
+    fields._subject = "Speaking inquiry: " + org;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending";
+    fetch(SITE.formEndpoint, {
+      method: "POST",
+      headers: { "Accept": "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify(fields)
+    }).then(function (r) {
+      if (!r.ok) { throw new Error("send"); }
+      showSent(text);
+      form.reset();
+    }).catch(function () {
+      showPrepared(text, org, true);
+    }).then(function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = SUBMIT_LABEL;
+    });
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var done = function (ok) { copyBtn.textContent = ok ? "Copied" : "Copy failed. Select the text above"; };
+    try {
+      navigator.clipboard.writeText(summary.textContent).then(function () { done(true); }, function () { done(false); });
+    } catch (err) { done(false); }
+  });
+
+  /* ---- Speaker sheets ----
+     On an ordinary web host the links are plain PDF links.
+     Inside Claude, a page cannot start a download on its own, so the save goes through the downloads capability. */
+  var sheetLinks = Array.prototype.slice.call(document.querySelectorAll(".sheet-link"));
+  var sheetNote = function (link, msg) {
+    var note = link.closest(".page-head").querySelector(".sheet-note");
+    note.textContent = msg;
+    note.hidden = !msg;
+  };
+  var claudeApi = window.claude && typeof window.claude.use === "function" ? window.claude : null;
+
+  if (!claudeApi) {
+    /* Hide a link only when the host says the file is definitely not there. */
+    sheetLinks.forEach(function (link) {
+      fetch(link.getAttribute("href"), { method: "HEAD" }).then(function (r) {
+        if (r.status === 404 || r.status === 410) {
+          link.hidden = true;
+          sheetNote(link, "Placeholder: the one-page speaker sheet (PDF) appears here once its file sits in the site’s sheets folder.");
+        }
+      }).catch(function () {});
+    });
+  } else {
+    var NO_SAVE = "The speaker sheet (PDF) cannot be saved from this view.";
+    var SAVE_ERRORS = {
+      rate_limited: "Another save is still open. Try again in a moment.",
+      host_unavailable: "This app cannot save files. Open this page in a browser or on a computer to save the speaker sheet."
+    };
+    var downloadsApi = null;
+    var sheetBlobs = {};
+    var sheetFailed = function (link, err) {
+      if (err && err.code === "declined") { return; }
+      sheetNote(link, (err && SAVE_ERRORS[err.code]) || NO_SAVE);
+    };
+    var loadSheet = function (link) {
+      var name = link.getAttribute("data-sheet");
+      if (sheetBlobs[name]) { return Promise.resolve(sheetBlobs[name]); }
+      return fetch(link.getAttribute("href")).then(function (r) {
+        if (!r.ok) { throw new Error("missing"); }
+        return r.blob();
+      }).then(function (blob) { sheetBlobs[name] = blob; return blob; });
+    };
+    var downloadsReady = claudeApi.use("downloads").then(function (ns) {
+      downloadsApi = ns || null;
+      sheetLinks.forEach(function (link) {
+        if (downloadsApi) { loadSheet(link).catch(function () {}); }
+        else { link.hidden = true; sheetNote(link, NO_SAVE); }
+      });
+      return downloadsApi;
+    }, function () { return null; });
+
+    sheetLinks.forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        sheetNote(link, "");
+        var name = link.getAttribute("data-sheet");
+        /* With the file already loaded, the save starts inside the click itself. */
+        if (downloadsApi && sheetBlobs[name]) {
+          downloadsApi.save({ filename: name, data: sheetBlobs[name] }).catch(function (err) { sheetFailed(link, err); });
+          return;
+        }
+        downloadsReady.then(function (ns) {
+          if (!ns) { throw { code: "unavailable" }; }
+          return loadSheet(link).then(function (blob) { return ns.save({ filename: name, data: blob }); });
+        }).catch(function (err) { sheetFailed(link, err); });
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
