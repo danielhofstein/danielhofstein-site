@@ -122,6 +122,7 @@ section + section { border-top: 1px solid var(--rule); }
 @media (prefers-reduced-motion: no-preference) { .board-box { animation: bulbs 1.4s steps(1) infinite; } }
 .board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; max-width: 26rem; }
 .tile { aspect-ratio: 1 / 1; min-height: 2.75rem; padding: 0; border: 0; border-radius: 10px; background: var(--tile); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: clamp(1rem, 4.4vw, 1.3125rem); cursor: pointer; transform: rotate(var(--tilt, 0deg)); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); transition: transform 140ms ease; }
+.tile-more { grid-column: span 4; display: grid; place-items: center; border: 2px dashed #FFC94A; border-radius: 10px; color: #FFFFFF; font-family: var(--display); font-weight: 700; font-size: clamp(0.9375rem, 3.8vw, 1.125rem); }
 .tile:hover { transform: rotate(0deg) scale(1.12); }
 .tile[aria-pressed="true"] { transform: rotate(0deg) scale(1.08); outline: 3px solid #FFFFFF; outline-offset: 2px; }
 .menu { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 1.25rem 1.25rem 0.5rem; display: grid; gap: 0.75rem; }
@@ -185,7 +186,7 @@ section + section { border-top: 1px solid var(--rule); }
     </div>
     <ol class="steps">
       <li><strong>The bell.</strong><span>A volunteer rings the opening bell, and a countdown clock starts where everyone can see it.</span></li>
-      <li><strong>The board.</strong><span>Thirty numbers go up, drawn from the topic categories that fit your audience. The room picks one by shout, by vote, or by question slip.</span></li>
+      <li><strong>The board.</strong><span>The numbers go up, drawn from the topic categories that fit your audience. The room picks one by shout, by vote, or by question slip.</span></li>
       <li><strong>The game.</strong><span>Every number is a game, a story, or an act with one idea attached. People scan a QR code, answer on their phones, buzz in, vote, stand up, and play.</span></li>
       <li><strong>Encore or next.</strong><span>The room decides whether to go deeper or move on.</span></li>
       <li><strong>The bell, again.</strong><span>When the clock hits zero, I stop. Mid-sentence, if necessary.</span></li>
@@ -254,43 +255,43 @@ section + section { border-top: 1px solid var(--rule); }
 (function () {
   var KIND = { own: "Own", time: "Time", nerve: "Nerve", rules: "Rules" };
   var TILES = [
-    [1, "own", "The 99% Trap", "A 1% fee sounds like keeping 99%. Over 40 years it is closer to 69%."],
-    [2, "nerve", "Losses Hurt Twice", "Why a $100 loss feels twice as big as a $100 win, and what that does to a portfolio."],
-    [3, "own", "Three Funds and You\u2019re Done", "The whole investable world in three cheap funds, and the one decision left after that."],
-    [4, "own", "The Four Percent", "Twenty-five sealed envelopes show why almost all of the stock market\u2019s gains come from a handful of companies."],
-    [5, "nerve", "Real or Random?", "Five price charts. Some are real stocks and some are coin flips. The room votes."],
-    [6, "rules", "Six Months of Oh-No Money", "What an emergency fund is for, which is not what most people think."],
-    [7, "time", "The Rule of 72", "Divide 72 by an interest rate and you get the years it takes money to double. For you, or against you."],
-    [8, "nerve", "The Luckiest Person in the Room", "Everyone stands, a coin is flipped, and the last one standing explains their strategy."],
-    [9, "own", "Nine Out of Ten Pros", "Name a fund manager who beat the market for 20 years. Take your time."],
-    [10, "time", "The Ten Best Days", "The market\u2019s best days and worst days arrive together, which is bad news for anyone trying to dodge one of them."],
-    [11, "rules", "Who\u2019s Richer?", "Two neighbors, one new truck, and two balance sheets."],
-    [12, "own", "Twelve Percent, Guaranteed", "Scam or legit? Five offers, one vote each, and four warning signs to take home."],
-    [13, "nerve", "Unlucky or Wrong?", "A good decision can end badly and a bad one can pay off. The room sorts out which is which."],
-    [14, "rules", "The 401(k) Menu", "Three things to find in any workplace plan, starting with the free money."],
-    [15, "own", "The Vending Machine", "What you would pay for a machine that earns $1,000 a year, and why that is all a stock price is."],
-    [16, "nerve", "Two, Four, Six", "A number game that shows how people fool themselves, in about four minutes."],
-    [17, "nerve", "The First Number You Hear", "Half the room sees one number, half sees another, and it changes what everyone guesses."],
-    [18, "rules", "A Thousand Paychecks", "How many working years a 10% savings rate costs you, and how many a 25% rate gives back."],
-    [19, "time", "1987", "The day the Dow fell 22.6%, and what you would have done."],
-    [20, "time", "$10 a Year, Forever", "One winner chooses: $10 a year forever, or one amount today. The room works out what forever is worth."],
-    [21, "own", "Learn to Count Cards in Five Minutes or Less", "The room counts a deck out loud, then finds out why it is a terrible retirement plan."],
-    [22, "time", "Forty-Two Folds", "Fold a sheet of paper 42 times and guess how thick it gets. Most guesses are off by a few hundred thousand miles."],
-    [23, "time", "Fifty Cents on the Dollar", "The Price Is Right, inflation edition."],
-    [24, "rules", "The Only Guaranteed 24%", "The one investment with a guaranteed return, hiding on a credit card statement."],
-    [25, "rules", "What\u2019s Your Number?", "Multiply any monthly expense by 300 to see what it really costs."],
-    [26, "rules", "Twenty-Six Paydays", "Why a decision made once beats one you have to make every payday."],
-    [27, "own", "The Free Steak Dinner", "A free dinner invitation, and a room that shouts every time it spots a trick."],
-    [28, "own", "The Coin That Pays 60%", "Everyone gets $25 and a coin tilted in their favor. A surprising number go broke."],
-    [29, "nerve", "90% Sure", "Five questions that show how much more confident we are than correct."],
-    [30, "rules", "Your Mortgage Is a Leveraged Buyout", "What Wall Street calls an LBO, most people call a house."]
+    [1, "own", "The Coin That Pays 60%", "Everyone gets $25 and a coin tilted in their favor. A surprising number go broke."],
+    [2, "own", "How to Think About a P/E Ratio", "Everything you need to know in one ratio?"],
+    [3, "own", "Pay Yourself First", "Savings that wait for what's left over get nothing. Move the money before you can spend it, and always have more invested every month."],
+    [4, "own", "Get Rich Quick: Ponzi Schemes, Sports Betting, and Twelve Percent, Guaranteed", "Three offers that sound great. The room hunts for the catch."],
+    [5, "own", "The 20-Year Retirement Plan", "What it takes to make work optional 20 years from today."],
+    [6, "own", "Would You Rather?", "A mini game show!"],
+    [7, "own", "The Drag", "Why that triple-leveraged ETF may not be all it's cracked up to be."],
+    [8, "own", "Roth versus traditional", "Pay the tax now or pay it later. Retirement accounting explained."],
+    [9, "own", "Simple, Not Easy: Six-Pack Abs and a Million Dollars", "Everyone knows how to get both. Eat less, move more, spend less, invest more. Discuss."],
+    [10, "own", "The Rule of 72", "How to compound your money."],
+    [11, "own", "Should I Buy TJ Maxx Stock?", "You shop there, so should you own it? The room runs one real company through a few simple questions."],
+    [12, "own", "It's Bad Luck to Be Superstitious", "Lucky socks, hot streaks, and stocks that are \"due.\" How to tell a pattern from a coincidence."],
+    [13, "own", "The Only Guaranteed 24%", "The one investment with a guaranteed return."],
+    [14, "own", "Stocks, Brokerages, and Index Funds: What's What?", "Three words everyone nods along to. What you own, where it lives, and how to own a little of everything."],
+    [15, "own", "$10 a Year, Forever", "One winner chooses."],
+    [16, "own", "Who Wants to Be a Millionaire?", "A mini game show!"],
+    [17, "own", "You Only Know Enough to Get in Trouble", "A few things you should consider before investing."],
+    [18, "own", "The 1% That Eats Your Money", "Is hiring an advisor worthwhile?"],
+    [19, "own", "Twenty Business Ideas You Can Steal", "Exactly what it sounds like."],
+    [20, "own", "Learn to Count Cards in Five Minutes or Less", "Rule #1: don't get caught, and this never happened."],
+    [21, "own", "Price Is What You Pay, Value Is What You Get", "And advice from Warren Buffett."],
+    [22, "own", "The Proper Order for Building Wealth", "A discussion."],
+    [23, "own", "Fact or Fiction?", "Money claims you've heard your whole life. The room votes, then sees the numbers."],
+    [24, "own", "More Risk, Less Reward?", "How the risk/reward curve truly works."],
+    [25, "own", "A Tribute to the GOATs: Standing on the Shoulders of Giants", "The greatest investors in a few minutes each, and the handful of things they all agreed on."],
+    [26, "own", "You Only Have to Get Rich Once", "Charlie Munger's advice."],
+    [27, "own", "The Luckiest Person in the Room", "Let's play a game."],
+    [28, "own", "How to Save the World: Eliminate All Debt?", "What did the old world know that we forgot?"],
+    [29, "own", "The Retirement Account Menu: 401(k), 403(b), 457, and SEP", "Let's discuss the government and your employer."],
+    [30, "own", "Invest in Chips, Buy the Dip", "You have to be in the room for this one."]
   ];
   var board = document.getElementById("board");
   var menu = document.getElementById("menu");
   var tiles = [], rows = [], details = [];
   var modern = window.CSS && CSS.supports && CSS.supports("color", "oklch(0.5 0.1 0)");
   function shade(i) {
-    var hue = ((i * 11) % 30) * 12;
+    var hue = ((i * 11) % TILES.length) * (360 / TILES.length);
     return modern ? "oklch(0.82 0.15 " + hue + ")" : "hsl(" + hue + ", 85%, 68%)";
   }
   function tilt(i) { return (((i * 7) % 5) - 2) * 1.2 + "deg"; }
