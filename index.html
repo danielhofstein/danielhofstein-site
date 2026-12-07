@@ -12,7 +12,7 @@
 <meta name="description" content="The personal finance seminar where the audience picks the topics. For conferences, trade shows, employers, colleges, and schools.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500;0,700;1,500&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 :root {
   /* Layout idea: one narrow column in banknote inks. The four-color board is the loud thing. Single light theme by choice. */
@@ -41,12 +41,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.12; m
 p { margin: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 .wrap { max-width: 60rem; margin-inline: auto; padding-inline: 1.5rem; }
-.btn { display: inline-block; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); border-radius: 999px; padding: 0.8rem 1.6rem; font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none; }
-.btn:hover { background: var(--accent); border-color: var(--accent); }
+.btn { display: inline-block; background: linear-gradient(100deg, #1B5FB0, #0F7F5C); color: #FFFFFF; border: 0; box-shadow: 0 3px 0 rgba(21, 35, 28, 0.22); border-radius: 999px; padding: 0.8rem 1.6rem; font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none; }
+.btn:hover { filter: brightness(1.12) saturate(1.1); }
 .label { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-section { padding-block: 4rem; }
+section { padding-block: 2.5rem; }
 section + section { border-top: 1px solid var(--rule); }
-@media (min-width: 48rem) { section { padding-block: 5.5rem; } }
+@media (min-width: 48rem) { section { padding-block: 3.25rem; } }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -68,15 +68,15 @@ section + section { border-top: 1px solid var(--rule); }
 <main id="top">
 
 <style>
-.hero { padding-block: 3.5rem 4rem; }
-.hero .wrap { display: grid; gap: 2.5rem; align-items: center; }
-.hero-text { display: grid; gap: 1.5rem; justify-items: start; }
+.hero { padding-block: 2rem 2.5rem; }
+.hero .wrap { display: grid; gap: 1.75rem; align-items: center; }
+.hero-text { display: grid; gap: 1.125rem; justify-items: start; }
 .hero h1 { font-size: clamp(2.125rem, 7vw, 3.5rem); letter-spacing: -0.01em; }
 .hero .sub { font-size: 1.1875rem; color: var(--muted); max-width: 34rem; }
 .hero .who { font-size: 0.9375rem; color: var(--muted); }
 .portrait { width: 100%; max-width: 20rem; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
 @media (min-width: 48rem) {
-  .hero { padding-block: 5.5rem; }
+  .hero { padding-block: 3.25rem; }
   .hero .wrap { grid-template-columns: minmax(0, 1fr) 20rem; gap: 4rem; }
 }
 </style>
@@ -94,23 +94,24 @@ section + section { border-top: 1px solid var(--rule); }
 </section>
 
 <style>
-.proof { padding-block: 3.5rem; }
-.proof blockquote { margin: 0; display: grid; gap: 1.25rem; }
-.proof blockquote p { font-family: var(--display); font-weight: 500; font-size: clamp(1.375rem, 4vw, 2rem); line-height: 1.3; max-width: 48rem; text-wrap: balance; }
-.proof footer { font-size: 0.9375rem; color: var(--muted); }
-.proof footer strong { color: var(--ink); font-weight: 600; }
+.proof { padding-block: 2.75rem; background: linear-gradient(120deg, #143A63, #0E5A47); color: #FFFFFF; border-top: 0; }
+.proof blockquote::before { content: "\201C"; font-family: var(--display); font-weight: 700; font-size: 6.5rem; line-height: 1; height: 3rem; color: #FFC94A; }
+.proof blockquote { margin: 0; display: grid; gap: 1rem; justify-items: center; text-align: center; }
+.proof blockquote p { font-family: var(--display); font-weight: 500; font-style: italic; font-size: clamp(1.75rem, 5.5vw, 2.75rem); line-height: 1.2; max-width: 44rem; text-wrap: balance; }
+.proof footer { font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: #C4D8CF; }
+.proof footer strong { color: #FFFFFF; font-weight: 600; }
 </style>
 <section class="proof" aria-label="Testimonial placeholder">
   <div class="wrap">
     <blockquote>
-      <p>&ldquo;A really, really good quote.&rdquo;</p>
+      <p>A really, really good quote.</p>
       <footer><strong>Testimonial Placeholder 1</strong>, organizer</footer>
     </blockquote>
   </div>
 </section>
 
 <style>
-.talks .wrap { display: grid; gap: 2.5rem; }
+.talks .wrap { display: grid; gap: 1.75rem; }
 .talks h2, .about h2, .close h2 { font-size: clamp(1.75rem, 4.8vw, 2.375rem); }
 .board-area { display: grid; gap: 2rem; align-items: start; }
 .board-box { display: grid; gap: 1rem; background: var(--ink); border: 6px dotted #FFC94A; border-radius: 18px; padding: 1.125rem; }
@@ -167,12 +168,11 @@ section + section { border-top: 1px solid var(--rule); }
         <ul class="menu-list" id="menu"></ul>
       </div>
     </div>
-    <p class="fits">Also available in 45 or 90 minutes.</p>
   </div>
 </section>
 
 <style>
-.hour .wrap { display: grid; gap: 2rem; }
+.hour .wrap { display: grid; gap: 1.5rem; }
 .hour h2 { font-size: clamp(1.75rem, 4.8vw, 2.375rem); }
 .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 1.5rem; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0 0.5rem; align-content: start; }
@@ -202,11 +202,12 @@ section + section { border-top: 1px solid var(--rule); }
 .about .body { display: grid; gap: 1.25rem; max-width: 38rem; }
 .about .body p { color: var(--muted); }
 .about .body p strong { color: var(--ink); font-weight: 600; }
-.quotes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; align-content: start; }
-.quotes li:nth-child(2) { border-left-color: var(--time); }
-.quotes li { border-left: 3px solid var(--nerve); padding-left: 1.125rem; display: grid; gap: 0.375rem; }
-.quotes q { quotes: "\201C" "\201D"; font-size: 1.0625rem; }
-.quotes span { font-size: 0.875rem; color: var(--muted); }
+.quotes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; align-content: start; }
+.quotes li::before { content: "\201C"; position: absolute; top: 0.375rem; left: 1rem; font-family: var(--display); font-weight: 700; font-size: 4rem; line-height: 1; color: var(--q, var(--time)); }
+.quotes li { position: relative; background: var(--surface); border-top: 5px solid var(--q, var(--time)); border-radius: 10px; padding: 3rem 1.25rem 1.25rem; display: grid; gap: 0.625rem; box-shadow: 0 10px 24px -16px rgba(21, 35, 28, 0.45); }
+.quotes li:nth-child(2) { --q: var(--own); }
+.quotes q { quotes: none; font-family: var(--display); font-style: italic; font-weight: 500; font-size: 1.3125rem; line-height: 1.3; }
+.quotes span { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 @media (min-width: 48rem) { .about .wrap { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4rem; } }
 </style>
 <section class="about" id="about">
@@ -228,7 +229,7 @@ section + section { border-top: 1px solid var(--rule); }
 
 <style>
 .close { text-align: left; }
-.close .wrap { display: grid; gap: 1.5rem; justify-items: start; }
+.close .wrap { display: grid; gap: 1.125rem; justify-items: start; }
 .close p { color: var(--muted); max-width: 32rem; }
 .close .guarantee { color: var(--ink); font-weight: 600; }
 .close .alt { font-size: 0.9375rem; }
