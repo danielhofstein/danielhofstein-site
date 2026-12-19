@@ -18,14 +18,17 @@ body { background: var(--ink); color: #fff; font-family: var(--body); font-size:
 h1, h2, p { margin: 0; }
 h1, h2 { font-family: var(--display); line-height: 1.12; text-wrap: balance; }
 button, input, textarea { font: inherit; color: inherit; }
-.app { max-width: 30rem; margin: 0 auto; min-height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
-.top { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1.125rem; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.app { max-width: 30rem; margin: 0 auto; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.top span { white-space: nowrap; } .top > span:first-child { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.75rem 1.125rem; padding-top: calc(0.75rem + env(safe-area-inset-top)); border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
 .dot { display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #C24A4A; margin-right: 0.4rem; }
-.dot.ok { background: #4FD08A; }
-main { padding: 1.5rem 1.125rem; display: grid; align-content: start; gap: 1.125rem; }
+.dot.ok { background: #4FD08A; } .dot.warn { background: var(--gold); } .dot.idle { background: #5E6E65; }
+#stall { background: var(--gold); color: var(--ink); font-weight: 600; font-size: 0.9375rem; padding: 0.5rem 1.125rem; text-align: center; }
+main { flex: 1 0 auto; padding: 1.5rem 1.125rem; display: grid; align-content: start; gap: 1.125rem; }
 .center { align-content: center; text-align: center; justify-items: center; }
 .kicker { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
-h1 { font-size: 2rem; } h2 { font-size: 1.5rem; }
+h1 { font-size: 2rem; } h2 { font-size: 1.5rem; overflow-wrap: anywhere; }
 .sub { color: var(--muted); }
 .btn { display: block; width: 100%; min-height: 3.25rem; border: 0; border-radius: 14px; background: var(--gold); color: var(--ink); font-weight: 700; font-size: 1.125rem; cursor: pointer; }
 .btn:disabled { opacity: 0.45; }
@@ -34,6 +37,7 @@ input[type=text], textarea { width: 100%; background: var(--deep); border: 1px s
 textarea { min-height: 6.5rem; resize: vertical; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 #code-in { text-align: center; font-size: 2rem; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 700; }
+.stack { display: grid; gap: 0.75rem; }
 .q { display: grid; gap: 0.6rem; }
 .q-label { font-weight: 700; font-size: 1.125rem; }
 .opts { display: grid; gap: 0.5rem; }
@@ -41,40 +45,54 @@ textarea { min-height: 6.5rem; resize: vertical; }
 .opt[aria-pressed=true] { background: var(--gold); color: var(--ink); border-color: var(--gold); font-weight: 700; }
 .scale { grid-template-columns: repeat(5, 1fr); } .scale .opt { text-align: center; font-weight: 700; padding: 0; }
 .ends { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--muted); }
-.big-num { display: grid; place-items: center; min-width: 5.5rem; height: 5.5rem; padding: 0 1rem; border-radius: 18px; background: var(--tile, var(--gold)); color: var(--ink); font-family: var(--display); font-size: 3rem; justify-self: start; }
+.big-num { display: grid; place-items: center; min-width: 5.5rem; height: 5.5rem; padding: 0 1rem; border-radius: 18px; background: var(--tile, var(--gold)); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 3rem; justify-self: start; }
+/* While a question is up, the topic shrinks to one small row so the answer buttons get the screen. */
+#p-tile.mini { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+#p-tile.mini .big-num { min-width: 3rem; height: 3rem; padding: 0 0.6rem; border-radius: 12px; font-size: 1.6rem; }
+#p-tile.mini h2 { font-size: 1.0625rem; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .pad { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-.ans { min-height: 6rem; border: 0; border-radius: 18px; font-family: var(--display); font-size: 2.75rem; color: var(--ink); cursor: pointer; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45); }
+.ans { position: relative; min-height: 5rem; min-height: min(6rem, 13.5vh); border: 0; border-radius: 18px; font-family: var(--display); font-weight: 700; font-size: 2.75rem; color: var(--ink); cursor: pointer; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45); }
 .ans:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
 .ans.dim { opacity: 0.3; }
 .ans.pick { outline: 4px solid #fff; outline-offset: 2px; }
+.ans.right::after { content: "\2713"; position: absolute; top: 0.4rem; right: 0.7rem; font: 700 1.5rem var(--body); }
 .ans:disabled { cursor: default; box-shadow: none; }
 .note { color: var(--muted); font-size: 0.9375rem; min-height: 1.4em; }
 .note.good { color: #4FD08A; font-weight: 700; } .note.bad { color: #FF9D8A; font-weight: 700; }
 .menu { list-style: none; margin: 0; padding: 0; }
 .menu li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.75rem; align-items: center; padding: 0.6rem 0; border-top: 1px solid var(--line); }
 .menu .n { display: grid; place-items: center; height: 2rem; border-radius: 8px; background: var(--tile); color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
-.menu .t { font-weight: 600; }
+.menu .t { font-weight: 600; overflow-wrap: anywhere; }
 .menu li.played { opacity: 0.38; } .menu li.played .n { background: #55645B; }
 .menu li.now .t { color: var(--gold); }
 .tabs { position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--deep); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .tab { min-height: 3.5rem; background: none; border: 0; font-weight: 700; color: var(--muted); cursor: pointer; border-top: 3px solid transparent; }
 .tab[aria-selected=true] { color: #fff; border-top-color: var(--gold); }
+@keyframes ping { 50% { background: var(--gold); color: var(--ink); } }
+.tab.ping { animation: ping 0.9s steps(1) infinite; }
 .keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.4rem; }
-.key { aspect-ratio: 1; border: 0; border-radius: 10px; background: var(--tile); color: var(--ink); font-weight: 700; font-size: 1.125rem; cursor: pointer; }
+.key { min-height: 2.9rem; border: 0; border-radius: 10px; background: var(--tile); color: var(--ink); font-weight: 700; font-size: 1.125rem; cursor: pointer; padding: 0; }
 .key.played { background: #2B3A32; color: #6B7B72; }
-.key.now { outline: 3px solid #fff; }
+.key.now { outline: 3px solid #fff; outline-offset: 1px; }
 .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: 0.5rem; }
 .row .btn { min-height: 2.9rem; font-size: 0.9375rem; }
+.rmsg { background: var(--card); border-radius: 12px; padding: 0.7rem 0.8rem; display: grid; gap: 0.5rem; }
+.rmsg.live { outline: 2px solid var(--gold); }
+.rmsg .who { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); overflow-wrap: anywhere; }
+.rmsg .txt { overflow-wrap: anywhere; }
+.pill { display: inline-block; min-width: 1.5em; margin-left: 0.4em; padding: 0 0.4em; border-radius: 99px; background: #C24A4A; color: #fff; font-size: 0.8125rem; }
+@media (prefers-reduced-motion: reduce) { .tab.ping { animation: none; border-top-color: var(--gold); } }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="top"><span><span class="dot" id="dot"></span><span id="top-l">Connecting</span></span><span id="top-r"></span></div>
+  <p id="stall" hidden>The show screen is reconnecting. Hang tight.</p>
 
   <main id="s-code" class="center" hidden>
     <p class="kicker">Play along</p>
     <h1>Enter the code on the big screen</h1>
-    <input type="text" id="code-in" maxlength="4" autocomplete="off" autocapitalize="characters" aria-label="Four-letter code">
+    <input type="text" id="code-in" maxlength="4" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Four-letter code">
     <button class="btn" id="code-go">Join</button>
   </main>
 
@@ -84,11 +102,17 @@ textarea { min-height: 6.5rem; resize: vertical; }
     <button class="btn ghost" id="wait-code" hidden>Enter a different code</button>
   </main>
 
+  <main id="s-ended" class="center" hidden>
+    <p class="kicker">That's the show</p>
+    <h1>Thanks for playing.</h1>
+    <button class="btn ghost" id="ended-code">Enter a new code</button>
+  </main>
+
   <main id="s-name" hidden>
     <p class="kicker">You're in</p>
     <h1>What should we call you?</h1>
     <p class="sub">First name or a nickname. Or stay anonymous.</p>
-    <input type="text" id="name-in" maxlength="30" autocomplete="given-name" placeholder="First name">
+    <input type="text" id="name-in" maxlength="30" autocomplete="given-name" placeholder="First name" aria-label="First name or nickname">
     <button class="btn" id="name-go">Continue</button>
     <button class="btn ghost" id="name-skip">Stay anonymous</button>
   </main>
@@ -101,23 +125,23 @@ textarea { min-height: 6.5rem; resize: vertical; }
   </main>
 
   <main id="s-play" hidden>
-    <div id="p-lobby" class="center" style="display:grid;gap:1rem;padding-top:3rem">
+    <div id="p-lobby" class="stack center" style="padding-top:3rem">
       <p class="kicker">You're in</p>
       <h1>Eyes on the big screen.</h1>
       <p class="sub">When the show starts, this turns into your game controller.</p>
     </div>
-    <div id="p-board" style="display:grid;gap:0.75rem" hidden>
+    <div id="p-board" class="stack" hidden>
       <p class="kicker">Pick a number</p>
       <h1>See one you'd hate to miss? Call it out.</h1>
-      <p class="sub">The menu tab has every number on the board.</p>
+      <p class="sub">The Menu tab has every number on the board.</p>
     </div>
-    <div id="p-tile" style="display:grid;gap:0.75rem" hidden>
+    <div id="p-tile" class="stack" hidden>
       <div class="big-num" id="t-num"></div>
       <h2 id="t-title"></h2>
     </div>
-    <div id="p-poll" style="display:grid;gap:0.75rem" hidden>
+    <div id="p-poll" class="stack" hidden>
       <div class="pad" id="pad"></div>
-      <p class="note" id="p-note"></p>
+      <p class="note" id="p-note" aria-live="polite"></p>
     </div>
   </main>
 
@@ -129,100 +153,150 @@ textarea { min-height: 6.5rem; resize: vertical; }
   <main id="s-ask" hidden>
     <p class="kicker">Ask or say anything</p>
     <h2>It goes straight to Daniel.</h2>
-    <textarea id="ask-in" maxlength="280" placeholder="A question, a comment, a heckle"></textarea>
+    <textarea id="ask-in" maxlength="280" placeholder="A question, a comment, a heckle" aria-label="Your message"></textarea>
     <button class="btn" id="ask-go">Send</button>
-    <p class="note" id="ask-note"></p>
+    <p class="note" id="ask-note" aria-live="polite"></p>
   </main>
 
   <main id="s-remote" hidden>
-    <p class="kicker">Host remote</p>
-    <div class="keys" id="keys"></div>
-    <div class="row"><button class="btn" data-a="flip">Flip card</button><button class="btn" data-a="back">Close card</button></div>
-    <div class="row"><button class="btn ghost" data-a="lobby">Lobby</button><button class="btn ghost" data-a="board">Board</button></div>
-    <p class="kicker" style="margin-top:0.5rem">Poll</p>
-    <div class="row"><button class="btn" data-a="pstart" data-n="2">A-B</button><button class="btn" data-a="pstart" data-n="3">A-C</button><button class="btn" data-a="pstart" data-n="4">A-D</button></div>
-    <div class="row"><button class="btn ghost" data-a="plock">Lock</button><button class="btn ghost" data-a="pclear">Clear</button></div>
-    <div class="row" id="rights"></div>
-    <p class="note" id="r-note"></p>
+    <div class="row"><button class="btn" id="r-tab-c">Controls</button><button class="btn ghost" id="r-tab-i">Inbox<span class="pill" id="r-count" hidden></span></button></div>
+    <p class="note" id="r-note" aria-live="polite"></p>
+    <div class="stack" id="r-controls">
+      <div class="keys" id="keys"></div>
+      <div class="row"><button class="btn" data-a="flip">Flip card</button><button class="btn" data-a="back">Close card</button><button class="btn ghost" data-a="put">Put back</button></div>
+      <div class="row"><button class="btn ghost" data-a="lobby">Lobby</button><button class="btn ghost" data-a="board">Board</button><button class="btn ghost" data-a="clock" id="r-clock">Start clock</button></div>
+      <p class="kicker" style="margin-top:0.5rem">Poll</p>
+      <div class="row"><button class="btn" data-a="pstart" data-n="2">A-B</button><button class="btn" data-a="pstart" data-n="3">A-C</button><button class="btn" data-a="pstart" data-n="4">A-D</button></div>
+      <div class="row"><button class="btn ghost" data-a="plock">Lock</button><button class="btn ghost" data-a="pclear">Clear</button></div>
+      <div class="row" id="rights"></div>
+    </div>
+    <div class="stack" id="r-inbox" hidden>
+      <p class="sub" id="r-in-empty">Nothing yet. Questions and comments from the room land here, oldest first. Only you see this list.</p>
+      <p class="sub" id="r-in-more" hidden></p>
+      <div class="stack" id="r-in-list"></div>
+      <button class="btn ghost" data-a="featoff" id="r-off" hidden>Take the message off the big screen</button>
+    </div>
   </main>
 
-  <nav class="tabs" id="tabs" hidden>
-    <button class="tab" data-tab="play" aria-selected="true">Play</button>
-    <button class="tab" data-tab="menu" aria-selected="false">Menu</button>
-    <button class="tab" data-tab="ask" aria-selected="false">Ask</button>
-  </nav>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Controller" hidden>
+    <button class="tab" id="tab-play" role="tab" aria-selected="true">Play</button>
+    <button class="tab" id="tab-menu" role="tab" aria-selected="false">Menu</button>
+    <button class="tab" id="tab-ask" role="tab" aria-selected="false">Ask</button>
+  </div>
 </div>
 
-<script src="../seminar/vendor/mqtt.min.js?v=3"></script>
-<script src="../seminar/topics.js?v=3"></script>
+<script src="../seminar/vendor/mqtt.min.js?v=5"></script>
+<script src="../seminar/topics.js?v=5"></script>
+<script src="../seminar/net.js?v=5"></script>
 <script>
 (function () {
-  var S = window.SEMINAR, qs = new URLSearchParams(location.search), DEV = qs.get("dev"), HOST = qs.get("host");
-  var $ = function (id) { return document.getElementById(id); }, LETTERS = "ABCDEF", COLORS = ["#FF8E7A", "#6FC3FF", "#FFD35A", "#7DDF9A", "#D7A2FF", "#FFAE5C"];
+  "use strict";
+  var S = window.SEMINAR, Net = window.SeminarNet, qs = new URLSearchParams(location.search);
+  var $ = function (id) { return document.getElementById(id); };
+  var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  var LETTERS = "ABCDEF", COLORS = ["#FF8E7A", "#6FC3FF", "#FFD35A", "#7DDF9A", "#D7A2FF", "#FFAE5C"];
+  /* The host's remote key rides after the # so it never reaches a server. */
+  var HOST = ((location.hash || "").match(/^#h=([a-z0-9]{12,40})$/) || [])[1] || "";
   var room = (qs.get("r") || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
-  function rand(n) { var s = "", a = new Uint32Array(n), set = "abcdefghjkmnpqrstuvwxyz23456789"; crypto.getRandomValues(a); for (var i = 0; i < n; i++) s += set[a[i] % set.length]; return s; }
   function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  var cid = lsGet("dh-cid"); if (!cid) { cid = rand(14); lsSet("dh-cid", cid); }
-  var me = { named: false, name: "", survey: false, ans: {} }, st = null, client = null, base, tab = "play", waited = false;
+  function str(v, n) { return typeof v === "string" ? v.slice(0, n) : ""; }
+  var cid = lsGet("dh-cid"); if (typeof cid !== "string" || !/^[a-z0-9]{14}$/.test(cid)) { cid = Net.rid(14); lsSet("dh-cid", cid); }
+  var me = { named: false, name: "", survey: false, sv: null, ans: {} }, st = null, net = null, tab = "play", waited = false, link = { link: false, live: false };
   function saveMe() { lsSet("dh-me-" + room, me); }
-  function send(obj) { obj.name = me.name; if (client) client.publish(base + "/up/" + cid, JSON.stringify(obj), { qos: 1 }); }
+  function send(obj) { obj.name = me.name; return net ? net.send(obj) : false; }
 
-  var SCREENS = ["code", "wait", "name", "survey", "play", "menu", "ask", "remote"], shown = "";
-  function show(id) { if (shown === id) return; shown = id; SCREENS.forEach(function (s) { $("s-" + s).hidden = s !== id; }); $("tabs").hidden = ["play", "menu", "ask"].indexOf(id) < 0; window.scrollTo(0, 0); }
+  /* Whatever arrives is checked and trimmed before anything is drawn from it. */
+  function norm(s) {
+    if (!s || typeof s !== "object") return null;
+    if (s.end) return { end: true };
+    var o = { end: false, ck: s.ck ? 1 : 0, phase: ["lobby", "board", "tile"].indexOf(s.phase) > -1 ? s.phase : "lobby", survey: ["one", "optional", "required", "off"].indexOf(s.survey) > -1 ? s.survey : "off",
+      played: [], cur: typeof s.cur === "number" && isFinite(s.cur) ? s.cur : null, joined: Math.max(0, s.joined | 0), tot: Math.max(1, Math.min(1000, s.tot | 0)), tiles: [], sv: [], poll: null };
+    if (Array.isArray(s.played)) s.played.slice(0, 500).forEach(function (n) { if (typeof n === "number" && isFinite(n)) o.played.push(n); });
+    if (Array.isArray(s.tiles)) s.tiles.slice(0, 200).forEach(function (t) { if (Array.isArray(t) && typeof t[0] === "number" && isFinite(t[0])) o.tiles.push([t[0], str(t[1], 160)]); });
+    if (Array.isArray(s.sv)) s.sv.slice(0, 12).forEach(function (q) {
+      if (!q || typeof q !== "object" || typeof q.id !== "string" || !/^[a-z0-9_]{1,20}$/.test(q.id) || ["text", "choice", "scale"].indexOf(q.type) < 0) return;
+      var x = { id: q.id, type: q.type, label: str(q.label, 240), options: [], low: str(q.low, 40), high: str(q.high, 40) };
+      if (Array.isArray(q.options)) q.options.slice(0, 10).forEach(function (v) { if (typeof v === "string" && v) x.options.push(v.slice(0, 100)); });
+      if (x.type === "choice" && x.options.length < 2) return;
+      o.sv.push(x);
+    });
+    var p = s.poll;
+    if (p && typeof p === "object" && typeof p.id === "string" && /^[a-z0-9]{4,16}$/.test(p.id)) o.poll = { id: p.id, n: Math.max(2, Math.min(6, p.n | 0)), open: !!p.open, right: typeof p.right === "string" && p.right.length === 1 && LETTERS.indexOf(p.right) > -1 ? p.right : "" };
+    if (o.survey !== "off" && !o.sv.length) o.survey = "off";
+    return o;
+  }
+
+  var SCREENS = ["code", "wait", "ended", "name", "survey", "play", "menu", "ask", "remote"], shown = "";
+  function show(id) {
+    if (shown !== id) { shown = id; SCREENS.forEach(function (s) { $("s-" + s).hidden = s !== id; }); $("tabs").hidden = ["play", "menu", "ask"].indexOf(id) < 0; window.scrollTo(0, 0); }
+    paintLink();
+  }
+  function paintLink() {
+    var over = !!st && st.end, inShow = !!st && !over && shown !== "code", idle = !net || over;
+    $("dot").className = "dot" + (idle ? " idle" : link.live ? " ok" : link.link ? " warn" : "");
+    $("top-l").textContent = over ? "Show over" : !net ? "Not joined yet" : HOST && inShow ? (link.live ? "Remote" : "Remote, reconnecting") : link.live ? "Connected" : link.link ? (inShow ? "Waiting" : "Looking for the show") : "Reconnecting";
+    $("stall").hidden = !(inShow && !link.live && ["play", "menu", "ask", "remote"].indexOf(shown) > -1);
+  }
 
   function start() {
     if (room.length !== 4) return show("code");
-    me = lsGet("dh-me-" + room) || me; base = S.TOPIC + room;
+    var saved = lsGet("dh-me-" + room);
+    if (saved && typeof saved === "object") { me.named = !!saved.named; me.name = str(saved.name, 30); me.survey = !!saved.survey; me.sv = saved.sv && typeof saved.sv === "object" ? saved.sv : null; me.ans = saved.ans && typeof saved.ans === "object" ? saved.ans : {}; }
     $("top-r").textContent = "Room " + room; show("wait");
-    var b = S.relayOf(room);
-    client = mqtt.connect(DEV || S.BROKERS[b], { clientId: (HOST ? "rm-" : "p-") + cid + "-" + rand(4), clean: true, reconnectPeriod: 2000, connectTimeout: 8000 });
-    client.on("connect", function () { $("dot").className = "dot ok"; $("top-l").textContent = "Connected"; client.subscribe(base + "/state", { qos: 1 }); if (!HOST && me.named) send({ t: "join" }); });
-    client.on("close", function () { $("dot").className = "dot"; $("top-l").textContent = "Reconnecting"; });
-    client.on("error", function () {});
-    client.on("message", function (t, p) {
-      if (!p.length) { st = null; return route(); }
-      var s; try { s = JSON.parse(p.toString()); } catch (e) { return; }
-      if (!s || typeof s !== "object" || (st && s.seq < st.seq && st.seq - s.seq < 1000)) return;
-      st = s; route();
-    });
-    setTimeout(function () { waited = true; route(); }, 7000);
+    net = Net.join({ room: room, cid: cid, prefix: HOST ? "rm-" : "p-", side: HOST, onSide: onSide, onState: function (s) { st = norm(s); route(); }, onStatus: function (s) { link = s; paintLink(); } });
+    if (!HOST) {
+      /* Say hello again on every load, and repeat the survey answers in case the first copy never landed. */
+      if (me.named) send({ t: "join" });
+      if (me.sv) send({ t: "survey", a: me.sv });
+    }
+    setTimeout(function () { waited = true; route(); }, 8000);
   }
 
   function route() {
     if (!st) {
       show("wait");
-      if (waited) { $("wait-h").textContent = "No show here yet"; $("wait-p").textContent = "Check the four-letter code on the big screen. If it matches, hang tight."; $("wait-code").hidden = false; }
+      if (waited) { $("wait-h").textContent = "No show here yet"; $("wait-p").textContent = "Check the four-letter code on the big screen. If it matches, hang tight. This page will catch up by itself."; $("wait-code").hidden = false; }
       return;
     }
+    if (st.end) { if (net) { net.close(); net = null; } show("ended"); return paintLink(); }
     if (HOST) { show("remote"); return drawRemote(); }
     if (!me.named) return show("name");
     if (st.survey !== "off" && !me.survey) { if (shown !== "survey") { buildSurvey(); show("survey"); } return; }
-    show(tab); drawPlay(); drawMenu();
+    pollWatch(); show(tab); drawPlay(); drawMenu();
   }
 
   /* ---------- join ---------- */
-  $("code-go").addEventListener("click", function () { var c = $("code-in").value.toUpperCase().replace(/[^A-Z]/g, ""); if (c.length === 4) { qs.set("r", c); location.search = qs.toString(); } });
-  $("wait-code").addEventListener("click", function () { location.search = ""; });
-  function named(n) { me.named = true; me.name = String(n || "").trim().slice(0, 30); saveMe(); send({ t: "join" }); route(); }
+  function goCode() { var c = $("code-in").value.toUpperCase().replace(/[^A-Z]/g, ""); if (c.length === 4) { qs.set("r", c); location.search = qs.toString(); } else $("code-in").focus(); }
+  $("code-go").addEventListener("click", goCode);
+  $("code-in").addEventListener("keydown", function (e) { if (e.key === "Enter") goCode(); });
+  function newCode() { qs.delete("r"); location.hash = ""; location.search = qs.toString(); }
+  $("wait-code").addEventListener("click", newCode); $("ended-code").addEventListener("click", newCode);
+  function named(n) { me.named = true; me.name = String(n || "").replace(/\s+/g, " ").trim().slice(0, 30); saveMe(); send({ t: "join" }); route(); }
   $("name-go").addEventListener("click", function () { named($("name-in").value); });
+  $("name-in").addEventListener("keydown", function (e) { if (e.key === "Enter") named($("name-in").value); });
   $("name-skip").addEventListener("click", function () { named(""); });
 
-  /* ---------- survey ---------- */
-  var answers = {}, questions = [];
+  /* ---------- survey: the questions come from the show screen, so phones always match it ---------- */
+  var answers = {}, questions = [], mode = "one";
   function buildSurvey() {
-    var full = st.survey !== "one", box = $("sv-body"); questions = full ? S.SURVEY : [S.ONE_QUESTION]; answers = {}; box.textContent = "";
-    $("sv-kicker").textContent = full ? "Before we start: " + questions.length + " quick questions" : "Before we start";
-    $("sv-skip").hidden = st.survey === "required";
+    var box = $("sv-body"); questions = st.sv; mode = st.survey; answers = {}; box.textContent = "";
+    $("sv-kicker").textContent = questions.length > 1 ? "Before we start: " + questions.length + " quick questions" : "Before we start";
+    $("sv-skip").hidden = mode === "required";
     questions.forEach(function (q) {
-      var d = document.createElement("div"); d.className = "q"; var l = document.createElement("p"); l.className = "q-label"; l.textContent = q.label; d.appendChild(l);
-      if (q.type === "text") { var ta = document.createElement("textarea"); ta.maxLength = 280; ta.setAttribute("aria-label", q.label); ta.addEventListener("input", function () { answers[q.id] = ta.value; check(); }); d.appendChild(ta); }
-      else {
-        var o = document.createElement("div"); o.className = "opts" + (q.type === "scale" ? " scale" : ""); var list = q.type === "scale" ? ["1", "2", "3", "4", "5"] : q.options;
-        list.forEach(function (v) { var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = v; b.setAttribute("aria-pressed", "false");
-          b.addEventListener("click", function () { answers[q.id] = v; [].forEach.call(o.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); }); check(); }); o.appendChild(b); });
+      var d = document.createElement("div"), l = document.createElement("p"); d.className = "q"; l.className = "q-label"; l.textContent = q.label; d.appendChild(l);
+      if (q.type === "text") {
+        var ta = document.createElement("textarea"); ta.maxLength = 280; ta.setAttribute("aria-label", q.label);
+        ta.addEventListener("input", function () { answers[q.id] = ta.value; check(); }); d.appendChild(ta);
+      } else {
+        var o = document.createElement("div"), list = q.type === "scale" ? ["1", "2", "3", "4", "5"] : q.options; o.className = "opts" + (q.type === "scale" ? " scale" : "");
+        list.forEach(function (v) {
+          var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = v; b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", function () { answers[q.id] = v; [].forEach.call(o.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); }); check(); });
+          o.appendChild(b);
+        });
         d.appendChild(o);
-        if (q.type === "scale") { var e = document.createElement("div"); e.className = "ends"; var a = document.createElement("span"); a.textContent = q.low; var z = document.createElement("span"); z.textContent = q.high; e.appendChild(a); e.appendChild(z); d.appendChild(e); }
+        if (q.type === "scale") { var e = document.createElement("div"), a = document.createElement("span"), z = document.createElement("span"); e.className = "ends"; a.textContent = q.low; z.textContent = q.high; e.appendChild(a); e.appendChild(z); d.appendChild(e); }
       }
       box.appendChild(d);
     });
@@ -230,77 +304,142 @@ textarea { min-height: 6.5rem; resize: vertical; }
   }
   function check() {
     var ok = true, any = false;
-    questions.forEach(function (q) { var v = (answers[q.id] || "").trim(); if (v) any = true; else if (q.type !== "text" && st.survey === "required") ok = false; });
-    $("sv-go").disabled = !(ok && (any || st.survey === "required"));
+    questions.forEach(function (q) { var v = String(answers[q.id] || "").trim(); if (v) any = true; else if (q.type !== "text" && mode === "required") ok = false; });
+    $("sv-go").disabled = !(ok && any);
   }
-  function surveyDone(sendIt) { if (sendIt) { var a = {}; questions.forEach(function (q) { var v = (answers[q.id] || "").trim(); if (v) a[q.id] = v; }); send({ t: "survey", a: a }); } me.survey = true; saveMe(); route(); }
+  function surveyDone(sendIt) {
+    if (sendIt) {
+      var a = {}; questions.forEach(function (q) { var v = String(answers[q.id] || "").trim(); if (v) a[q.id] = v.slice(0, 280); });
+      me.sv = a; send({ t: "survey", a: a });
+    }
+    me.survey = true; saveMe(); route();
+  }
   $("sv-go").addEventListener("click", function () { surveyDone(true); });
   $("sv-skip").addEventListener("click", function () { surveyDone(false); });
 
   /* ---------- controller ---------- */
-  function tile(n) { for (var i = 0; i < S.TILES.length; i++) if (S.TILES[i][0] === n) return i; return -1; }
+  function idx(n) { for (var i = 0; i < st.tiles.length; i++) if (st.tiles[i][0] === n) return i; return -1; }
+  function setTab(t) { tab = t; ["play", "menu", "ask"].forEach(function (x) { $("tab-" + x).setAttribute("aria-selected", x === t ? "true" : "false"); }); if (t === "play") $("tab-play").classList.remove("ping"); }
+  var lastPoll = "";
+  function pollWatch() {
+    /* A new question pulls everyone back to the answer buttons, unless they are in the middle of typing. */
+    var id = st.poll && st.poll.open ? st.poll.id : "";
+    if (id && id !== lastPoll && tab !== "play") { if (tab === "ask" && $("ask-in").value.trim()) $("tab-play").classList.add("ping"); else setTab("play"); }
+    if (!id) $("tab-play").classList.remove("ping");
+    lastPoll = id;
+  }
   var padFor = "";
   function drawPlay() {
-    var i = st.cur != null ? tile(st.cur) : -1, p = st.poll;
-    $("p-lobby").hidden = st.phase !== "lobby" || !!p; $("p-board").hidden = st.phase !== "board" || !!p; $("p-tile").hidden = !(st.phase === "tile" && i > -1);
-    if (i > -1) { $("t-num").textContent = String(st.cur); $("t-num").style.setProperty("--tile", S.shade(i, S.TILES.length)); $("t-title").textContent = S.TILES[i][1]; }
+    var i = st.cur != null ? idx(st.cur) : -1, p = st.poll, onTile = st.phase === "tile" && i > -1;
+    $("p-lobby").hidden = !!p || st.phase !== "lobby"; $("p-board").hidden = !!p || st.phase === "lobby" || onTile; $("p-tile").hidden = !onTile; $("p-tile").classList.toggle("mini", !!p);
+    if (onTile) { $("t-num").textContent = String(st.cur); $("t-num").style.setProperty("--tile", S.shade(i, st.tot)); $("t-title").textContent = st.tiles[i][1]; }
     $("p-poll").hidden = !p; if (!p) { padFor = ""; return; }
-    var pad = $("pad"), mine = me.ans[p.id] || "";
-    if (padFor !== p.id) {
-      padFor = p.id; pad.textContent = "";
+    var pad = $("pad"), mine = has(me.ans, p.id) ? me.ans[p.id] : "";
+    if (padFor !== p.id + ":" + p.n) {
+      padFor = p.id + ":" + p.n; pad.textContent = "";
       for (var k = 0; k < p.n; k++) (function (L, color) {
-        var b = document.createElement("button"); b.type = "button"; b.className = "ans"; b.textContent = L; b.style.background = color; b.setAttribute("aria-label", "Answer " + L);
-        b.addEventListener("click", function () { if (!st.poll || !st.poll.open || st.poll.id !== p.id) return; me.ans[p.id] = L; saveMe(); send({ t: "ans", id: p.id, c: L }); if (navigator.vibrate) navigator.vibrate(20); drawPlay(); });
+        var b = document.createElement("button"); b.type = "button"; b.textContent = L; b.dataset.l = L; b.style.background = color; b.setAttribute("aria-label", "Answer " + L);
+        b.addEventListener("click", function () {
+          var q = st && st.poll; if (!q || !q.open || q.id !== p.id) return;
+          me.ans[q.id] = L; saveMe(); send({ t: "ans", id: q.id, c: L }); if (navigator.vibrate) navigator.vibrate(20); drawPlay();
+        });
         pad.appendChild(b);
-      })(LETTERS[k], COLORS[k]);
+      })(LETTERS.charAt(k), COLORS[k]);
     }
-    [].forEach.call(pad.children, function (b) { var L = b.textContent; b.disabled = !p.open; b.className = "ans" + (mine === L ? " pick" : "") + ((mine && mine !== L) || (!p.open && p.right && p.right !== L) ? " dim" : ""); });
+    [].forEach.call(pad.children, function (b) {
+      var L = b.dataset.l, cls = "ans";
+      if (mine === L) cls += " pick";
+      if (p.right) cls += L === p.right ? " right" : " dim"; else if (mine && mine !== L) cls += " dim";
+      b.className = cls; b.disabled = !p.open;
+    });
     var note = $("p-note"); note.className = "note";
     if (p.open) note.textContent = mine ? "Locked in: " + mine + ". Tap another to change it." : "Tap your answer.";
-    else if (p.right) { if (!mine) note.textContent = "The answer was " + p.right + "."; else if (mine === p.right) { note.textContent = "You got it. " + p.right + " it is."; note.className = "note good"; } else { note.textContent = "You said " + mine + ". It was " + p.right + "."; note.className = "note bad"; } }
-    else note.textContent = mine ? "Answers are locked. You said " + mine + "." : "Answers are locked.";
+    else if (p.right) {
+      if (!mine) note.textContent = "The answer was " + p.right + ".";
+      else if (mine === p.right) { note.textContent = "You got it. " + p.right + " it is."; note.className = "note good"; }
+      else { note.textContent = "You said " + mine + ". It was " + p.right + "."; note.className = "note bad"; }
+    } else note.textContent = mine ? "Answers are locked. You said " + mine + "." : "Answers are locked.";
   }
   var menuKey = "";
   function drawMenu() {
-    var key = st.size + "|" + st.played.join(",") + "|" + st.cur; if (key === menuKey) return; menuKey = key;
+    var key = JSON.stringify([st.tiles, st.played, st.cur]); if (key === menuKey) return; menuKey = key;
     var ul = $("menu"); ul.textContent = "";
-    S.TILES.slice(0, st.size).forEach(function (t, i) {
-      var li = document.createElement("li"); li.className = (st.played.indexOf(t[0]) > -1 ? "played" : "") + (st.cur === t[0] ? " now" : ""); li.style.setProperty("--tile", S.shade(i, S.TILES.length));
-      var n = document.createElement("span"); n.className = "n"; n.textContent = String(t[0]); var ti = document.createElement("span"); ti.className = "t"; ti.textContent = t[1];
+    st.tiles.forEach(function (t, i) {
+      var li = document.createElement("li"), n = document.createElement("span"), ti = document.createElement("span");
+      li.className = (st.played.indexOf(t[0]) > -1 ? "played" : "") + (st.cur === t[0] ? " now" : ""); li.style.setProperty("--tile", S.shade(i, st.tot));
+      n.className = "n"; n.textContent = String(t[0]); ti.className = "t"; ti.textContent = t[1];
       li.appendChild(n); li.appendChild(ti); ul.appendChild(li);
     });
   }
-  [].forEach.call(document.querySelectorAll(".tab"), function (b) {
-    b.addEventListener("click", function () { tab = b.dataset.tab; [].forEach.call(document.querySelectorAll(".tab"), function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); }); route(); });
-  });
+  ["play", "menu", "ask"].forEach(function (x) { $("tab-" + x).addEventListener("click", function () { setTab(x); route(); }); });
 
   /* ---------- ask or say anything ---------- */
-  var lastAsk = 0;
+  var lastAsk = 0, noteT = null;
+  function askNote(text, good) { var n = $("ask-note"); n.textContent = text; n.className = "note" + (good ? " good" : ""); clearTimeout(noteT); noteT = setTimeout(function () { n.textContent = ""; n.className = "note"; }, 4000); }
   $("ask-go").addEventListener("click", function () {
-    var v = $("ask-in").value.trim(), note = $("ask-note"); if (!v) return;
-    if (Date.now() - lastAsk < 5000) { note.textContent = "Give it a few seconds between messages."; return; }
-    if (!client || !client.connected) { note.textContent = "Not connected right now. Try again in a moment."; return; }
-    lastAsk = Date.now(); send({ t: "msg", id: rand(8), text: v.slice(0, 280) }); $("ask-in").value = ""; note.className = "note good"; note.textContent = "Sent.";
-    setTimeout(function () { note.textContent = ""; note.className = "note"; }, 3000);
+    var v = $("ask-in").value.replace(/\s+/g, " ").trim(); if (!v) return $("ask-in").focus();
+    if (Date.now() - lastAsk < 5000) return askNote("Give it a few seconds between messages.");
+    if (!net || !net.linked()) return askNote("You're offline for a moment. Your message is still here. Try again in a few seconds.");
+    lastAsk = Date.now(); send({ t: "msg", text: v.slice(0, 280) }); $("ask-in").value = ""; $("tab-play").classList.toggle("ping", !!(st && st.poll && st.poll.open && tab !== "play"));
+    askNote("Sent.", true);
   });
 
-  /* ---------- host remote ---------- */
-  function cmd(o) { if (client && client.connected) { client.publish(base + "/cmd/" + HOST, JSON.stringify(o), { qos: 1 }); if (navigator.vibrate) navigator.vibrate(15); } else $("r-note").textContent = "Not connected."; }
-  var keysKey = "";
-  function drawRemote() {
-    $("top-l").textContent = "Remote"; var key = st.size + "|" + st.played.join(",") + "|" + st.cur + "|" + (st.poll ? st.poll.id + st.poll.n : "");
-    $("r-note").textContent = (st.joined || 0) + " in the room. " + (st.cur != null ? "Card " + st.cur + " is up." : st.phase === "lobby" ? "Lobby is up." : "Board is up.") + (st.poll ? (st.poll.open ? " Poll open." : " Poll locked.") : "");
-    if (key === keysKey) return; keysKey = key;
-    var box = $("keys"); box.textContent = "";
-    S.TILES.slice(0, st.size).forEach(function (t, i) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "key" + (st.played.indexOf(t[0]) > -1 ? " played" : "") + (st.cur === t[0] ? " now" : ""); b.textContent = String(t[0]);
-      b.title = t[1]; b.style.setProperty("--tile", S.shade(i, S.TILES.length)); b.addEventListener("click", function () { cmd({ a: "open", n: t[0] }); }); box.appendChild(b);
+  /* ---------- the host's remote ---------- */
+  function cmd(o) { $("r-note").dataset.err = net && net.cmd(HOST, o) ? "" : "1"; if (navigator.vibrate) navigator.vibrate(15); if (st && !st.end) drawRemote(); }
+  var keysKey = null, rightsKey = null, rTab = "c", inbox = { v: -1, n: 0, feat: null, msgs: [] }, rEls = {};
+  function rSetTab(t) { rTab = t; $("r-controls").hidden = t !== "c"; $("r-inbox").hidden = t !== "i"; $("r-tab-c").className = "btn" + (t === "c" ? "" : " ghost"); $("r-tab-i").className = "btn" + (t === "i" ? "" : " ghost"); }
+  $("r-tab-c").addEventListener("click", function () { rSetTab("c"); }); $("r-tab-i").addEventListener("click", function () { rSetTab("i"); });
+  /* The private inbox arrives on its own channel, checked like everything else. Three relays deliver it; the newest version wins. */
+  function onSide(m) {
+    if (!m) { inbox = { v: -1, n: 0, feat: null, msgs: [] }; return drawInbox(); }
+    if (typeof m.v !== "number" || m.v <= inbox.v || !Array.isArray(m.msgs)) return;
+    var list = []; m.msgs.slice(-80).forEach(function (x) { if (Array.isArray(x) && typeof x[0] === "string" && x[0].length < 60) list.push({ id: x[0], name: str(x[1], 30), text: str(x[2], 280), tag: str(x[3], 30) }); });
+    inbox = { v: m.v, n: Math.max(list.length, m.n | 0), feat: typeof m.feat === "string" ? m.feat : null, msgs: list }; drawInbox();
+  }
+  function drawInbox() {
+    var list = $("r-in-list"), alive = {}, c = $("r-count");
+    c.hidden = !inbox.n; c.textContent = String(inbox.n); $("r-in-empty").hidden = inbox.n > 0; $("r-off").hidden = !inbox.feat;
+    $("r-in-more").hidden = inbox.n <= inbox.msgs.length; $("r-in-more").textContent = "Showing the newest " + inbox.msgs.length + " of " + inbox.n + ". Clear some to see the rest on the laptop.";
+    inbox.msgs.forEach(function (m) {
+      alive[m.id] = 1; var d = rEls[m.id];
+      if (!d) {
+        d = rEls[m.id] = document.createElement("div"); d.className = "rmsg";
+        var w = document.createElement("div"), t = document.createElement("div"), row = document.createElement("div"), a = document.createElement("button"), b = document.createElement("button");
+        w.className = "who"; t.className = "txt"; row.className = "row"; a.className = "btn"; b.className = "btn ghost"; a.type = b.type = "button"; b.textContent = "Clear";
+        w.textContent = (m.name || "Anonymous") + (m.tag ? " \u00b7 " + m.tag : ""); t.textContent = m.text;
+        a.addEventListener("click", function () { cmd({ a: "feat", id: m.id }); }); b.addEventListener("click", function () { cmd({ a: "clear", id: m.id }); });
+        row.appendChild(a); row.appendChild(b); d.appendChild(w); d.appendChild(t); d.appendChild(row); d._a = a; list.appendChild(d);
+      }
+      var live = inbox.feat === m.id; d.className = "rmsg" + (live ? " live" : ""); d._a.textContent = live ? "Take off screen" : "Show on screen";
     });
-    var r = $("rights"); r.textContent = "";
-    for (var k = 0; st.poll && k < st.poll.n; k++) (function (L) { var b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.textContent = L + " is right"; b.addEventListener("click", function () { cmd({ a: "pright", c: L }); }); r.appendChild(b); })(LETTERS[k]);
+    Object.keys(rEls).forEach(function (id) { if (!alive[id]) { rEls[id].remove(); delete rEls[id]; } });
+  }
+  function drawRemote() {
+    var note = $("r-note"), p = st.poll; $("r-clock").textContent = st.ck ? "Pause clock" : "Start clock";
+    note.textContent = note.dataset.err ? "Not connected. That tap did not go through." : (st.joined || 0) + " in the room. " + (st.cur != null ? "Card " + st.cur + " is up." : st.phase === "lobby" ? "Lobby is up." : "Board is up.") + (p ? (p.open ? " Poll open." : p.right ? " Poll answer: " + p.right + "." : " Poll locked.") : "");
+    note.className = "note" + (note.dataset.err ? " bad" : "");
+    var key = JSON.stringify([st.tiles.map(function (t) { return t[0]; }), st.played, st.cur]);
+    if (key !== keysKey) {
+      keysKey = key; var box = $("keys"); box.textContent = "";
+      st.tiles.forEach(function (t, i) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "key" + (st.played.indexOf(t[0]) > -1 ? " played" : "") + (st.cur === t[0] ? " now" : ""); b.textContent = String(t[0]);
+        b.setAttribute("aria-label", "Open number " + t[0] + ": " + t[1]); b.style.setProperty("--tile", S.shade(i, st.tot));
+        b.addEventListener("click", function () { cmd({ a: "open", n: t[0] }); }); box.appendChild(b);
+      });
+    }
+    var rk = p ? p.id + ":" + p.n + ":" + p.right : "";
+    if (rk !== rightsKey) {
+      rightsKey = rk; var r = $("rights"); r.textContent = "";
+      for (var k = 0; p && k < p.n; k++) (function (L) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "btn" + (p.right === L ? "" : " ghost"); b.textContent = L + " is right";
+        b.addEventListener("click", function () { cmd({ a: "pright", c: L }); }); r.appendChild(b);
+      })(LETTERS.charAt(k));
+    }
   }
   [].forEach.call(document.querySelectorAll("#s-remote [data-a]"), function (b) { b.addEventListener("click", function () { var o = { a: b.dataset.a }; if (b.dataset.n) o.n = Number(b.dataset.n); cmd(o); }); });
 
+  /* A page brought back from the browser's memory has dead connections. Load it fresh. */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
   start();
 })();
 </script>

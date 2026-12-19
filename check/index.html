@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15231C">
+<title>Connection check | Daniel Hofstein</title>
+<style>
+:root { --ink: #15231C; --deep: #0D1712; --line: #34463C; --gold: #FFC94A; --muted: #A9B6AD; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: #fff; font: 1.0625rem/1.45 "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 34rem; margin: 0 auto; padding: 1.75rem 1.125rem 3rem; display: grid; gap: 1.125rem; }
+h1 { font: 700 1.9rem/1.12 Besley, Rockwell, Georgia, serif; margin: 0; }
+p { margin: 0; }
+.sub { color: var(--muted); }
+ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: 0.6rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); align-items: start; }
+li b { display: block; }
+li span { color: var(--muted); font-size: 0.9375rem; overflow-wrap: anywhere; }
+.mark { font-weight: 700; }
+.ok .mark { color: #4FD08A; } .bad .mark { color: #FF9D8A; } .wait .mark { color: var(--gold); }
+#verdict { font-weight: 700; font-size: 1.1875rem; padding: 0.9rem 1rem; border-radius: 12px; background: var(--deep); border: 1px solid var(--line); }
+#verdict.good { border-color: #4FD08A; } #verdict.poor { border-color: #FF9D8A; } #verdict.fair { border-color: var(--gold); }
+button { font: inherit; font-weight: 700; min-height: 3rem; border: 0; border-radius: 12px; background: var(--gold); color: var(--ink); cursor: pointer; padding: 0 1.25rem; justify-self: start; }
+button:disabled { opacity: 0.5; }
+#ua { font-size: 0.75rem; color: #6F8077; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Connection check</h1>
+  <p class="sub">Run this on the same wifi or phone signal you plan to use for a show. It takes about ten seconds and tests each of the relays that carry taps from phones to the big screen.</p>
+  <p id="verdict" aria-live="polite">Testing</p>
+  <ul id="out"></ul>
+  <button id="again" disabled>Run again</button>
+  <p id="ua"></p>
+</main>
+<script src="../seminar/vendor/mqtt.min.js?v=5"></script>
+<script src="../seminar/topics.js?v=5"></script>
+<script src="../seminar/net.js?v=5"></script>
+<script>
+(function () {
+  "use strict";
+  var S = window.SEMINAR, Net = window.SeminarNet, out = document.getElementById("out"), verdict = document.getElementById("verdict"), again = document.getElementById("again");
+  /* Two ordinary test services with nothing to do with the show. If these open, this network allows live connections in general. */
+  var CONTROLS = ["wss://ws.postman-echo.com/raw", "wss://echo.websocket.org"];
+  function row(title) {
+    var li = document.createElement("li"), m = document.createElement("span"), d = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span");
+    li.className = "wait"; m.className = "mark"; m.textContent = "\u2026"; b.textContent = title; s.textContent = "testing"; d.appendChild(b); d.appendChild(s); li.appendChild(m); li.appendChild(d); out.appendChild(li);
+    return function (ok, text) { li.className = ok ? "ok" : "bad"; m.textContent = ok ? "\u2713" : "\u2717"; s.textContent = text; };
+  }
+  function host(url) { try { var u = new URL(url.replace(/^ws/, "http")); return u.hostname + ", port " + (u.port || (/^wss/.test(url) ? "443" : "80")); } catch (e) { return url; } }
+
+  /* A full round trip: connect, store a message the way the show screen does, then read it back on a second connection the way a phone does. */
+  function testRelay(url) {
+    return new Promise(function (resolve) {
+      var t0 = Date.now(), topic = S.TOPIC + "check/" + Net.rid(12), step = "could not connect", done = false, a = null, b = null;
+      function finish(ok, why) { if (done) return; done = true; clearTimeout(timer); try { if (a) { if (ok) a.publish(topic, "", { qos: 0, retain: true }); a.end(!ok); } } catch (e) {} try { if (b) b.end(true); } catch (e2) {} resolve({ ok: ok, ms: Date.now() - t0, why: why }); }
+      var timer = setTimeout(function () { finish(false, step + " (timed out)"); }, 12000);
+      var opts = function (id) { return { clientId: id + Net.rid(10), clean: true, reconnectPeriod: 0, connectTimeout: 10000 }; };
+      try { a = mqtt.connect(url, opts("chk-a-")); } catch (e) { return finish(false, "bad address"); }
+      a.on("error", function () {}); a.on("close", function () { finish(false, step); });
+      a.on("connect", function () {
+        step = "connected, but could not store a message";
+        a.publish(topic, "ping", { qos: 1, retain: true }, function (err) {
+          if (err) return finish(false, step);
+          step = "connected and stored a message, but a second connection never received it";
+          try { b = mqtt.connect(url, opts("chk-b-")); } catch (e) { return finish(false, step); }
+          b.on("error", function () {}); b.on("close", function () { finish(false, step); });
+          b.on("connect", function () { b.subscribe(topic, { qos: 1 }); });
+          b.on("message", function (t, buf) { if (t === topic && buf.toString() === "ping") finish(true, ""); });
+        });
+      });
+    });
+  }
+  function testControl(url) {
+    return new Promise(function (resolve) {
+      var ws, done = false, fin = function (ok) { if (done) return; done = true; try { ws.close(); } catch (e) {} resolve(ok); };
+      try { ws = new WebSocket(url); } catch (e) { return resolve(false); }
+      ws.onopen = function () { fin(true); }; ws.onerror = function () { fin(false); }; ws.onclose = function () { fin(false); };
+      setTimeout(function () { fin(false); }, 9000);
+    });
+  }
+  function run() {
+    out.textContent = ""; verdict.className = ""; verdict.textContent = "Testing"; again.disabled = true;
+    var relays = Net.relays(), marks = relays.map(function (u, i) { return row("Relay " + (i + 1) + " (" + host(u) + ")"); }), ctl = row("Live connections in general");
+    var tests = relays.map(function (u, i) { return testRelay(u).then(function (r) { marks[i](r.ok, r.ok ? "works, " + (r.ms / 1000).toFixed(1) + " seconds" : r.why); return r.ok; }); });
+    var control = Promise.all(CONTROLS.map(testControl)).then(function (list) { var ok = list.indexOf(true) > -1; ctl(ok, ok ? "allowed on this network" : "two outside test services could not be reached either"); return ok; });
+    Promise.all([Promise.all(tests), control]).then(function (res) {
+      var n = res[0].filter(Boolean).length, total = relays.length, general = res[1];
+      if (n === total) { verdict.className = "good"; verdict.textContent = "Good to go. All " + total + " relays work on this connection."; }
+      else if (n >= 2) { verdict.className = "good"; verdict.textContent = "Good to go. " + n + " of " + total + " relays work here, and the show only needs one."; }
+      else if (n === 1) { verdict.className = "fair"; verdict.textContent = "It will run, with no backup. Only 1 of " + total + " relays works on this connection."; }
+      else if (general) { verdict.className = "poor"; verdict.textContent = "The show will not run on this connection. Live connections work here, but none of the relays can be reached."; }
+      else { verdict.className = "poor"; verdict.textContent = "The show will not run on this connection. This network or browser blocks live connections altogether. Try phone data in place of wifi."; }
+      again.disabled = false;
+    });
+  }
+  document.getElementById("ua").textContent = navigator.userAgent;
+  again.addEventListener("click", run);
+  run();
+})();
+</script>
+</body>
+</html>

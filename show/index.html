@@ -9,63 +9,63 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500;0,700;1,500&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-:root { --ink: #15231C; --deep: #0D1712; --gold: #FFC94A; --paper: #F2F4EE; --muted: #B9C4BC; --display: "Besley", Rockwell, Georgia, serif; --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; color-scheme: dark; }
+:root { --ink: #15231C; --deep: #0D1712; --gold: #FFC94A; --paper: #F2F4EE; --muted: #B9C4BC; --bar: 0px; --display: "Besley", Rockwell, Georgia, serif; --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; color-scheme: dark; }
 [hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { background: var(--deep); color: #fff; font-family: var(--body); overflow: hidden; }
 button, select, input { font: inherit; }
 h1, h2, p { margin: 0; }
-.screen { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr); padding: 4vh 4vw; }
-body.bar .screen { padding-bottom: calc(4vh + 64px); }
-body.bar #poll { bottom: calc(3vh + 64px); }
-.frame { border: 0.7vh dotted var(--gold); border-radius: 3vh; background: var(--ink); padding: 3.5vh 3vw; min-height: 0; }
+.screen { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr); padding: 4vh 4vw calc(4vh + var(--bar)); }
+.frame { border: 0.7vh dotted var(--gold); border-radius: 3vh; background: var(--ink); padding: 3.5vh 3vw; min-height: 0; min-width: 0; }
 @keyframes bulbs { 50% { border-color: #FFF1BF; } }
 @media (prefers-reduced-motion: no-preference) { .frame { animation: bulbs 1.4s steps(1) infinite; } }
 
 /* Lobby */
-#lobby .frame { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5vw; align-items: center; }
-.l-text { display: grid; gap: 2.5vh; }
-.l-kicker { font-size: 2.4vh; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
-.l-title { font-family: var(--display); font-size: min(8.5vh, 5.6vw); line-height: 1.05; }
-.l-how { font-size: 3.6vh; color: var(--paper); max-width: 22em; line-height: 1.3; }
-.l-url { font-size: 2.8vh; color: var(--muted); }
-.l-url b { color: #fff; font-weight: 700; letter-spacing: 0.04em; }
-.l-code { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--gold); font-weight: 700; letter-spacing: 0.18em; }
-.l-count { font-family: var(--display); font-size: 4.4vh; color: var(--gold); }
-.qr { background: #fff; border-radius: 2.5vh; padding: 2vh; width: min(58vh, 36vw); aspect-ratio: 1; }
+#lobby .frame { container-type: size; --k: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5cqw; align-items: center; }
+.l-text { display: grid; gap: calc(3cqh * var(--k)); min-width: 0; }
+.l-kicker { font-size: calc(min(3cqh, 2cqw) * var(--k)); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.l-title { font-family: var(--display); font-size: calc(min(11.5cqh, 6.2cqw) * var(--k)); line-height: 1.05; text-wrap: balance; }
+.l-how { font-size: calc(min(4.6cqh, 2.8cqw) * var(--k)); color: var(--paper); max-width: 22em; line-height: 1.3; }
+.l-url { font-size: calc(min(3.5cqh, 2.1cqw) * var(--k)); color: var(--muted); }
+.l-url a { color: #fff; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; }
+.l-code { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--gold); font-weight: 700; letter-spacing: 0.18em; white-space: nowrap; }
+.l-count { font-family: var(--display); font-size: calc(min(5.6cqh, 3.2cqw) * var(--k)); color: var(--gold); }
+.qr { background: #fff; border-radius: 2.5vh; padding: 0.6vh; width: min(58vh, 36vw); aspect-ratio: 1; display: grid; place-items: center; }
+#lobby .qr { width: min(84cqh, 40cqw); }
 .qr svg { width: 100%; height: 100%; display: block; }
+.qr-wait { color: var(--ink); font-size: min(3vh, 2vw); font-weight: 600; text-align: center; padding: 2vh; line-height: 1.3; }
 
 /* Board */
 #board .frame { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 3vh; }
 .b-head { display: flex; align-items: baseline; justify-content: space-between; gap: 2vw; }
-.b-cap { font-family: var(--display); font-size: 6vh; line-height: 1; }
-.clock { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; font-size: 5vh; letter-spacing: 0.06em; color: var(--gold); }
-.grid { display: grid; gap: 1.6vh 1.1vw; min-height: 0; }
-.tile { border: 0; border-radius: 1.6vh; background: var(--tile); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: var(--num, 7vh); cursor: pointer; transform: rotate(var(--tilt, 0deg)); box-shadow: 0 0.6vh 0 rgba(0, 0, 0, 0.5); transition: transform 140ms ease, background 400ms ease, color 400ms ease; min-height: 0; padding: 0; }
+.b-cap { font-family: var(--display); font-size: min(6vh, 6vw); line-height: 1; white-space: nowrap; }
+.b-join { font-size: min(2.2vh, 1.5vw); color: var(--muted); text-align: center; min-width: 0; } .b-join b { color: #fff; font-weight: 600; }
+.clock { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; font-size: min(5vh, 5vw); letter-spacing: 0.06em; color: var(--gold); }
+@keyframes zero { 50% { opacity: 0.35; } }
+.clock.zero { color: #FF6B5E; animation: zero 1s steps(1) infinite; }
+.grid { container-type: size; display: grid; gap: 1.6vh 1.1vw; min-height: 0; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows, 5), minmax(0, 1fr)); }
+.tile { border: 0; border-radius: 1.6vh; background: var(--tile); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: max(12px, min(calc(62cqh / var(--rows, 5)), calc(46cqw / var(--cols, 6)))); line-height: 1; cursor: pointer; transform: rotate(var(--tilt, 0deg)); box-shadow: 0 0.6vh 0 rgba(0, 0, 0, 0.5); transition: transform 140ms ease, background 400ms ease, color 400ms ease; min-height: 0; min-width: 0; padding: 0; }
 .tile:hover { transform: rotate(0deg) scale(1.06); }
 .tile.played { background: #2B3A32; color: #5E6E65; box-shadow: none; }
 .tile.hide { visibility: hidden; }
 
-/* The card */
-#stage { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: rgba(8, 14, 11, 0); transition: background 500ms ease; perspective: 220vh; pointer-events: none; }
+/* The card that flies out of a tile and flips */
+#stage { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: rgba(8, 14, 11, 0); transition: background 450ms ease; perspective: 220vh; pointer-events: none; }
 #stage.on { background: rgba(8, 14, 11, 0.9); pointer-events: auto; }
-#card { width: min(84vw, 150vh); height: 78vh; position: relative; transform-style: preserve-3d; transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 300ms ease, scale 400ms ease, translate 400ms ease; cursor: pointer; }
-body.poll-open #card { scale: 0.86; translate: 0 -6vh; }
-body.poll-bars #card { scale: 0.66; translate: 0 -15vh; }
-body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3vh; }
+#card { width: min(84vw, 150vh); height: 78vh; position: relative; transform-style: preserve-3d; transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1), scale 400ms ease, translate 400ms ease; cursor: pointer; pointer-events: auto; }
 .face { position: absolute; inset: 0; border-radius: 3vh; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: grid; }
-.front { background: var(--tile); color: var(--ink); place-items: center; font-family: var(--display); font-weight: 700; font-size: 44vh; line-height: 1; }
+.front { background: var(--tile); color: var(--ink); place-items: center; font-family: var(--display); font-weight: 700; font-size: min(44vh, 40vw); line-height: 1; }
 .back { transform: rotateY(180deg); background: var(--paper); color: var(--ink); border: 1.2vh solid var(--tile); padding: 5vh 5vw; grid-template-rows: auto minmax(0, 1fr); gap: 3vh; }
 .c-num { justify-self: start; display: grid; place-items: center; min-width: 11vh; height: 11vh; padding: 0 2vh; border-radius: 2vh; background: var(--tile); font-family: var(--display); font-weight: 700; font-size: 7vh; }
-.c-body { display: grid; align-content: center; gap: 3vh; }
-.c-title { font-family: var(--display); font-weight: 700; font-size: min(9vh, 5.4vw); line-height: 1.06; text-wrap: balance; }
-.c-tease { font-size: min(4vh, 2.6vw); color: #3D4C44; max-width: 30em; line-height: 1.3; }
+.c-body { display: grid; align-content: center; gap: calc(3vh * var(--ck, 1)); min-height: 0; }
+.c-title { font-family: var(--display); font-weight: 700; font-size: calc(min(9vh, 5.4vw) * var(--ck, 1)); line-height: 1.06; text-wrap: balance; }
+.c-tease { font-size: calc(min(4vh, 2.6vw) * var(--ck, 1)); color: #3D4C44; max-width: 30em; line-height: 1.3; }
 
-/* Poll strip and featured message */
-#poll { position: fixed; z-index: 20; left: 50%; bottom: 5vh; transform: translateX(-50%); background: var(--ink); border: 0.4vh solid var(--gold); border-radius: 2.4vh; padding: 2vh 2.5vw; display: grid; gap: 1.5vh; min-width: 46vw; box-shadow: 0 2vh 6vh rgba(0, 0, 0, 0.6); }
-.p-head { display: flex; justify-content: space-between; gap: 2vw; font-size: 2.8vh; font-weight: 600; }
-.p-head span:last-child { color: var(--gold); }
+/* Poll strip and the message on screen */
+#poll { position: fixed; z-index: 20; left: 50%; bottom: calc(3vh + var(--bar)); transform: translateX(-50%); background: var(--ink); border: 0.4vh solid var(--gold); border-radius: 2.4vh; padding: 2vh 2.5vw; display: grid; gap: 1.5vh; min-width: 46vw; box-shadow: 0 2vh 6vh rgba(0, 0, 0, 0.6); }
+.p-head { display: flex; justify-content: space-between; gap: 2vw; font-size: min(2.8vh, 4vw); font-weight: 600; }
+.p-head span:last-child { color: var(--gold); white-space: nowrap; }
 .p-bars { display: grid; gap: 1vh; }
 .p-row { display: grid; grid-template-columns: 5vh minmax(0, 1fr) 7vh; gap: 1vw; align-items: center; font-size: 3.2vh; font-weight: 700; }
 .p-track { height: 4.4vh; background: #25352C; border-radius: 1vh; overflow: hidden; }
@@ -73,34 +73,66 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
 .p-row.right .p-fill { background: #4FD08A; }
 .p-row.right { color: #4FD08A; }
 .p-row b { text-align: right; font-variant-numeric: tabular-nums; }
-#feat { position: fixed; z-index: 21; left: 6vw; right: 6vw; top: 6vh; background: var(--gold); color: var(--ink); border-radius: 2.4vh; padding: 2.5vh 3vw; display: grid; gap: 1vh; box-shadow: 0 2vh 6vh rgba(0, 0, 0, 0.6); }
+body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3vh; }
+#feat { position: fixed; z-index: 21; left: 6vw; right: 6vw; top: 6vh; background: var(--gold); color: var(--ink); border-radius: 2.4vh; padding: 2.5vh 3vw; display: grid; gap: 1vh; box-shadow: 0 0 0 200vmax rgba(8, 14, 11, 0.62); }
 #feat .f-who { font-size: 2.2vh; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-#feat .f-text { font-family: var(--display); font-weight: 500; font-size: 4.6vh; line-height: 1.2; overflow-wrap: anywhere; }
+#feat .f-text { font-family: var(--display); font-weight: 500; font-size: min(4.6vh, 5.4vw); line-height: 1.2; overflow-wrap: anywhere; }
 
 /* Host controls: small, tucked at the bottom, toggled with H */
 #bar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; background: rgba(13, 23, 18, 0.97); border-top: 1px solid #33443B; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; }
-#bar .grp { display: flex; gap: 5px; align-items: center; }
+#bar .grp { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 #bar .lbl { color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
-#bar button, #bar select, .drawer button { background: #24342B; color: #fff; border: 1px solid #3C4F44; border-radius: 6px; padding: 5px 9px; cursor: pointer; font-size: 13px; }
-#bar button:hover, .drawer button:hover { background: #2F4338; }
-#bar button.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+#bar button, #bar a.btn, .drawer button, #passive button, #pop button { background: #24342B; color: #fff; border: 1px solid #3C4F44; border-radius: 6px; padding: 5px 9px; cursor: pointer; font-size: 13px; text-decoration: none; line-height: 1.3; }
+#bar button:hover, #bar a.btn:hover, .drawer button:hover, #pop button:hover { background: #2F4338; }
+#bar button:disabled { opacity: 0.4; cursor: default; }
+#bar button.on, #pop button.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+#pop { position: fixed; z-index: 50; display: grid; gap: 4px; background: #101B15; border: 1px solid #3C4F44; border-radius: 8px; padding: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+#pop button { text-align: left; }
 #bar input[type=range] { width: 80px; }
+/* Every item whose text changes keeps a fixed width, so the bar never re-wraps and the board never jumps. */
+#b-room { display: inline-block; min-width: 27em; }
+#mu-name { display: inline-block; width: 21em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+#m-survey { min-width: 13.5em; text-align: left; } #m-size { min-width: 8em; text-align: left; } #ck-go, #mu-play { min-width: 4.6em; }
+#bar #stale { color: var(--gold); font-size: 12px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 #net { width: 9px; height: 9px; border-radius: 50%; background: #C24A4A; display: inline-block; }
 #net.ok { background: #4FD08A; }
-#hint { position: fixed; z-index: 39; right: 10px; bottom: 8px; font-size: 11px; color: #51625A; }
-.badge { background: #C24A4A; color: #fff; border-radius: 99px; padding: 0 6px; margin-left: 4px; font-size: 11px; font-weight: 700; }
-.drawer { position: fixed; z-index: 35; top: 0; right: 0; bottom: 0; width: min(30rem, 92vw); background: #101B15; border-left: 1px solid #33443B; padding: 16px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; font-size: 15px; }
+#hint { position: fixed; z-index: 39; right: 10px; bottom: 8px; font-size: 11px; line-height: 1.3; color: #6C7D74; background: rgba(13, 23, 18, 0.7); border: 1px solid #2C3B33; border-radius: 99px; padding: 3px 10px; cursor: pointer; }
+#hint:hover { color: #fff; }
+#typed { position: fixed; z-index: 41; left: 50%; transform: translateX(-50%); bottom: calc(var(--bar) + 8px); font: 700 22px ui-monospace, Menlo, Consolas, monospace; color: var(--gold); background: rgba(13, 23, 18, 0.9); padding: 2px 10px; border-radius: 6px; }
+#offline { position: fixed; z-index: 38; left: 10px; top: 8px; font-size: 12px; font-weight: 700; color: #fff; background: #C24A4A; padding: 3px 10px; border-radius: 99px; }
+.badge { display: inline-block; min-width: 2.4em; text-align: center; background: #C24A4A; color: #fff; border-radius: 99px; padding: 0 6px; margin-left: 4px; font-size: 11px; font-weight: 700; }
+.badge.none { visibility: hidden; }
+.drawer { position: fixed; z-index: 35; top: 0; right: 0; bottom: var(--bar); width: min(30rem, 92vw); background: #101B15; border-left: 1px solid #33443B; padding: 16px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; font-size: 15px; }
 .d-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .d-head h2 { font-family: var(--display); font-size: 22px; }
-.d-list { overflow-y: auto; display: grid; gap: 10px; align-content: start; padding-bottom: 70px; }
+.d-list { overflow-y: auto; display: grid; gap: 10px; align-content: start; }
 .msg { background: #1B2A22; border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; }
 .msg.live { outline: 2px solid var(--gold); }
-.msg .who { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+.msg .who { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); overflow-wrap: anywhere; }
 .msg .txt { overflow-wrap: anywhere; line-height: 1.35; }
 .msg .act { display: flex; gap: 6px; }
 .empty { color: var(--muted); }
-#remote .qr { width: 15rem; padding: 10px; border-radius: 12px; }
+#remote .qr { width: 15rem; border-radius: 12px; padding: 4px; }
 #remote p { color: var(--muted); line-height: 1.4; }
+#passive { position: fixed; inset: 0; z-index: 100; background: rgba(8, 14, 11, 0.96); display: grid; place-items: center; padding: 2rem; text-align: center; }
+#passive div { display: grid; gap: 1rem; justify-items: center; max-width: 34rem; }
+#passive h2 { font-family: var(--display); font-size: 2rem; }
+#passive p { color: var(--muted); font-size: 1.125rem; line-height: 1.4; }
+#passive button { font-size: 1rem; padding: 0.6rem 1.2rem; }
+
+/* Upright screens (a phone held tall, a portrait monitor) */
+@media (max-aspect-ratio: 1/1) {
+  #lobby .frame { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; text-align: center; gap: calc(3cqh * var(--k)); }
+  .l-text { justify-items: center; gap: calc(1.8cqh * var(--k)); }
+  .l-kicker { font-size: calc(min(2.4cqh, 4cqw) * var(--k)); } .l-title { font-size: calc(min(6.4cqh, 10.5cqw) * var(--k)); } .l-how { font-size: calc(min(3.1cqh, 5.2cqw) * var(--k)); } .l-url { font-size: calc(min(2.6cqh, 4.3cqw) * var(--k)); } .l-count { font-size: calc(min(3.7cqh, 6cqw) * var(--k)); }
+  #lobby .qr { width: calc(min(40cqh, 76cqw) * var(--k)); } .qr-wait { font-size: 4vw; }
+  #card { width: 90vw; height: 62vh; }
+  .b-join { display: none; }
+  .back { padding: 4vh 6vw; } .c-title { font-size: 8.4vw; } .c-tease { font-size: 4.6vw; }
+  #poll { min-width: 88vw; }
+}
+@media (prefers-reduced-motion: reduce) { #card, #stage, .tile, .p-fill { transition: none !important; } .clock.zero { animation: none; } }
 </style>
 </head>
 <body>
@@ -108,10 +140,10 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
 <section class="screen" id="lobby">
   <div class="frame">
     <div class="l-text">
-      <p class="l-kicker">Tonight's show</p>
+      <p class="l-kicker">Play along</p>
       <h1 class="l-title" id="l-title"></h1>
       <p class="l-how">Scan the code. Your phone becomes your game controller.</p>
-      <p class="l-url">No camera? Go to <b id="l-host"></b> and enter <span class="l-code" id="l-code"></span></p>
+      <p class="l-url" id="l-url" hidden>No camera? Go to <a id="l-host" target="_blank" rel="noopener"></a> and enter <span class="l-code" id="l-code"></span></p>
       <p class="l-count" id="l-count"></p>
     </div>
     <div class="qr" id="qr" aria-label="QR code to join"></div>
@@ -122,6 +154,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   <div class="frame">
     <div class="b-head">
       <p class="b-cap">Pick a number!</p>
+      <p class="b-join" id="b-join" hidden>Join in: <b id="b-host"></b> <span class="l-code" id="b-code"></span></p>
       <p class="clock" id="clock">60:00</p>
     </div>
     <div class="grid" id="grid"></div>
@@ -150,315 +183,555 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
 
 <aside class="drawer" id="inbox" hidden>
   <div class="d-head"><h2>Inbox</h2><span><button id="in-clear">Clear all</button> <button id="in-close">Close</button></span></div>
-  <div class="d-list" id="in-list"></div>
+  <div class="d-list" id="in-list"><p class="empty" id="in-empty">Nothing yet. Questions and comments from phones land here, oldest first.</p></div>
 </aside>
 
 <aside class="drawer" id="remote" hidden>
   <div class="d-head"><h2>Your remote</h2><button id="rm-close">Close</button></div>
   <div class="d-list">
     <div class="qr" id="rm-qr"></div>
-    <p>Scan this with your own phone before the room fills. It opens a private remote: tap a number to open its card, flip it, go back to the board, and run A/B/C polls. Do not leave this panel up on the big screen.</p>
+    <p>Scan this with your own phone before the room fills. It opens a private remote: tap a number to open its card, flip it, close it, and run A/B/C polls.</p>
+    <p>Anyone who scans this code can run the show, so do not leave this panel up on the big screen. If someone else got it, make a new one and scan again.</p>
+    <p><button id="rm-new">Make a new remote code</button></p>
   </div>
 </aside>
 
+<div id="passive" hidden>
+  <div>
+    <h2>This show is open in another tab.</h2>
+    <p>Two tabs running the same show would fight each other, so this one stepped aside. Close it, or run the show from here.</p>
+    <button id="takeover">Run the show from this tab</button>
+  </div>
+</div>
+
+<div id="pop" hidden></div>
+<p id="offline" hidden>Reconnecting</p>
+<p id="typed" hidden></p>
+
 <div id="bar">
   <div class="grp"><span id="net" title="Connection"></span><span class="lbl" id="b-room"></span></div>
-  <div class="grp"><span class="lbl">Screen</span><button id="go-lobby">Lobby</button><button id="go-board">Board</button><button id="go-back" title="Esc">Close card</button></div>
-  <div class="grp"><span class="lbl">Survey</span><select id="survey"><option value="one">One question</option><option value="optional">Full, optional</option><option value="required">Full, required</option><option value="off">Off</option></select></div>
-  <div class="grp"><span class="lbl">Board</span><select id="size"></select><button id="unplay" title="Bring every number back">Reset</button></div>
-  <div class="grp"><span class="lbl">Clock</span><select id="mins"><option>30</option><option>45</option><option selected>60</option><option>90</option></select><button id="ck-go">Start</button><button id="ck-reset">Reset</button></div>
-  <div class="grp"><span class="lbl">Music</span><button id="mu-add">Add songs</button><button id="mu-play">Play</button><button id="mu-next">Next</button><input type="range" id="mu-vol" min="0" max="1" step="0.05" value="0.6"><span class="lbl" id="mu-name"></span><input type="file" id="mu-file" accept="audio/*" multiple hidden></div>
-  <div class="grp"><span class="lbl">Poll</span><select id="p-n"><option value="2">A-B</option><option value="3">A-C</option><option value="4" selected>A-D</option><option value="5">A-E</option><option value="6">A-F</option></select><button id="p-start">Start</button><button id="p-close">Lock</button><select id="p-right"><option value="">Right answer</option></select><button id="p-clear">Clear</button></div>
-  <div class="grp"><button id="in-open">Inbox<span class="badge" id="in-badge" hidden></span></button><button id="ft-clear">Clear message</button><button id="rm-open">Remote</button><button id="csv">Survey CSV</button><button id="fs">Full screen</button><button id="newshow">New show</button></div>
+  <div class="grp"><span class="lbl">Screen</span><button id="go-lobby">Lobby</button><button id="go-board">Board</button><button id="go-back" title="Esc: close the card and gray out its number">Close card</button><button id="go-put" title="Backspace: close the card and leave its number as it was">Put back</button></div>
+  <div class="grp"><span class="lbl">Survey</span><button id="m-survey" aria-haspopup="true"></button></div>
+  <div class="grp"><span class="lbl">Board</span><button id="m-size" aria-haspopup="true"></button><button id="unplay" title="Bring every number back to full color">Reset</button></div>
+  <div class="grp"><span class="lbl">Clock</span><button id="m-mins" aria-haspopup="true"></button><button id="ck-go">Start</button><button id="ck-reset">Reset</button></div>
+  <div class="grp"><span class="lbl">Music</span><button id="mu-add">Add songs</button><button id="mu-play">Play</button><button id="mu-next">Next</button><input type="range" id="mu-vol" min="0" max="1" step="0.05" value="0.6" aria-label="Music volume"><span class="lbl" id="mu-name"></span><button id="mu-clear">Remove songs</button><input type="file" id="mu-file" accept="audio/*" multiple hidden></div>
+  <div class="grp"><span class="lbl">Poll</span><button id="m-pn" aria-haspopup="true" title="How many answers"></button><button id="p-start">Start</button><button id="p-close" title="Stop taking answers and show the bars">Lock</button><span class="lbl">Right answer</span><span class="grp" id="p-rights"></span><button id="p-clear">Clear</button></div>
+  <div class="grp"><button id="in-open" title="I">Inbox<span class="badge none" id="in-badge"></span></button><button id="ft-clear">Clear message</button><button id="rm-open">Remote</button><button id="csv">Survey CSV</button><button id="csv2">Questions CSV</button><button id="fs" title="F">Full screen</button><a class="btn" href="../check/" target="_blank" rel="noopener">Check connection</a><button id="newshow">New show</button><button id="bar-hide" title="H">Hide controls</button><span id="stale" hidden></span></div>
 </div>
-<p id="hint" hidden>H for controls</p>
+<button id="hint" type="button" title="H" hidden>Controls</button>
 <audio id="audio"></audio>
 
-<script src="../seminar/vendor/qrcode.js?v=3"></script>
-<script src="../seminar/vendor/mqtt.min.js?v=3"></script>
-<script src="../seminar/topics.js?v=3"></script>
+<script src="../seminar/vendor/qrcode.js?v=5"></script>
+<script src="../seminar/vendor/mqtt.min.js?v=5"></script>
+<script src="../seminar/topics.js?v=5"></script>
+<script src="../seminar/net.js?v=5"></script>
 <script>
 (function () {
-  var S = window.SEMINAR, qs = new URLSearchParams(location.search), DEV = qs.get("dev");
-  var LS = "dh-show-v1", $ = function (id) { return document.getElementById(id); };
-  var ALL = S.FIRST.join(""), LETTERS = "ABCDEF";
-  function rand(n, set) { var s = "", a = new Uint32Array(n); crypto.getRandomValues(a); for (var i = 0; i < n; i++) s += set[a[i] % set.length]; return s; }
-  function genRoom(b) { return rand(1, S.FIRST[b]) + rand(3, ALL); }
+  "use strict";
+  var S = window.SEMINAR, Net = window.SeminarNet;
+  var LS = "dh-show-v2", OWNER = "dh-show-owner", LETTERS = "ABCDEF", CODE = "BCDFGHJKLMNPQRSTVWXYZ";
+  var REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var $ = function (id) { return document.getElementById(id); };
+  var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  var count = function (o) { return Object.keys(o).length; };
+  function rand(n, set) { var s = "", a = new Uint32Array(n); crypto.getRandomValues(a); for (var i = 0; i < n; i++) s += set.charAt(a[i] % set.length); return s; }
+  /* Room codes are consonants only, so the big screen can never spell a word at a school. */
+  function newRoom() { var r; do { r = rand(4, CODE); } while (/KKK|FC?K|SHT|CNT|DCK|NGR|NGG|FGT|FGG|XXX|WTF|BCH|PSS/.test(r)); return r; }
+  function clean(v, n) { return String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/\s+/g, " ").trim().slice(0, n); }
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+
+  var QUESTIONS = (function () { var by = {}, out = []; S.SURVEY.concat([S.ONE_QUESTION]).forEach(function (q) { if (!by[q.id]) { by[q.id] = 1; out.push(q); } }); return out; })();
+  function surveyDef(mode) { return mode === "off" ? [] : mode === "one" ? [S.ONE_QUESTION] : S.SURVEY; }
+
+  /* ---------- this show's data, kept in this browser ---------- */
   function fresh() {
-    return { room: genRoom(0), b: 0, key: rand(12, ALL), people: {}, surveys: {}, msgs: [], votes: {}, feat: null, seen: {},
+    return { room: newRoom(), key: Net.rid(16), made: Date.now(), people: {}, surveys: {}, msgs: [], log: [], seen: {}, votes: {}, feat: null, asked: 0,
+      clock: { mins: 60, left: 3600, endsAt: 0 },
       state: { seq: 0, phase: "lobby", survey: "one", size: Math.min(30, S.TILES.length), played: [], cur: null, poll: null, joined: 0 } };
   }
-  var store; try { store = JSON.parse(localStorage.getItem(LS)); } catch (e) {}
-  if (!store || !store.state || S.relayOf(store.room) !== store.b) store = fresh();
-  var st = store.state, client = null, everConnected = false, base;
-  function save() { try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} }
+  var store = null; try { store = JSON.parse(localStorage.getItem(LS)); } catch (e) {}
+  if (!store || typeof store !== "object" || !store.state || typeof store.state !== "object" || !/^[BCDFGHJ-NP-TV-Z]{4}$/.test(store.room) || !/^[a-z0-9]{12,40}$/.test(store.key)) store = fresh();
+  ["people", "surveys", "seen", "votes"].forEach(function (k) { if (!store[k] || typeof store[k] !== "object") store[k] = {}; });
+  ["msgs", "log"].forEach(function (k) { if (!Array.isArray(store[k])) store[k] = []; });
+  if (!store.clock || typeof store.clock !== "object") store.clock = { mins: 60, left: 3600, endsAt: 0 };
+  var st = store.state, ck = store.clock;
+  if (!Array.isArray(st.played)) st.played = [];
+  if (["one", "optional", "required", "off"].indexOf(st.survey) < 0) st.survey = "one";
+  st.size = Math.max(1, Math.min(S.TILES.length, Number(st.size) || 30));
+  st.cur = null; if (st.phase !== "lobby") st.phase = "board";            /* a reload in the middle of a card lands on the board */
+  if (st.poll && (typeof st.poll !== "object" || typeof st.poll.id !== "string")) st.poll = null;
+
+  var passive = false, ending = false, saveT = null;
+  function flushSave() { clearTimeout(saveT); saveT = null; if (passive) return; try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} }
+  function save() { if (!passive && !saveT) saveT = setTimeout(flushSave, 250); }
+  window.addEventListener("pagehide", flushSave);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) flushSave(); });
+
+  /* Only one tab may run a show. The newest tab wins and older ones step aside. */
+  var ME = rand(8, CODE);
+  try { localStorage.setItem(OWNER, ME + ":" + Date.now()); } catch (e) {}
+  window.addEventListener("storage", function (e) { if (e.key === OWNER && e.newValue && e.newValue.indexOf(ME + ":") !== 0) goPassive(); });
+  function goPassive() {
+    if (passive) return; passive = true; clearTimeout(saveT);
+    if (net) net.close(); audio.pause(); $("passive").hidden = false;
+  }
+  $("takeover").addEventListener("click", function () { location.reload(); });
 
   /* ---------- network ---------- */
-  var pubTimer = null;
+  var net = null, everUp = false, gaveUp = false, pubT = null;
   function publish() {
-    st.seq++; st.joined = Object.keys(store.people).length; save();
-    if (client && client.connected) client.publish(base + "/state", JSON.stringify(st), { qos: 1, retain: true });
+    if (ending) return;
+    st.seq++; st.joined = count(store.people);
+    st.tiles = S.TILES.slice(0, st.size).map(function (t) { return [t[0], t[1]]; });
+    st.tot = S.TILES.length; st.sv = surveyDef(st.survey); st.ck = ck.endsAt ? 1 : 0;
+    save(); if (net && !passive) net.setState(st);
   }
-  function publishSoon() { if (!pubTimer) pubTimer = setTimeout(function () { pubTimer = null; publish(); renderLobby(); }, 800); }
-  function connect() {
-    base = S.TOPIC + store.room; everConnected = false;
-    client = mqtt.connect(DEV || S.BROKERS[store.b], { clientId: "host-" + rand(10, ALL), clean: true, reconnectPeriod: 2000, connectTimeout: 7000 });
-    var mine = client;
-    client.on("connect", function () {
-      everConnected = true; $("net").className = "ok"; netLabel("live");
-      client.subscribe([base + "/up/+", base + "/cmd/" + store.key], { qos: 1 });
-      publish();
-    });
-    client.on("close", function () { if (client === mine) { $("net").className = ""; netLabel(everConnected ? "reconnecting" : "trying relay " + (store.b + 1)); } });
-    netLabel("trying relay " + (store.b + 1));
-    client.on("error", function () {});
-    client.on("message", onMessage);
-    /* If the first relay never answers and nobody has joined yet, move to the second one (new code, new QR). */
-    setTimeout(function () {
-      if (client !== mine || everConnected || DEV || Object.keys(store.people).length) return;
-      mine.end(true); store.b = (store.b + 1) % S.BROKERS.length; store.room = genRoom(store.b); save(); renderJoin(); connect();
-    }, 9000);
+  function publishSoon() { if (!pubT) pubT = setTimeout(function () { pubT = null; publish(); renderLobby(); }, 1000); }
+  function onStatus(s) {
+    var first = !everUp && s.up > 0; if (first) everUp = true;
+    $("net").className = s.up ? "ok" : "";
+    $("b-room").textContent = "Room " + store.room + " · " + (s.up ? "live on " + s.up + " of " + s.total + " relays" : everUp ? "reconnecting" : "connecting");
+    $("offline").hidden = !(everUp && !s.up);
+    if (first) renderJoin();
   }
-  function netLabel(t) { $("b-room").textContent = "Room " + store.room + (DEV ? "" : " · " + t); }
-  function onMessage(topic, payload) {
-    var m; try { m = JSON.parse(payload.toString()); } catch (e) { return; }
-    if (!m || typeof m !== "object") return;
-    var parts = topic.slice(base.length + 1).split("/");
-    if (parts[0] === "cmd") return command(m);
-    var cid = String(parts[1] || "").slice(0, 40); if (!cid) return;
+  function startNet() {
+    net = Net.host({ room: store.room, key: store.key, onUp: onUp, onCmd: onCmd, onStatus: onStatus });
+    publish(); pushSide(true);
+    setTimeout(function () { if (!everUp) { gaveUp = true; renderJoin(); } }, 12000);
+  }
+
+  /* Phones repeat themselves on purpose (every relay, and again after a drop), so everything is checked for repeats. */
+  var seenUp = {}, seenList = [], ansN = {}, lastMsgN = {}, sentBy = {};
+  function dup(id) { if (has(seenUp, id)) return true; seenUp[id] = 1; seenList.push(id); if (seenList.length > 40000) delete seenUp[seenList.shift()]; return false; }
+  function onUp(cid, m) {
+    if (passive || ending || !/^[a-z0-9]{8,24}$/.test(cid) || cid === "constructor") return;
+    if (typeof m.n !== "number" || !isFinite(m.n) || dup(cid + ":" + m.n)) return;
     var name = clean(m.name, 30);
     if (m.t === "join") {
-      var isNew = !store.people[cid]; store.people[cid] = { name: name };
+      var isNew = !has(store.people, cid);
+      if (isNew && count(store.people) >= 5000) return;
+      store.people[cid] = { name: name };
       if (isNew) publishSoon(); else save();
     } else if (m.t === "survey" && m.a && typeof m.a === "object") {
-      var a = {}; Object.keys(m.a).slice(0, 12).forEach(function (k) { a[clean(k, 20)] = clean(m.a[k], 400); });
-      var first = !store.surveys[cid]; store.surveys[cid] = { name: name, a: a, ts: Date.now() };
-      if (a.q && first) addMsg(cid + "-pre", name, a.q, "Before the show");
-      save(); renderInbox();
+      var a = {}, any = false;
+      QUESTIONS.forEach(function (q) {
+        var v = has(m.a, q.id) ? m.a[q.id] : null; if (typeof v !== "string") return;
+        if (q.type === "text") v = clean(v, 280); else if (q.type === "scale") v = /^[1-5]$/.test(v) ? v : ""; else v = q.options.indexOf(v) > -1 ? v : "";
+        if (v) { a[q.id] = v; any = true; }
+      });
+      if (!any) return;
+      store.surveys[cid] = { name: name, a: a, ts: has(store.surveys, cid) ? store.surveys[cid].ts : Date.now() };
+      if (a.q) addMsg(cid + ":pre", name, a.q, "Before the show");
+      save();
     } else if (m.t === "msg") {
-      addMsg(cid + "-" + clean(m.id, 16), name, clean(m.text, 280), "");
+      var text = clean(m.text, 280), id = cid + ":" + m.n; if (!text || has(store.seen, id)) return;
+      /* One phone cannot flood the inbox. Spacing is judged by when each message was written (its own number), not when it
+         arrived, because after a dropout several real messages arrive together and all of them must get through. */
+      if (Math.abs(m.n - (lastMsgN[cid] || 0)) < 1500 || (sentBy[cid] || 0) >= 40 || store.msgs.length >= 2000) return;
+      lastMsgN[cid] = m.n; sentBy[cid] = (sentBy[cid] || 0) + 1;
+      addMsg(id, name, text, "");
     } else if (m.t === "ans") {
-      var p = st.poll, c = String(m.c || "");
-      if (p && p.open && m.id === p.id && LETTERS.indexOf(c) > -1 && LETTERS.indexOf(c) < p.n && c.length === 1) {
-        (store.votes[p.id] = store.votes[p.id] || {})[cid] = c; save(); renderPoll();
-      }
+      var p = st.poll, c = typeof m.c === "string" ? m.c : "";
+      if (!p || !p.open || m.id !== p.id || c.length !== 1 || LETTERS.indexOf(c) < 0 || LETTERS.indexOf(c) >= p.n) return;
+      if ((ansN[cid] || 0) > m.n) return; ansN[cid] = m.n;                 /* a late copy of an earlier tap never beats a newer one */
+      if (!has(store.votes, p.id)) store.votes[p.id] = {};
+      store.votes[p.id][cid] = c; save(); pollDirty();
     }
   }
-  function clean(v, n) { return String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n); }
   function addMsg(id, name, text, tag) {
-    if (!text || store.seen[id]) return;
-    store.seen[id] = 1; store.msgs.push({ id: id, name: name, text: text, tag: tag, ts: Date.now() });
-    save(); renderInbox();
+    if (has(store.seen, id)) return;
+    var m = { id: id, name: name, text: text, tag: tag, ts: Date.now() };
+    store.seen[id] = 1; store.asked = (store.asked || 0) + 1; store.msgs.push(m); store.log.push(m);
+    save(); inboxDirty();
   }
-  function command(m) {
+  function onCmd(m) {
+    if (passive || ending || typeof m.i !== "string" || m.i.length > 24 || dup("c:" + m.i)) return;
     if (m.a === "open") openTile(Number(m.n));
     else if (m.a === "flip") flip();
-    else if (m.a === "back") closeTile();
+    else if (m.a === "back") closeTile(true);
+    else if (m.a === "put") closeTile(false);
     else if (m.a === "board") setPhase("board");
     else if (m.a === "lobby") setPhase("lobby");
     else if (m.a === "pstart") pollStart(Number(m.n));
     else if (m.a === "plock") pollLock();
-    else if (m.a === "pright") pollRight(String(m.c || ""));
+    else if (m.a === "pright") pollRight(typeof m.c === "string" ? m.c : "");
     else if (m.a === "pclear") pollClear();
+    else if (m.a === "clock") clockToggle();
+    else if (m.a === "feat" && typeof m.id === "string") { if (store.msgs.some(function (x) { return x.id === m.id; })) { store.feat = store.feat === m.id ? null : m.id; save(); renderInbox(); renderFeat(); } }
+    else if (m.a === "featoff") { store.feat = null; save(); renderInbox(); renderFeat(); }
+    else if (m.a === "clear" && typeof m.id === "string") forget(m.id);
+  }
+  /* The remote gets its own private copy of the inbox, so questions can be read on a phone while the big screen stays clean. */
+  var sideT = null, sideLast = "", sideForce = false;
+  function pushSide(force) {
+    if (force) sideForce = true;
+    if (sideT) return;
+    sideT = setTimeout(function () {
+      sideT = null; if (!net || passive || ending) return;
+      var body = { n: store.msgs.length, feat: store.feat, msgs: store.msgs.slice(-80).map(function (m) { return [m.id, m.name, m.text, m.tag]; }) }, json = JSON.stringify(body);
+      if (json === sideLast && !sideForce) return;
+      sideLast = json; sideForce = false; store.iv = (store.iv || 0) + 1; body.v = store.iv; save(); net.setSide(body);
+    }, 300);
   }
 
   /* ---------- lobby ---------- */
-  function playUrl(extra) {
-    var u = new URL("../play/", location.href); u.search = "";
-    u.searchParams.set("r", store.room); if (DEV) u.searchParams.set("dev", DEV);
-    if (extra) u.searchParams.set("host", extra);
+  function playUrl(remoteKey) {
+    var u = new URL("../play/", location.href), dev = new URLSearchParams(location.search).get("dev");
+    u.search = ""; u.hash = ""; u.searchParams.set("r", store.room);
+    if (dev) u.searchParams.set("dev", dev);
+    if (remoteKey) u.hash = "h=" + remoteKey;                              /* after the #, so the key never reaches a server log */
     return u.href;
   }
-  function qrInto(el, text) { var q = qrcode(0, "M"); q.addData(text); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true }); }
+  function qrInto(el, text) { var q = qrcode(0, "M"); q.addData(text); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 8, margin: 32, scalable: true }); }
   function renderJoin() {
-    $("l-title").textContent = S.TITLE; $("l-code").textContent = store.room;
-    $("l-host").textContent = location.host + "/play";
-    qrInto($("qr"), playUrl()); qrInto($("rm-qr"), playUrl(store.key));
+    var box = $("qr"); $("l-title").textContent = S.TITLE;
+    if (everUp) {
+      qrInto(box, playUrl()); $("l-url").hidden = false;
+      $("l-code").textContent = $("b-code").textContent = store.room; $("l-host").textContent = $("b-host").textContent = location.host + "/play"; $("l-host").href = playUrl();
+    } else {
+      /* No code on screen until the show is really reachable, so nobody scans a dead one. */
+      box.textContent = ""; var p = document.createElement("p"); p.className = "qr-wait";
+      p.textContent = gaveUp ? "Can't reach the show network. Check this laptop's internet connection." : "Connecting";
+      box.appendChild(p); $("l-url").hidden = true;
+    }
+    $("b-join").hidden = !everUp;
+    qrInto($("rm-qr"), playUrl(store.key)); fitLobby();
   }
   function renderLobby() {
-    var n = Object.keys(store.people).length, q = store.msgs.length;
-    $("l-count").textContent = n ? n + (n === 1 ? " player in" : " players in") + (q ? ", " + q + (q === 1 ? " question" : " questions") + " so far" : "") : "Be the first one in.";
+    var n = count(store.people), q = store.asked || 0, text = n ? n + (n === 1 ? " player in" : " players in") + (q ? ", " + q + (q === 1 ? " question" : " questions") + " so far" : "") : "Be the first one in.";
+    if ($("l-count").textContent !== text) { $("l-count").textContent = text; fitLobby(); }
   }
+  /* Type is sized from the frame. If a long title or a short screen still would not fit, shrink in steps until it does. */
+  function shrinkToFit(el, prop, over) { var k = 1; el.style.setProperty(prop, "1"); while (k > 0.4 && over()) { k -= 0.05; el.style.setProperty(prop, k.toFixed(2)); } }
+  function fitLobby() { var f = document.querySelector("#lobby .frame"); if (!$("lobby").hidden) shrinkToFit(f, "--k", function () { return f.scrollHeight > f.clientHeight + 1 || f.scrollWidth > f.clientWidth + 1; }); }
 
   /* ---------- board ---------- */
+  var flying = null;                                                       /* a number whose card is on its way back to the board */
   function tileAt(n) { for (var i = 0; i < S.TILES.length; i++) if (S.TILES[i][0] === n) return i; return -1; }
+  function tileEl(n) { return $("grid").querySelector('[data-n="' + Number(n) + '"]'); }
   function renderBoard() {
-    var g = $("grid"), n = st.size, cols = n <= 12 ? 4 : n <= 20 ? 6 : n <= 30 ? 6 : n <= 40 ? 8 : 10, rows = Math.ceil(n / cols);
-    g.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))"; g.style.gridTemplateRows = "repeat(" + rows + ", minmax(0, 1fr))";
-    g.style.setProperty("--num", Math.min(52 / rows, 9) + "vh"); g.textContent = "";
+    var g = $("grid"), n = st.size, cols = n <= 12 ? 4 : n <= 30 ? 6 : n <= 40 ? 8 : 10, rows = Math.ceil(n / cols);
+    g.style.setProperty("--cols", cols); g.style.setProperty("--rows", rows);
+    g.textContent = "";
     S.TILES.slice(0, n).forEach(function (t, i) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "tile" + (st.played.indexOf(t[0]) > -1 ? " played" : "");
-      b.textContent = String(t[0]); b.dataset.n = t[0]; b.setAttribute("aria-label", "Number " + t[0]);
+      var b = document.createElement("button"), played = st.played.indexOf(t[0]) > -1; b.type = "button";
+      b.className = "tile" + (played ? " played" : "") + (t[0] === st.cur || t[0] === flying ? " hide" : "");
+      b.textContent = String(t[0]); b.dataset.n = t[0]; b.setAttribute("aria-label", "Number " + t[0] + (played ? ", played" : ""));
       b.style.setProperty("--tile", S.shade(i, S.TILES.length)); b.style.setProperty("--tilt", ((((i * 7) % 5) - 2) * 1.2) + "deg");
-      b.addEventListener("click", function () { openTile(t[0]); }); g.appendChild(b);
+      b.addEventListener("click", function () { openTile(t[0]); });
+      b.addEventListener("contextmenu", function (e) { e.preventDefault(); togglePlayed(t[0]); });   /* right-click: gray or un-gray by hand */
+      g.appendChild(b);
     });
+  }
+  function togglePlayed(n) { var k = st.played.indexOf(n); if (k > -1) st.played.splice(k, 1); else st.played.push(n); publish(); renderBoard(); }
+  function showScreen(which) { $("lobby").hidden = which !== "lobby"; $("board").hidden = which === "lobby"; fitLobby(); }
+  function renderBar() {
+    paintMenus();
+    $("go-lobby").classList.toggle("on", st.phase === "lobby"); $("go-board").classList.toggle("on", st.phase !== "lobby");
+    $("go-back").disabled = $("go-put").disabled = st.cur == null;
+  }
+  function render() { showScreen(st.phase === "lobby" ? "lobby" : "board"); renderBar(); renderLobby(); renderBoard(); renderPoll(); renderInbox(); renderFeat(); }
+
+  /* ---------- the card: flies out of its tile, flips, and later flies home ---------- */
+  var card = $("card"), stage = $("stage"), flipped = false, anim = 0;
+  function T(x, y, sx, sy, r) { return "translate(" + x + "px," + y + "px) scale(" + sx + "," + sy + ") rotateY(" + r + "deg)"; }
+  var fit = { s: 1, y: 0 };
+  function barH() { return $("bar").hidden ? 0 : $("bar").offsetHeight; }
+  function fitCard() {
+    /* Size and place the open card so it always clears what is below it: the poll panel if one is up, otherwise the control bar. */
+    if (card.hidden) return;
+    var vh = innerHeight, top = vh * 0.03, bottom = vh - barH() - vh * 0.03;
+    if (st.poll && !$("poll").hidden) bottom = $("poll").getBoundingClientRect().top - vh * 0.02;
+    var H = card.offsetHeight || 1, space = Math.max(vh * 0.2, bottom - top);
+    fit.s = Math.max(0.25, Math.min(1, space / H)); fit.y = Math.round((top + bottom) / 2 - vh / 2);
+    card.style.scale = String(fit.s); card.style.translate = "0px " + fit.y + "px";
+  }
+  function fitCardText() { var b = card.querySelector(".c-body"); shrinkToFit(card, "--ck", function () { return b.scrollHeight > b.clientHeight + 1; }); }
+  function homeOf(el) {
+    /* Where the card must go to sit exactly on a tile, given where fitCard has put its resting place. */
+    var r = el.getBoundingClientRect(), W = card.offsetWidth || 1, H = card.offsetHeight || 1;
+    return [(r.left + r.width / 2 - innerWidth / 2) / fit.s, (r.top + r.height / 2 - innerHeight / 2 - fit.y) / fit.s, r.width / (W * fit.s), r.height / (H * fit.s)];
+  }
+  /* A poll belongs to what is on screen. Whenever the screen changes, the poll goes with it, so results never sit on top of the board. */
+  function dropPoll() { if (st.poll) { st.poll = null; renderPoll(); } }
+  function dropCard() { anim++; flying = null; card.hidden = true; stage.classList.remove("on"); }
+  function openTile(n) {
+    var i = tileAt(n); if (passive || i < 0 || i >= st.size || st.cur === n) return;
+    if (st.cur != null && st.played.indexOf(st.cur) < 0) st.played.push(st.cur);   /* jumping card to card: the first one counts as played */
+    dropCard(); dropPoll(); st.phase = "tile"; st.cur = n; publish(); fadeMusic();
+    showScreen("board"); renderBar(); renderBoard();
+    var t = S.TILES[i], el = tileEl(n), my = anim;
+    card.style.setProperty("--tile", S.shade(i, S.TILES.length));
+    $("c-front").textContent = String(n); $("c-num").textContent = String(n); $("c-title").textContent = t[1]; $("c-tease").textContent = t[2];
+    flipped = false; card.hidden = false; card.style.transition = "none"; fitCard(); fitCardText();
+    var h = el && !REDUCED ? homeOf(el) : [0, 0, 1, 1];
+    card.style.transform = T(h[0], h[1], h[2], h[3], 0);
+    void card.offsetWidth;                                                 /* lock in the starting spot before the move begins */
+    card.style.transition = ""; stage.classList.add("on");
+    card.style.transform = T(0, 0, 1, 1, 0);
+    setTimeout(function () { if (my === anim && st.cur === n) flip(true); }, REDUCED ? 0 : 800);
+  }
+  function flip(to) { if (st.cur == null) return; flipped = to === true ? true : !flipped; card.style.transform = T(0, 0, 1, 1, flipped ? 180 : 0); }
+  function closeTile(played) {
+    if (st.cur == null) return;
+    var n = st.cur; if (played && st.played.indexOf(n) < 0) st.played.push(n);
+    dropPoll(); st.cur = null; st.phase = "board"; publish(); renderBar();
+    var my = ++anim; flying = n; renderBoard(); stage.classList.remove("on");
+    var el = tileEl(n), done = function () { if (my !== anim) return; card.hidden = true; flying = null; var e2 = tileEl(n); if (e2) e2.classList.remove("hide"); };
+    if (!el || REDUCED) return done();
+    var h = homeOf(el); card.style.transform = T(h[0], h[1], h[2], h[3], 0);
+    setTimeout(done, 680);
   }
   function setPhase(p) {
-    if (st.cur != null) hideCard(true);
-    st.phase = p; st.cur = null; publish(); render();
+    if (passive) return;
+    if (st.cur != null && st.played.indexOf(st.cur) < 0) st.played.push(st.cur);
+    dropCard(); dropPoll(); st.phase = p; st.cur = null; publish(); render();
     if (p !== "lobby") fadeMusic();
   }
-  function render() {
-    $("lobby").hidden = st.phase === "lobby" ? false : true; $("board").hidden = st.phase === "lobby";
-    $("survey").value = st.survey; $("size").value = String(st.size);
-    $("go-lobby").className = st.phase === "lobby" ? "on" : ""; $("go-board").className = st.phase !== "lobby" ? "on" : "";
-    renderLobby(); renderBoard(); renderPoll(); renderInbox(); renderFeat();
-  }
-
-  /* ---------- the card: zoom out of its tile, then flip ---------- */
-  var card = $("card"), stage = $("stage"), flipped = false, anim = 0;
-  function openTile(n) {
-    var i = tileAt(n); if (i < 0 || i >= st.size) return;
-    if (st.cur != null) hideCard(true);
-    if (st.phase !== "tile") { $("lobby").hidden = true; $("board").hidden = false; }
-    var t = S.TILES[i], color = S.shade(i, S.TILES.length), el = $("grid").querySelector('[data-n="' + n + '"]');
-    card.style.setProperty("--tile", color); $("c-front").textContent = String(n); $("c-num").textContent = String(n);
-    $("c-title").textContent = t[1]; $("c-tease").textContent = t[2];
-    st.phase = "tile"; st.cur = n; publish(); fadeMusic();
-    $("go-lobby").className = ""; $("go-board").className = "on";
-    card.hidden = false; card.style.transition = "none"; card.style.opacity = "1"; card.style.transform = "none"; flipped = false;
-    var c = card.getBoundingClientRect(), from = "scale(0.1)";
-    if (el) { var r = el.getBoundingClientRect(); from = "translate(" + (r.left + r.width / 2 - (c.left + c.width / 2)) + "px," + (r.top + r.height / 2 - (c.top + c.height / 2)) + "px) scale(" + (r.width / c.width) + "," + (r.height / c.height) + ")"; el.classList.add("hide"); }
-    card.style.transform = from; card.getBoundingClientRect(); card.style.transition = "";
-    stage.classList.add("on"); var my = ++anim;
-    requestAnimationFrame(function () { card.style.transform = "none"; });
-    setTimeout(function () { if (my === anim && st.cur === n) flip(true); }, 900);
-  }
-  function flip(to) { if (st.cur == null) return; flipped = to === true ? true : !flipped; card.style.transform = flipped ? "rotateY(180deg)" : "none"; }
-  function hideCard(instant) {
-    anim++; stage.classList.remove("on"); card.style.opacity = "0";
-    var done = function () { card.hidden = true; card.style.transform = "none"; };
-    if (instant) done(); else setTimeout(function () { if (st.cur == null) done(); }, 320);
-  }
-  function closeTile() {
-    if (st.cur == null) return;
-    if (st.played.indexOf(st.cur) < 0) st.played.push(st.cur);
-    st.cur = null; st.phase = "board"; hideCard(false); publish(); renderBoard();
-  }
   card.addEventListener("click", function () { flip(); });
-  stage.addEventListener("click", function (e) { if (e.target === stage) closeTile(); });
+  stage.addEventListener("click", function (e) { if (e.target === stage) closeTile(true); });
 
   /* ---------- polls ---------- */
-  function pollStart(n) { n = Math.max(2, Math.min(6, n || Number($("p-n").value))); st.poll = { id: rand(6, ALL), n: n, open: true, right: "" }; publish(); renderPoll(); }
+  var pollRaf = 0, optsFor = null, barsFor = null, pollN = 4;
+  function pollDirty() { if (!pollRaf) pollRaf = requestAnimationFrame(function () { pollRaf = 0; renderPoll(); }); }
+  function pollStart(n) { n = Math.max(2, Math.min(6, Math.round(n) || pollN)); st.poll = { id: Net.rid(8), n: n, open: true, right: "" }; publish(); renderPoll(); }
   function pollLock() { if (st.poll && st.poll.open) { st.poll.open = false; publish(); renderPoll(); } }
-  function pollRight(c) { if (st.poll && (c === "" || LETTERS.indexOf(c) < st.poll.n)) { st.poll.open = false; st.poll.right = c; publish(); renderPoll(); } }
-  function pollClear() { st.poll = null; publish(); renderPoll(); }
+  function pollRight(c) { var p = st.poll; if (!p || (c !== "" && (c.length !== 1 || LETTERS.indexOf(c) < 0 || LETTERS.indexOf(c) >= p.n))) return; p.open = false; p.right = c; publish(); renderPoll(); }   /* naming the answer also locks the poll */
+  function pollClear() { if (st.poll) { st.poll = null; publish(); renderPoll(); } }
   function renderPoll() {
-    var p = st.poll, box = $("poll"), sel = $("p-right"), bc = document.body.classList; box.hidden = !p;
-    bc.toggle("poll-open", !!p && p.open); bc.toggle("poll-bars", !!p && !p.open); bc.toggle("poll-many", !!p && p.n > 4);
-    $("p-start").className = p && p.open ? "on" : "";
-    sel.textContent = ""; var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Right answer"; sel.appendChild(o0);
-    if (!p) return;
-    var votes = store.votes[p.id] || {}, counts = {}, total = 0, max = 1;
-    Object.keys(votes).forEach(function (k) { counts[votes[k]] = (counts[votes[k]] || 0) + 1; total++; });
-    for (var i = 0; i < p.n; i++) { max = Math.max(max, counts[LETTERS[i]] || 0); var o = document.createElement("option"); o.value = o.textContent = LETTERS[i]; sel.appendChild(o); }
-    sel.value = p.right || "";
+    var p = st.poll, bc = document.body.classList, rights = $("p-rights"), key = p ? p.id + ":" + p.n : "", i;
+    $("poll").hidden = !p; bc.toggle("poll-open", !!p && p.open); bc.toggle("poll-bars", !!p && !p.open); bc.toggle("poll-many", !!p && p.n > 4);
+    $("p-start").classList.toggle("on", !!p && p.open); $("p-close").disabled = !(p && p.open); $("p-clear").disabled = !p;
+    var want = p ? p.n : pollN;
+    if (want !== optsFor) {                                                /* one button per answer: a single click names the right one */
+      optsFor = want; rights.textContent = "";
+      for (i = 0; i < want; i++) (function (L) {
+        var x = document.createElement("button"); x.type = "button"; x.textContent = L; x.title = "Mark " + L + " as the right answer (click again to undo)";
+        x.addEventListener("click", function () { pollRight(st.poll && st.poll.right === L ? "" : L); }); rights.appendChild(x);
+      })(LETTERS.charAt(i));
+    }
+    for (i = 0; i < rights.children.length; i++) { rights.children[i].classList.toggle("on", !!p && p.right === rights.children[i].textContent); rights.children[i].disabled = !p; }
+    if (!p) { barsFor = null; fitCard(); return; }
+    var votes = has(store.votes, p.id) ? store.votes[p.id] : {}, counts = {}, total = 0, max = 1;
+    Object.keys(votes).forEach(function (k) { var v = votes[k]; counts[v] = (counts[v] || 0) + 1; total++; });
+    for (i = 0; i < p.n; i++) max = Math.max(max, counts[LETTERS.charAt(i)] || 0);
     $("p-status").textContent = p.open ? "Answer on your phone" : p.right ? "The answer is " + p.right : "Answers locked";
     $("p-count").textContent = total + (total === 1 ? " answer" : " answers");
-    var bars = $("p-bars"); bars.textContent = ""; bars.hidden = p.open;
-    for (var j = 0; j < p.n && !p.open; j++) {
-      var L = LETTERS[j], c = counts[L] || 0, row = document.createElement("div"); row.className = "p-row" + (p.right === L ? " right" : "");
-      var a = document.createElement("span"); a.textContent = L;
-      var tr = document.createElement("div"); tr.className = "p-track"; var f = document.createElement("div"); f.className = "p-fill"; f.style.width = (100 * c / max) + "%"; tr.appendChild(f);
-      var b = document.createElement("b"); b.textContent = String(c); row.appendChild(a); row.appendChild(tr); row.appendChild(b); bars.appendChild(row);
+    var bars = $("p-bars"); bars.hidden = p.open;
+    if (barsFor !== key) {
+      barsFor = key; bars.textContent = "";
+      for (i = 0; i < p.n; i++) {
+        var row = document.createElement("div"), a = document.createElement("span"), tr = document.createElement("div"), f = document.createElement("div"), b = document.createElement("b");
+        row.className = "p-row"; a.textContent = LETTERS.charAt(i); tr.className = "p-track"; f.className = "p-fill"; tr.appendChild(f);
+        row.appendChild(a); row.appendChild(tr); row.appendChild(b); bars.appendChild(row);
+      }
     }
+    for (i = 0; i < p.n; i++) {
+      var L = LETTERS.charAt(i), c = counts[L] || 0, r = bars.children[i];
+      r.className = "p-row" + (p.right === L ? " right" : ""); r.children[1].firstChild.style.width = (p.open ? 0 : 100 * c / max) + "%"; r.lastChild.textContent = String(c);
+    }
+    fitCard();
   }
 
-  /* ---------- inbox ---------- */
+  /* ---------- inbox: oldest first, and rows never move, so a click always lands on the message he meant ---------- */
+  var inEls = {}, inRaf = 0;
+  function inboxDirty() { if (!inRaf) inRaf = requestAnimationFrame(function () { inRaf = 0; renderInbox(); renderLobby(); }); }
+  function forget(id) { store.msgs = store.msgs.filter(function (x) { return x.id !== id; }); if (store.feat === id) store.feat = null; save(); renderInbox(); renderFeat(); }
+  function buildMsg(m) {
+    var d = document.createElement("div"), w = document.createElement("div"), t = document.createElement("div"), act = document.createElement("div"), show = document.createElement("button"), clr = document.createElement("button");
+    d.className = "msg"; w.className = "who"; t.className = "txt"; act.className = "act";
+    w.textContent = (m.name || "Anonymous") + (m.tag ? " · " + m.tag : ""); t.textContent = m.text; clr.textContent = "Clear";
+    show.addEventListener("click", function () { store.feat = store.feat === m.id ? null : m.id; save(); renderInbox(); renderFeat(); });
+    clr.addEventListener("click", function () { forget(m.id); });
+    act.appendChild(show); act.appendChild(clr); d.appendChild(w); d.appendChild(t); d.appendChild(act); d._show = show;
+    return d;
+  }
   function renderInbox() {
-    var list = $("in-list"), n = store.msgs.length, badge = $("in-badge"); badge.hidden = !n; badge.textContent = String(n);
-    if ($("inbox").hidden) return; list.textContent = "";
-    if (!n) { var e = document.createElement("p"); e.className = "empty"; e.textContent = "Nothing yet. Questions and comments from phones land here."; list.appendChild(e); return; }
-    store.msgs.slice().reverse().forEach(function (m) {
-      var d = document.createElement("div"); d.className = "msg" + (store.feat === m.id ? " live" : "");
-      var w = document.createElement("div"); w.className = "who"; w.textContent = (m.name || "Anonymous") + (m.tag ? " · " + m.tag : "");
-      var t = document.createElement("div"); t.className = "txt"; t.textContent = m.text;
-      var act = document.createElement("div"); act.className = "act";
-      var show = document.createElement("button"); show.textContent = store.feat === m.id ? "Take off screen" : "Show on screen";
-      show.addEventListener("click", function () { store.feat = store.feat === m.id ? null : m.id; save(); renderInbox(); renderFeat(); });
-      var clr = document.createElement("button"); clr.textContent = "Clear";
-      clr.addEventListener("click", function () { store.msgs = store.msgs.filter(function (x) { return x.id !== m.id; }); if (store.feat === m.id) store.feat = null; save(); renderInbox(); renderFeat(); renderLobby(); });
-      act.appendChild(show); act.appendChild(clr); d.appendChild(w); d.appendChild(t); d.appendChild(act); list.appendChild(d);
+    var n = store.msgs.length, badge = $("in-badge"), list = $("in-list"), alive = {};
+    badge.classList.toggle("none", !n); badge.textContent = n > 999 ? "999+" : String(n);
+    var stick = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
+    store.msgs.forEach(function (m) {
+      alive[m.id] = 1; var d = inEls[m.id];
+      if (!d) { d = inEls[m.id] = buildMsg(m); list.appendChild(d); }
+      var live = store.feat === m.id; d.classList.toggle("live", live); d._show.textContent = live ? "Take off screen" : "Show on screen";
     });
+    Object.keys(inEls).forEach(function (id) { if (!alive[id]) { inEls[id].remove(); delete inEls[id]; } });
+    $("in-empty").hidden = n > 0;
+    if (stick) list.scrollTop = list.scrollHeight;
+    pushSide();
   }
   function renderFeat() {
     var m = null; store.msgs.forEach(function (x) { if (x.id === store.feat) m = x; });
     $("feat").hidden = !m; if (m) { $("f-who").textContent = m.name || "From the room"; $("f-text").textContent = m.text; }
+    pushSide();
   }
 
-  /* ---------- clock ---------- */
-  var left = 3600, tick = null;
-  function showClock() { var m = Math.floor(left / 60), s = left % 60; $("clock").textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s; }
-  function clockToggle() {
-    if (tick) { clearInterval(tick); tick = null; } else tick = setInterval(function () { if (left > 0) left--; showClock(); if (!left) { clearInterval(tick); tick = null; $("ck-go").textContent = "Start"; } }, 1000);
-    $("ck-go").textContent = tick ? "Pause" : "Start";
+  /* ---------- clock: survives a reload ---------- */
+  function clockLeft() { return ck.endsAt ? Math.max(0, Math.ceil((ck.endsAt - Date.now()) / 1000)) : ck.left; }
+  function showClock() {
+    var s = clockLeft(), el = $("clock");
+    if (ck.endsAt && s === 0) { ck.endsAt = 0; ck.left = 0; publish(); }
+    el.textContent = two(Math.floor(s / 60)) + ":" + two(s % 60); el.classList.toggle("zero", s === 0);
+    $("ck-go").textContent = ck.endsAt ? "Pause" : "Start";
   }
-  function clockReset() { if (tick) clockToggle(); left = Number($("mins").value) * 60; showClock(); }
+  function clockToggle() { if (ck.endsAt) { ck.left = clockLeft(); ck.endsAt = 0; } else if (ck.left > 0) ck.endsAt = Date.now() + ck.left * 1000; showClock(); publish(); }
+  function clockReset() { ck.endsAt = 0; ck.left = ck.mins * 60; showClock(); publish(); }
+  setInterval(showClock, 250);
 
-  /* ---------- music: your own files, played from this laptop ---------- */
-  var audio = $("audio"), songs = [], at = -1, fading = null;
-  function playSong(i) { if (!songs.length) return; at = (i + songs.length) % songs.length; audio.src = songs[at].url; audio.volume = Number($("mu-vol").value); audio.play().catch(function () {}); musicUi(); }
-  function musicUi() { $("mu-play").textContent = audio.paused ? "Play" : "Pause"; $("mu-name").textContent = at > -1 && songs[at] ? songs[at].name.replace(/\.[^.]+$/, "").slice(0, 28) : songs.length ? "" : "No songs loaded"; }
+  /* ---------- music: your own files, kept in this browser so they are still here after a reload ---------- */
+  var audio = $("audio"), songs = [], at = -1, fading = null, idb = null;
+  function idbTx(mode) { return idb.transaction("songs", mode).objectStore("songs"); }
+  function idbOpen(cb) {
+    try {
+      var rq = indexedDB.open("dh-show", 1);
+      rq.onupgradeneeded = function () { rq.result.createObjectStore("songs", { keyPath: "id", autoIncrement: true }); };
+      rq.onsuccess = function () { idb = rq.result; cb(); }; rq.onerror = function () { cb(); };
+    } catch (e) { cb(); }
+  }
+  function idbAll(cb) {
+    var out = []; if (!idb) return cb(out);
+    try { var rq = idbTx("readonly").openCursor(); rq.onsuccess = function () { var c = rq.result; if (c) { out.push(c.value); c.continue(); } else cb(out); }; rq.onerror = function () { cb(out); }; } catch (e) { cb(out); }
+  }
+  function stopFade() { if (fading) { clearInterval(fading); fading = null; } }
+  function playSong(i) {
+    if (!songs.length) return; stopFade();
+    at = ((i % songs.length) + songs.length) % songs.length; audio.src = songs[at].url; audio.volume = Number($("mu-vol").value);
+    audio.play().catch(function () {}); musicUi();
+  }
+  function musicUi() {
+    $("mu-play").textContent = audio.paused ? "Play" : "Pause"; $("mu-clear").disabled = $("mu-play").disabled = $("mu-next").disabled = !songs.length;
+    $("mu-name").textContent = !songs.length ? "No songs yet" : at > -1 ? (at + 1) + "/" + songs.length + " " + songs[at].name.replace(/\.[^.]+$/, "").slice(0, 26) : songs.length + (songs.length === 1 ? " song" : " songs") + " ready";
+  }
   function fadeMusic() {
     if (audio.paused || fading) return;
-    fading = setInterval(function () { if (audio.volume > 0.04) audio.volume = Math.max(0, audio.volume - 0.03); else { clearInterval(fading); fading = null; audio.pause(); musicUi(); } }, 120);
+    fading = setInterval(function () { if (audio.volume > 0.04) audio.volume = Math.max(0, audio.volume - 0.03); else { stopFade(); audio.pause(); musicUi(); } }, 120);
+  }
+  function musicToggle() {
+    if (!songs.length) return; stopFade();
+    if (at < 0) return playSong(0);
+    if (audio.paused) { audio.volume = Number($("mu-vol").value); audio.play().catch(function () {}); } else audio.pause();
+    musicUi();
   }
   $("mu-add").addEventListener("click", function () { $("mu-file").click(); });
-  $("mu-file").addEventListener("change", function () { [].forEach.call(this.files, function (f) { songs.push({ name: f.name, url: URL.createObjectURL(f) }); }); if (at < 0 && songs.length) playSong(0); musicUi(); });
-  $("mu-play").addEventListener("click", function () { if (fading) { clearInterval(fading); fading = null; } if (at < 0) return playSong(0); if (audio.paused) { audio.volume = Number($("mu-vol").value); audio.play().catch(function () {}); } else audio.pause(); musicUi(); });
+  $("mu-file").addEventListener("change", function () {
+    [].forEach.call(this.files, function (f) {
+      songs.push({ name: f.name, url: URL.createObjectURL(f) });
+      if (idb) { try { idbTx("readwrite").add({ name: f.name, file: f }); } catch (e) {} }
+    });
+    this.value = ""; if (at < 0 && songs.length && st.phase === "lobby") playSong(0); musicUi();
+  });
+  $("mu-play").addEventListener("click", musicToggle);
   $("mu-next").addEventListener("click", function () { playSong(at + 1); });
-  $("mu-vol").addEventListener("input", function () { audio.volume = Number(this.value); });
-  audio.addEventListener("ended", function () { playSong(at + 1); }); audio.addEventListener("pause", musicUi); audio.addEventListener("play", musicUi);
+  $("mu-vol").addEventListener("input", function () { stopFade(); audio.volume = Number(this.value); });
+  $("mu-clear").addEventListener("click", function () {
+    if (!confirm("Remove every song from this page? The files on your computer are not touched.")) return;
+    stopFade(); audio.pause(); audio.removeAttribute("src"); songs.forEach(function (s) { URL.revokeObjectURL(s.url); }); songs = []; at = -1;
+    if (idb) { try { idbTx("readwrite").clear(); } catch (e) {} } musicUi();
+  });
+  audio.addEventListener("ended", function () { playSong(at + 1); });
+  audio.addEventListener("error", function () { if (songs.length > 1) playSong(at + 1); });
+  audio.addEventListener("pause", musicUi); audio.addEventListener("play", musicUi);
+  idbOpen(function () { idbAll(function (rows) { rows.forEach(function (r) { if (r && r.file) songs.push({ name: String(r.name || "Song"), url: URL.createObjectURL(r.file) }); }); musicUi(); }); });
 
   /* ---------- controls ---------- */
-  var sizeSel = $("size"); [12, 18, 24, 30].concat(S.TILES.length > 30 ? [S.TILES.length] : []).forEach(function (n) { if (n <= S.TILES.length) { var o = document.createElement("option"); o.value = o.textContent = String(n); sizeSel.appendChild(o); } });
+  /* Menus are made of plain buttons. A native dropdown keeps the keyboard after it closes, and then typing "18" or "f" would quietly change it. */
+  var pop = $("pop"), popFor = null, paints = [];
+  function closePop() { var a = document.activeElement; pop.hidden = true; popFor = null; if (a && a !== document.body && a.blur) a.blur(); }   /* and hand the keyboard back to the show */
+  function menu(id, options, get, set) {
+    var b = $(id);
+    function paint() { var v = get(), lab = ""; options.forEach(function (o) { if (o[0] === v) lab = o[1]; }); b.textContent = lab + " \u25BE"; }
+    b.addEventListener("click", function (e) {
+      e.stopPropagation(); if (popFor === id) return closePop();
+      pop.textContent = ""; popFor = id;
+      options.forEach(function (o) {
+        var x = document.createElement("button"); x.type = "button"; x.textContent = o[1]; if (o[0] === get()) x.className = "on";
+        x.addEventListener("click", function () { closePop(); set(o[0]); paint(); }); pop.appendChild(x);
+      });
+      pop.hidden = false; var r = b.getBoundingClientRect();
+      pop.style.left = Math.max(4, Math.min(r.left, innerWidth - pop.offsetWidth - 4)) + "px"; pop.style.bottom = (innerHeight - r.top + 4) + "px";
+    });
+    paints.push(paint); paint();
+  }
+  function paintMenus() { paints.forEach(function (f) { f(); }); }
+  document.addEventListener("click", function (e) { if (popFor && !pop.contains(e.target)) closePop(); });
+  menu("m-survey", [["one", "One question"], ["optional", "Full survey, optional"], ["required", "Full survey, required"], ["off", "No survey"]], function () { return st.survey; }, function (v) { st.survey = v; publish(); });
+  menu("m-size", [12, 18, 24, 30, S.TILES.length].filter(function (n, i, a) { return n <= S.TILES.length && a.indexOf(n) === i; }).map(function (n) { return [n, n + " numbers"]; }), function () { return st.size; }, function (n) {
+    if (st.cur != null && tileAt(st.cur) >= n) closeTile(false);
+    st.size = n; publish(); renderBoard();
+  });
+  menu("m-mins", [30, 45, 60, 90].map(function (n) { return [n, n + " min"]; }), function () { return ck.mins; }, function (n) { ck.mins = n; clockReset(); });
+  menu("m-pn", [[2, "A-B"], [3, "A-C"], [4, "A-D"], [5, "A-E"], [6, "A-F"]], function () { return pollN; }, function (n) { pollN = n; renderPoll(); });
   $("go-lobby").addEventListener("click", function () { setPhase("lobby"); });
   $("go-board").addEventListener("click", function () { setPhase("board"); });
-  $("go-back").addEventListener("click", closeTile);
-  $("survey").addEventListener("change", function () { st.survey = this.value; publish(); });
-  sizeSel.addEventListener("change", function () { st.size = Number(this.value); publish(); renderBoard(); });
+  $("go-back").addEventListener("click", function () { closeTile(true); });
+  $("go-put").addEventListener("click", function () { closeTile(false); });
   $("unplay").addEventListener("click", function () { if (confirm("Bring every number back to full color?")) { st.played = []; publish(); renderBoard(); } });
-  $("ck-go").addEventListener("click", clockToggle); $("ck-reset").addEventListener("click", clockReset); $("mins").addEventListener("change", clockReset);
+  $("ck-go").addEventListener("click", clockToggle); $("ck-reset").addEventListener("click", clockReset);
   $("p-start").addEventListener("click", function () { pollStart(); }); $("p-close").addEventListener("click", pollLock);
-  $("p-right").addEventListener("change", function () { pollRight(this.value); }); $("p-clear").addEventListener("click", pollClear);
-  function drawer(id, on) { $("inbox").hidden = true; $("remote").hidden = true; if (on) $(id).hidden = false; renderInbox(); }
+  $("p-clear").addEventListener("click", pollClear);
+  function drawer(id, on) { $("inbox").hidden = true; $("remote").hidden = true; if (on) $(id).hidden = false; if (id === "inbox" && on) { renderInbox(); $("in-list").scrollTop = $("in-list").scrollHeight; } }
   $("in-open").addEventListener("click", function () { drawer("inbox", $("inbox").hidden); }); $("in-close").addEventListener("click", function () { drawer(); });
   $("rm-open").addEventListener("click", function () { drawer("remote", $("remote").hidden); }); $("rm-close").addEventListener("click", function () { drawer(); });
-  $("in-clear").addEventListener("click", function () { if (confirm("Clear every message?")) { store.msgs = []; store.feat = null; save(); renderInbox(); renderFeat(); renderLobby(); } });
+  $("rm-new").addEventListener("click", function () {
+    if (!confirm("Make a new remote code? The old one stops working, and you will need to scan the new one.")) return;
+    var old = net; old.wipeSide(); setTimeout(function () { old.close(); }, 500);
+    store.key = Net.rid(16); flushSave(); everUp = false; startNet(); renderJoin();
+  });
+  $("in-clear").addEventListener("click", function () { if (confirm("Clear every message from the inbox? They stay in the Questions CSV.")) { store.msgs = []; store.feat = null; save(); renderInbox(); renderFeat(); } });
   $("ft-clear").addEventListener("click", function () { store.feat = null; save(); renderInbox(); renderFeat(); });
-  $("fs").addEventListener("click", function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); });
+  function fullscreen() { var d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen().catch(function () {}); }
+  $("fs").addEventListener("click", fullscreen);
+  function download(name, rows) {
+    var csv = "\ufeff" + rows.map(function (r) { return r.map(function (c) { c = String(c == null ? "" : c); if (/^[=+\-@\t\r]/.test(c)) c = "'" + c; return '"' + c.replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+  function stamp(ts) { var d = new Date(ts); return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) + " " + two(d.getHours()) + ":" + two(d.getMinutes()); }
   $("csv").addEventListener("click", function () {
-    var ids = ["exp", "why", "conf", "q"], rows = [["name"].concat(ids)];
-    Object.keys(store.surveys).forEach(function (k) { var s = store.surveys[k]; rows.push([s.name].concat(ids.map(function (i) { return s.a[i] || ""; }))); });
-    var csv = rows.map(function (r) { return r.map(function (c) { c = String(c); if (/^[=+\-@]/.test(c)) c = "'" + c; return '"' + c.replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
-    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "survey-" + store.room + ".csv"; a.click();
+    var rows = [["Name"].concat(QUESTIONS.map(function (q) { return q.label; })).concat(["When"])];
+    Object.keys(store.surveys).forEach(function (k) { var s = store.surveys[k]; rows.push([s.name].concat(QUESTIONS.map(function (q) { return s.a[q.id] || ""; })).concat([stamp(s.ts)])); });
+    download("survey-" + store.room + ".csv", rows);
+  });
+  $("csv2").addEventListener("click", function () {
+    var rows = [["Name", "Message", "Sent", "When"]];
+    store.log.forEach(function (m) { rows.push([m.name, m.text, m.tag || "During the show", stamp(m.ts)]); });
+    download("questions-" + store.room + ".csv", rows);
   });
   $("newshow").addEventListener("click", function () {
-    if (!confirm("Start a new show? This makes a new room code and wipes this show's players, survey answers, and messages from this laptop.")) return;
-    if (client && client.connected) client.publish(base + "/state", "", { qos: 1, retain: true });
-    var old = client; setTimeout(function () { if (old) old.end(true); }, 300);
-    store = fresh(); st = store.state; save(); hideCard(true); renderJoin(); render(); setTimeout(connect, 400);
+    if (!confirm("Start a new show?\n\nThis ends the current one on every phone, makes a new room code, and wipes this show's players, survey answers, and messages from this laptop. Download the two CSVs first if you want to keep them.")) return;
+    ending = true; net.end(); store = fresh(); flushSave();
+    setTimeout(function () { location.reload(); }, 950);
   });
-  $("bar").addEventListener("click", function (e) { if (e.target.tagName === "BUTTON") e.target.blur(); });
-  function barToggle() { var b = $("bar"); b.hidden = !b.hidden; $("hint").hidden = !b.hidden; document.body.classList.toggle("bar", !b.hidden); renderBoard(); }
-  document.body.classList.add("bar");
-  var typed = "", typedT = null;
+  (function staleNote() {
+    var old = Date.now() - (store.made || 0) > 6 * 3600 * 1000, used = count(store.people) || store.msgs.length || st.played.length;
+    if (old && used) { $("stale").hidden = false; $("stale").textContent = "This is a saved show from " + stamp(store.made).slice(0, 10) + " (" + count(store.people) + " players). Start a new one for a new room."; $("newshow").classList.add("on"); }
+  })();
+
+  /* Keys. After any click or menu choice the control lets go of the keyboard, so typing a number never changes a setting. */
+  $("bar").addEventListener("click", function (e) { if (e.target.tagName === "BUTTON" || e.target.tagName === "A") e.target.blur(); });
+  function barSize() { document.documentElement.style.setProperty("--bar", barH() + "px"); fitLobby(); fitCard(); }
+  function barToggle() { var b = $("bar"); b.hidden = !b.hidden; $("hint").hidden = !b.hidden; closePop(); barSize(); }
+  $("hint").addEventListener("click", barToggle); $("bar-hide").addEventListener("click", barToggle);
+  var typed = "", typedT = null, DIGITS = String(S.TILES.reduce(function (m, t) { return Math.max(m, t[0]); }, 0)).length;
+  function showTyped() { $("typed").hidden = !typed; $("typed").textContent = typed; }
   document.addEventListener("keydown", function (e) {
-    if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== "range") return;
-    var k = e.key;
-    if (/^[0-9]$/.test(k)) { typed = (typed + k).slice(-2); clearTimeout(typedT); typedT = setTimeout(function () { typed = ""; }, 2500); }
-    else if (k === "Enter" && typed) { e.preventDefault(); openTile(Number(typed)); typed = ""; }
-    else if (k === "Escape") { if (!$("inbox").hidden || !$("remote").hidden) drawer(); else closeTile(); }
-    else if (k === " ") { e.preventDefault(); flip(); }
-    else if (k === "h" || k === "H") barToggle();
-    else if (k === "i" || k === "I") drawer("inbox", $("inbox").hidden);
-    else if (k === "b" || k === "B") setPhase("board");
-    else if (k === "l" || k === "L") setPhase("lobby");
+    if (passive || e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = e.target.tagName, k = e.key;
+    if (tag === "SELECT" || tag === "TEXTAREA" || (tag === "INPUT" && e.target.type !== "range")) { if (k === "Escape") e.target.blur(); return; }
+    if (/^[0-9]$/.test(k)) { typed = (typed + k).slice(-DIGITS); clearTimeout(typedT); typedT = setTimeout(function () { typed = ""; showTyped(); }, 3000); showTyped(); return; }
+    if (k === "Enter" && typed) { e.preventDefault(); clearTimeout(typedT); var n = Number(typed); typed = ""; showTyped(); openTile(n); return; }
+    if (k === "Escape") { if (popFor) closePop(); else if (typed) { typed = ""; showTyped(); } else if (!$("inbox").hidden || !$("remote").hidden) drawer(); else closeTile(true); return; }
+    if (k === "Backspace") { e.preventDefault(); if (typed) { typed = typed.slice(0, -1); showTyped(); } else closeTile(false); return; }
+    if (k === " ") { if (tag === "BUTTON" || tag === "A") return; e.preventDefault(); flip(); return; }
+    k = k.toLowerCase();
+    /* Only harmless things get a letter key. Nothing that changes the show can be set off by a stray keypress. */
+    if (k === "h") barToggle(); else if (k === "i") drawer("inbox", $("inbox").hidden); else if (k === "f") fullscreen();
   });
 
-  if (st.phase === "tile") { st.phase = "board"; st.cur = null; }
-  renderJoin(); render(); showClock(); musicUi(); connect();
-  window.addEventListener("resize", renderBoard);
+  if (innerWidth < 700) { $("bar").hidden = true; $("hint").hidden = false; }      /* on a phone-sized screen, start with the controls tucked away */
+  renderJoin(); render(); showClock(); musicUi(); barSize(); startNet();
+  if (window.ResizeObserver) new ResizeObserver(barSize).observe($("bar"));
+  window.addEventListener("resize", barSize);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitLobby(); if (!card.hidden) fitCardText(); });
 })();
 </script>
 </body>

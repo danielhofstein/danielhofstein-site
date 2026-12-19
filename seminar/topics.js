@@ -1,11 +1,18 @@
-/* Shared by the big screen (/show/) and the phones (/play/). Edit the board and the survey here. */
+/* The show's content. The big screen (/show/) reads this file and sends the board and the survey to the phones,
+   so this is the one place to edit topics and survey questions. */
 window.SEMINAR = {
   TITLE: "1000 Frameworks for Investing",
-  /* Free public relays for the prototype. The first letter of the room code says which relay the show is on. */
-  BROKERS: ["wss://mqtt.eclipseprojects.io:443/mqtt", "wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"],
-  FIRST: ["ABCDEFGH", "JKLMNPQR", "STUVWXYZ"],
-  relayOf: function (room) { for (var i = 0; i < this.FIRST.length; i++) if (this.FIRST[i].indexOf(room.charAt(0)) > -1) return i; return 0; },
-  TOPIC: "dhof-seminar/v1/",
+
+  /* Free public relays that carry messages between the screen and the phones (prototype only).
+     The screen and every phone use all of the ones they can reach, so losing one costs nothing. */
+  RELAYS: [
+    "wss://mqtt.eclipseprojects.io:443/mqtt",
+    "wss://broker.emqx.io:8084/mqtt",
+    "wss://broker.hivemq.com:8884/mqtt"
+  ],
+  TOPIC: "dhof-seminar/v2/",
+
+  /* [number, title, teaser]. The board shows the first 12, 18, 24, or 30 of these. */
   TILES: [
     [1, "The Coin That Pays 60%", "Everyone gets $25 and a coin tilted in their favor. A surprising number go broke."],
     [2, "How to Think About a P/E Ratio", "Everything you need to know in one ratio?"],
@@ -38,7 +45,10 @@ window.SEMINAR = {
     [29, "The Retirement Account Menu: 401(k), 403(b), 457, and SEP", "Let's discuss the government and your employer."],
     [30, "Invest in Chips, Buy the Dip", "You have to be in the room for this one."]
   ],
-  /* The one question everybody can get, and the longer pre-seminar survey (first drafts, rewrite freely). */
+
+  /* The one question everybody can get, and the longer pre-seminar survey. First drafts: rewrite freely.
+     Types: "text" (free answer), "choice" (pick one of options), "scale" (1 to 5 between low and high).
+     Keep each id short, lowercase, and unique. */
   ONE_QUESTION: { id: "q", type: "text", label: "What question would you like answered while you're here?" },
   SURVEY: [
     { id: "exp", type: "choice", label: "Where are you with investing?", options: ["Haven't started", "A little, here and there", "Regularly", "I could teach this"] },
@@ -47,6 +57,8 @@ window.SEMINAR = {
     { id: "q", type: "text", label: "What question would you like answered while you're here?" }
   ]
 };
+
+/* Tile colors: the same wheel the home page board uses. */
 window.SEMINAR.shade = function (i, n) {
   var hue = ((i * 11) % n) * (360 / n);
   var modern = window.CSS && CSS.supports && CSS.supports("color", "oklch(0.5 0.1 0)");
