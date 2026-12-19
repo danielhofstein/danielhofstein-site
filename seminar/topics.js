@@ -1,8 +1,10 @@
 /* Shared by the big screen (/show/) and the phones (/play/). Edit the board and the survey here. */
 window.SEMINAR = {
   TITLE: "1000 Frameworks for Investing",
-  /* Free public relays for the prototype. Room codes starting A to M use the first, N to Z the second. */
-  BROKERS: ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"],
+  /* Free public relays for the prototype. The first letter of the room code says which relay the show is on. */
+  BROKERS: ["wss://mqtt.eclipseprojects.io:443/mqtt", "wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"],
+  FIRST: ["ABCDEFGH", "JKLMNPQR", "STUVWXYZ"],
+  relayOf: function (room) { for (var i = 0; i < this.FIRST.length; i++) if (this.FIRST[i].indexOf(room.charAt(0)) > -1) return i; return 0; },
   TOPIC: "dhof-seminar/v1/",
   TILES: [
     [1, "The Coin That Pays 60%", "Everyone gets $25 and a coin tilted in their favor. A surprising number go broke."],

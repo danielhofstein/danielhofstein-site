@@ -175,7 +175,7 @@ textarea { min-height: 6.5rem; resize: vertical; }
     if (room.length !== 4) return show("code");
     me = lsGet("dh-me-" + room) || me; base = S.TOPIC + room;
     $("top-r").textContent = "Room " + room; show("wait");
-    var b = "NPQRSTUVWXYZ".indexOf(room[0]) > -1 ? 1 : 0;
+    var b = S.relayOf(room);
     client = mqtt.connect(DEV || S.BROKERS[b], { clientId: (HOST ? "rm-" : "p-") + cid + "-" + rand(4), clean: true, reconnectPeriod: 2000, connectTimeout: 8000 });
     client.on("connect", function () { $("dot").className = "dot ok"; $("top-l").textContent = "Connected"; client.subscribe(base + "/state", { qos: 1 }); if (!HOST && me.named) send({ t: "join" }); });
     client.on("close", function () { $("dot").className = "dot"; $("top-l").textContent = "Reconnecting"; });

@@ -181,15 +181,15 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
 (function () {
   var S = window.SEMINAR, qs = new URLSearchParams(location.search), DEV = qs.get("dev");
   var LS = "dh-show-v1", $ = function (id) { return document.getElementById(id); };
-  var A1 = "ABCDEFGHJKLM", A2 = "NPQRSTUVWXYZ", ALL = A1 + A2, LETTERS = "ABCDEF";
+  var ALL = S.FIRST.join(""), LETTERS = "ABCDEF";
   function rand(n, set) { var s = "", a = new Uint32Array(n); crypto.getRandomValues(a); for (var i = 0; i < n; i++) s += set[a[i] % set.length]; return s; }
-  function genRoom(b) { return rand(1, b ? A2 : A1) + rand(3, ALL); }
+  function genRoom(b) { return rand(1, S.FIRST[b]) + rand(3, ALL); }
   function fresh() {
     return { room: genRoom(0), b: 0, key: rand(12, ALL), people: {}, surveys: {}, msgs: [], votes: {}, feat: null, seen: {},
       state: { seq: 0, phase: "lobby", survey: "one", size: Math.min(30, S.TILES.length), played: [], cur: null, poll: null, joined: 0 } };
   }
   var store; try { store = JSON.parse(localStorage.getItem(LS)); } catch (e) {}
-  if (!store || !store.state) store = fresh();
+  if (!store || !store.state || S.relayOf(store.room) !== store.b) store = fresh();
   var st = store.state, client = null, everConnected = false, base;
   function save() { try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} }
 
@@ -205,19 +205,21 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
     client = mqtt.connect(DEV || S.BROKERS[store.b], { clientId: "host-" + rand(10, ALL), clean: true, reconnectPeriod: 2000, connectTimeout: 7000 });
     var mine = client;
     client.on("connect", function () {
-      everConnected = true; $("net").className = "ok";
+      everConnected = true; $("net").className = "ok"; netLabel("live");
       client.subscribe([base + "/up/+", base + "/cmd/" + store.key], { qos: 1 });
       publish();
     });
-    client.on("close", function () { if (client === mine) $("net").className = ""; });
+    client.on("close", function () { if (client === mine) { $("net").className = ""; netLabel(everConnected ? "reconnecting" : "trying relay " + (store.b + 1)); } });
+    netLabel("trying relay " + (store.b + 1));
     client.on("error", function () {});
     client.on("message", onMessage);
     /* If the first relay never answers and nobody has joined yet, move to the second one (new code, new QR). */
     setTimeout(function () {
       if (client !== mine || everConnected || DEV || Object.keys(store.people).length) return;
-      mine.end(true); store.b = 1 - store.b; store.room = genRoom(store.b); save(); renderJoin(); connect();
+      mine.end(true); store.b = (store.b + 1) % S.BROKERS.length; store.room = genRoom(store.b); save(); renderJoin(); connect();
     }, 9000);
   }
+  function netLabel(t) { $("b-room").textContent = "Room " + store.room + (DEV ? "" : " · " + t); }
   function onMessage(topic, payload) {
     var m; try { m = JSON.parse(payload.toString()); } catch (e) { return; }
     if (!m || typeof m !== "object") return;
@@ -269,7 +271,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   }
   function qrInto(el, text) { var q = qrcode(0, "M"); q.addData(text); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true }); }
   function renderJoin() {
-    $("l-title").textContent = S.TITLE; $("l-code").textContent = store.room; $("b-room").textContent = "Room " + store.room;
+    $("l-title").textContent = S.TITLE; $("l-code").textContent = store.room;
     $("l-host").textContent = location.host + "/play";
     qrInto($("qr"), playUrl()); qrInto($("rm-qr"), playUrl(store.key));
   }
