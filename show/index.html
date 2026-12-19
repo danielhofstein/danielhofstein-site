@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Show screen | Daniel Hofstein</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500;0,700;1,500&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root { --ink: #15231C; --deep: #0D1712; --gold: #FFC94A; --paper: #F2F4EE; --muted: #B9C4BC; --display: "Besley", Rockwell, Georgia, serif; --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; color-scheme: dark; }
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--deep); color: #fff; font-family: var(--body); overflow: hidden; }
+button, select, input { font: inherit; }
+h1, h2, p { margin: 0; }
+.screen { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr); padding: 4vh 4vw; }
+body.bar .screen { padding-bottom: calc(4vh + 64px); }
+body.bar #poll { bottom: calc(3vh + 64px); }
+.frame { border: 0.7vh dotted var(--gold); border-radius: 3vh; background: var(--ink); padding: 3.5vh 3vw; min-height: 0; }
+@keyframes bulbs { 50% { border-color: #FFF1BF; } }
+@media (prefers-reduced-motion: no-preference) { .frame { animation: bulbs 1.4s steps(1) infinite; } }
+
+/* Lobby */
+#lobby .frame { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5vw; align-items: center; }
+.l-text { display: grid; gap: 2.5vh; }
+.l-kicker { font-size: 2.4vh; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.l-title { font-family: var(--display); font-size: min(8.5vh, 5.6vw); line-height: 1.05; }
+.l-how { font-size: 3.6vh; color: var(--paper); max-width: 22em; line-height: 1.3; }
+.l-url { font-size: 2.8vh; color: var(--muted); }
+.l-url b { color: #fff; font-weight: 700; letter-spacing: 0.04em; }
+.l-code { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--gold); font-weight: 700; letter-spacing: 0.18em; }
+.l-count { font-family: var(--display); font-size: 4.4vh; color: var(--gold); }
+.qr { background: #fff; border-radius: 2.5vh; padding: 2vh; width: min(58vh, 36vw); aspect-ratio: 1; }
+.qr svg { width: 100%; height: 100%; display: block; }
+
+/* Board */
+#board .frame { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 3vh; }
+.b-head { display: flex; align-items: baseline; justify-content: space-between; gap: 2vw; }
+.b-cap { font-family: var(--display); font-size: 6vh; line-height: 1; }
+.clock { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; font-size: 5vh; letter-spacing: 0.06em; color: var(--gold); }
+.grid { display: grid; gap: 1.6vh 1.1vw; min-height: 0; }
+.tile { border: 0; border-radius: 1.6vh; background: var(--tile); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: var(--num, 7vh); cursor: pointer; transform: rotate(var(--tilt, 0deg)); box-shadow: 0 0.6vh 0 rgba(0, 0, 0, 0.5); transition: transform 140ms ease, background 400ms ease, color 400ms ease; min-height: 0; padding: 0; }
+.tile:hover { transform: rotate(0deg) scale(1.06); }
+.tile.played { background: #2B3A32; color: #5E6E65; box-shadow: none; }
+.tile.hide { visibility: hidden; }
+
+/* The card */
+#stage { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: rgba(8, 14, 11, 0); transition: background 500ms ease; perspective: 220vh; pointer-events: none; }
+#stage.on { background: rgba(8, 14, 11, 0.9); pointer-events: auto; }
+#card { width: min(84vw, 150vh); height: 78vh; position: relative; transform-style: preserve-3d; transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 300ms ease, scale 400ms ease, translate 400ms ease; cursor: pointer; }
+body.poll-open #card { scale: 0.86; translate: 0 -6vh; }
+body.poll-bars #card { scale: 0.66; translate: 0 -15vh; }
+body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3vh; }
+.face { position: absolute; inset: 0; border-radius: 3vh; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: grid; }
+.front { background: var(--tile); color: var(--ink); place-items: center; font-family: var(--display); font-weight: 700; font-size: 44vh; line-height: 1; }
+.back { transform: rotateY(180deg); background: var(--paper); color: var(--ink); border: 1.2vh solid var(--tile); padding: 5vh 5vw; grid-template-rows: auto minmax(0, 1fr); gap: 3vh; }
+.c-num { justify-self: start; display: grid; place-items: center; min-width: 11vh; height: 11vh; padding: 0 2vh; border-radius: 2vh; background: var(--tile); font-family: var(--display); font-weight: 700; font-size: 7vh; }
+.c-body { display: grid; align-content: center; gap: 3vh; }
+.c-title { font-family: var(--display); font-weight: 700; font-size: min(9vh, 5.4vw); line-height: 1.06; text-wrap: balance; }
+.c-tease { font-size: min(4vh, 2.6vw); color: #3D4C44; max-width: 30em; line-height: 1.3; }
+
+/* Poll strip and featured message */
+#poll { position: fixed; z-index: 20; left: 50%; bottom: 5vh; transform: translateX(-50%); background: var(--ink); border: 0.4vh solid var(--gold); border-radius: 2.4vh; padding: 2vh 2.5vw; display: grid; gap: 1.5vh; min-width: 46vw; box-shadow: 0 2vh 6vh rgba(0, 0, 0, 0.6); }
+.p-head { display: flex; justify-content: space-between; gap: 2vw; font-size: 2.8vh; font-weight: 600; }
+.p-head span:last-child { color: var(--gold); }
+.p-bars { display: grid; gap: 1vh; }
+.p-row { display: grid; grid-template-columns: 5vh minmax(0, 1fr) 7vh; gap: 1vw; align-items: center; font-size: 3.2vh; font-weight: 700; }
+.p-track { height: 4.4vh; background: #25352C; border-radius: 1vh; overflow: hidden; }
+.p-fill { height: 100%; width: 0; background: var(--muted); border-radius: 1vh; transition: width 500ms ease; }
+.p-row.right .p-fill { background: #4FD08A; }
+.p-row.right { color: #4FD08A; }
+.p-row b { text-align: right; font-variant-numeric: tabular-nums; }
+#feat { position: fixed; z-index: 21; left: 6vw; right: 6vw; top: 6vh; background: var(--gold); color: var(--ink); border-radius: 2.4vh; padding: 2.5vh 3vw; display: grid; gap: 1vh; box-shadow: 0 2vh 6vh rgba(0, 0, 0, 0.6); }
+#feat .f-who { font-size: 2.2vh; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+#feat .f-text { font-family: var(--display); font-weight: 500; font-size: 4.6vh; line-height: 1.2; overflow-wrap: anywhere; }
+
+/* Host controls: small, tucked at the bottom, toggled with H */
+#bar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; background: rgba(13, 23, 18, 0.97); border-top: 1px solid #33443B; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; }
+#bar .grp { display: flex; gap: 5px; align-items: center; }
+#bar .lbl { color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+#bar button, #bar select, .drawer button { background: #24342B; color: #fff; border: 1px solid #3C4F44; border-radius: 6px; padding: 5px 9px; cursor: pointer; font-size: 13px; }
+#bar button:hover, .drawer button:hover { background: #2F4338; }
+#bar button.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+#bar input[type=range] { width: 80px; }
+#net { width: 9px; height: 9px; border-radius: 50%; background: #C24A4A; display: inline-block; }
+#net.ok { background: #4FD08A; }
+#hint { position: fixed; z-index: 39; right: 10px; bottom: 8px; font-size: 11px; color: #51625A; }
+.badge { background: #C24A4A; color: #fff; border-radius: 99px; padding: 0 6px; margin-left: 4px; font-size: 11px; font-weight: 700; }
+.drawer { position: fixed; z-index: 35; top: 0; right: 0; bottom: 0; width: min(30rem, 92vw); background: #101B15; border-left: 1px solid #33443B; padding: 16px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; font-size: 15px; }
+.d-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.d-head h2 { font-family: var(--display); font-size: 22px; }
+.d-list { overflow-y: auto; display: grid; gap: 10px; align-content: start; padding-bottom: 70px; }
+.msg { background: #1B2A22; border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; }
+.msg.live { outline: 2px solid var(--gold); }
+.msg .who { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+.msg .txt { overflow-wrap: anywhere; line-height: 1.35; }
+.msg .act { display: flex; gap: 6px; }
+.empty { color: var(--muted); }
+#remote .qr { width: 15rem; padding: 10px; border-radius: 12px; }
+#remote p { color: var(--muted); line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<section class="screen" id="lobby">
+  <div class="frame">
+    <div class="l-text">
+      <p class="l-kicker">Tonight's show</p>
+      <h1 class="l-title" id="l-title"></h1>
+      <p class="l-how">Scan the code. Your phone becomes your game controller.</p>
+      <p class="l-url">No camera? Go to <b id="l-host"></b> and enter <span class="l-code" id="l-code"></span></p>
+      <p class="l-count" id="l-count"></p>
+    </div>
+    <div class="qr" id="qr" aria-label="QR code to join"></div>
+  </div>
+</section>
+
+<section class="screen" id="board" hidden>
+  <div class="frame">
+    <div class="b-head">
+      <p class="b-cap">Pick a number!</p>
+      <p class="clock" id="clock">60:00</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<div id="stage">
+  <div id="card" hidden>
+    <div class="face front" id="c-front"></div>
+    <div class="face back">
+      <div class="c-num" id="c-num"></div>
+      <div class="c-body">
+        <h2 class="c-title" id="c-title"></h2>
+        <p class="c-tease" id="c-tease"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="poll" hidden>
+  <div class="p-head"><span id="p-status"></span><span id="p-count"></span></div>
+  <div class="p-bars" id="p-bars"></div>
+</div>
+
+<div id="feat" hidden><p class="f-who" id="f-who"></p><p class="f-text" id="f-text"></p></div>
+
+<aside class="drawer" id="inbox" hidden>
+  <div class="d-head"><h2>Inbox</h2><span><button id="in-clear">Clear all</button> <button id="in-close">Close</button></span></div>
+  <div class="d-list" id="in-list"></div>
+</aside>
+
+<aside class="drawer" id="remote" hidden>
+  <div class="d-head"><h2>Your remote</h2><button id="rm-close">Close</button></div>
+  <div class="d-list">
+    <div class="qr" id="rm-qr"></div>
+    <p>Scan this with your own phone before the room fills. It opens a private remote: tap a number to open its card, flip it, go back to the board, and run A/B/C polls. Do not leave this panel up on the big screen.</p>
+  </div>
+</aside>
+
+<div id="bar">
+  <div class="grp"><span id="net" title="Connection"></span><span class="lbl" id="b-room"></span></div>
+  <div class="grp"><span class="lbl">Screen</span><button id="go-lobby">Lobby</button><button id="go-board">Board</button><button id="go-back" title="Esc">Close card</button></div>
+  <div class="grp"><span class="lbl">Survey</span><select id="survey"><option value="one">One question</option><option value="optional">Full, optional</option><option value="required">Full, required</option><option value="off">Off</option></select></div>
+  <div class="grp"><span class="lbl">Board</span><select id="size"></select><button id="unplay" title="Bring every number back">Reset</button></div>
+  <div class="grp"><span class="lbl">Clock</span><select id="mins"><option>30</option><option>45</option><option selected>60</option><option>90</option></select><button id="ck-go">Start</button><button id="ck-reset">Reset</button></div>
+  <div class="grp"><span class="lbl">Music</span><button id="mu-add">Add songs</button><button id="mu-play">Play</button><button id="mu-next">Next</button><input type="range" id="mu-vol" min="0" max="1" step="0.05" value="0.6"><span class="lbl" id="mu-name"></span><input type="file" id="mu-file" accept="audio/*" multiple hidden></div>
+  <div class="grp"><span class="lbl">Poll</span><select id="p-n"><option value="2">A-B</option><option value="3">A-C</option><option value="4" selected>A-D</option><option value="5">A-E</option><option value="6">A-F</option></select><button id="p-start">Start</button><button id="p-close">Lock</button><select id="p-right"><option value="">Right answer</option></select><button id="p-clear">Clear</button></div>
+  <div class="grp"><button id="in-open">Inbox<span class="badge" id="in-badge" hidden></span></button><button id="ft-clear">Clear message</button><button id="rm-open">Remote</button><button id="csv">Survey CSV</button><button id="fs">Full screen</button><button id="newshow">New show</button></div>
+</div>
+<p id="hint" hidden>H for controls</p>
+<audio id="audio"></audio>
+
+<script src="../seminar/vendor/qrcode.js"></script>
+<script src="../seminar/vendor/mqtt.min.js"></script>
+<script src="../seminar/topics.js"></script>
+<script>
+(function () {
+  var S = window.SEMINAR, qs = new URLSearchParams(location.search), DEV = qs.get("dev");
+  var LS = "dh-show-v1", $ = function (id) { return document.getElementById(id); };
+  var A1 = "ABCDEFGHJKLM", A2 = "NPQRSTUVWXYZ", ALL = A1 + A2, LETTERS = "ABCDEF";
+  function rand(n, set) { var s = "", a = new Uint32Array(n); crypto.getRandomValues(a); for (var i = 0; i < n; i++) s += set[a[i] % set.length]; return s; }
+  function genRoom(b) { return rand(1, b ? A2 : A1) + rand(3, ALL); }
+  function fresh() {
+    return { room: genRoom(0), b: 0, key: rand(12, ALL), people: {}, surveys: {}, msgs: [], votes: {}, feat: null, seen: {},
+      state: { seq: 0, phase: "lobby", survey: "one", size: Math.min(30, S.TILES.length), played: [], cur: null, poll: null, joined: 0 } };
+  }
+  var store; try { store = JSON.parse(localStorage.getItem(LS)); } catch (e) {}
+  if (!store || !store.state) store = fresh();
+  var st = store.state, client = null, everConnected = false, base;
+  function save() { try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} }
+
+  /* ---------- network ---------- */
+  var pubTimer = null;
+  function publish() {
+    st.seq++; st.joined = Object.keys(store.people).length; save();
+    if (client && client.connected) client.publish(base + "/state", JSON.stringify(st), { qos: 1, retain: true });
+  }
+  function publishSoon() { if (!pubTimer) pubTimer = setTimeout(function () { pubTimer = null; publish(); renderLobby(); }, 800); }
+  function connect() {
+    base = S.TOPIC + store.room; everConnected = false;
+    client = mqtt.connect(DEV || S.BROKERS[store.b], { clientId: "host-" + rand(10, ALL), clean: true, reconnectPeriod: 2000, connectTimeout: 7000 });
+    var mine = client;
+    client.on("connect", function () {
+      everConnected = true; $("net").className = "ok";
+      client.subscribe([base + "/up/+", base + "/cmd/" + store.key], { qos: 1 });
+      publish();
+    });
+    client.on("close", function () { if (client === mine) $("net").className = ""; });
+    client.on("error", function () {});
+    client.on("message", onMessage);
+    /* If the first relay never answers and nobody has joined yet, move to the second one (new code, new QR). */
+    setTimeout(function () {
+      if (client !== mine || everConnected || DEV || Object.keys(store.people).length) return;
+      mine.end(true); store.b = 1 - store.b; store.room = genRoom(store.b); save(); renderJoin(); connect();
+    }, 9000);
+  }
+  function onMessage(topic, payload) {
+    var m; try { m = JSON.parse(payload.toString()); } catch (e) { return; }
+    if (!m || typeof m !== "object") return;
+    var parts = topic.slice(base.length + 1).split("/");
+    if (parts[0] === "cmd") return command(m);
+    var cid = String(parts[1] || "").slice(0, 40); if (!cid) return;
+    var name = clean(m.name, 30);
+    if (m.t === "join") {
+      var isNew = !store.people[cid]; store.people[cid] = { name: name };
+      if (isNew) publishSoon(); else save();
+    } else if (m.t === "survey" && m.a && typeof m.a === "object") {
+      var a = {}; Object.keys(m.a).slice(0, 12).forEach(function (k) { a[clean(k, 20)] = clean(m.a[k], 400); });
+      var first = !store.surveys[cid]; store.surveys[cid] = { name: name, a: a, ts: Date.now() };
+      if (a.q && first) addMsg(cid + "-pre", name, a.q, "Before the show");
+      save(); renderInbox();
+    } else if (m.t === "msg") {
+      addMsg(cid + "-" + clean(m.id, 16), name, clean(m.text, 280), "");
+    } else if (m.t === "ans") {
+      var p = st.poll, c = String(m.c || "");
+      if (p && p.open && m.id === p.id && LETTERS.indexOf(c) > -1 && LETTERS.indexOf(c) < p.n && c.length === 1) {
+        (store.votes[p.id] = store.votes[p.id] || {})[cid] = c; save(); renderPoll();
+      }
+    }
+  }
+  function clean(v, n) { return String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n); }
+  function addMsg(id, name, text, tag) {
+    if (!text || store.seen[id]) return;
+    store.seen[id] = 1; store.msgs.push({ id: id, name: name, text: text, tag: tag, ts: Date.now() });
+    save(); renderInbox();
+  }
+  function command(m) {
+    if (m.a === "open") openTile(Number(m.n));
+    else if (m.a === "flip") flip();
+    else if (m.a === "back") closeTile();
+    else if (m.a === "board") setPhase("board");
+    else if (m.a === "lobby") setPhase("lobby");
+    else if (m.a === "pstart") pollStart(Number(m.n));
+    else if (m.a === "plock") pollLock();
+    else if (m.a === "pright") pollRight(String(m.c || ""));
+    else if (m.a === "pclear") pollClear();
+  }
+
+  /* ---------- lobby ---------- */
+  function playUrl(extra) {
+    var u = new URL("../play/", location.href); u.search = "";
+    u.searchParams.set("r", store.room); if (DEV) u.searchParams.set("dev", DEV);
+    if (extra) u.searchParams.set("host", extra);
+    return u.href;
+  }
+  function qrInto(el, text) { var q = qrcode(0, "M"); q.addData(text); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true }); }
+  function renderJoin() {
+    $("l-title").textContent = S.TITLE; $("l-code").textContent = store.room; $("b-room").textContent = "Room " + store.room;
+    $("l-host").textContent = location.host + "/play";
+    qrInto($("qr"), playUrl()); qrInto($("rm-qr"), playUrl(store.key));
+  }
+  function renderLobby() {
+    var n = Object.keys(store.people).length, q = store.msgs.length;
+    $("l-count").textContent = n ? n + (n === 1 ? " player in" : " players in") + (q ? ", " + q + (q === 1 ? " question" : " questions") + " so far" : "") : "Be the first one in.";
+  }
+
+  /* ---------- board ---------- */
+  function tileAt(n) { for (var i = 0; i < S.TILES.length; i++) if (S.TILES[i][0] === n) return i; return -1; }
+  function renderBoard() {
+    var g = $("grid"), n = st.size, cols = n <= 12 ? 4 : n <= 20 ? 6 : n <= 30 ? 6 : n <= 40 ? 8 : 10, rows = Math.ceil(n / cols);
+    g.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))"; g.style.gridTemplateRows = "repeat(" + rows + ", minmax(0, 1fr))";
+    g.style.setProperty("--num", Math.min(52 / rows, 9) + "vh"); g.textContent = "";
+    S.TILES.slice(0, n).forEach(function (t, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "tile" + (st.played.indexOf(t[0]) > -1 ? " played" : "");
+      b.textContent = String(t[0]); b.dataset.n = t[0]; b.setAttribute("aria-label", "Number " + t[0]);
+      b.style.setProperty("--tile", S.shade(i, S.TILES.length)); b.style.setProperty("--tilt", ((((i * 7) % 5) - 2) * 1.2) + "deg");
+      b.addEventListener("click", function () { openTile(t[0]); }); g.appendChild(b);
+    });
+  }
+  function setPhase(p) {
+    if (st.cur != null) hideCard(true);
+    st.phase = p; st.cur = null; publish(); render();
+    if (p !== "lobby") fadeMusic();
+  }
+  function render() {
+    $("lobby").hidden = st.phase === "lobby" ? false : true; $("board").hidden = st.phase === "lobby";
+    $("survey").value = st.survey; $("size").value = String(st.size);
+    $("go-lobby").className = st.phase === "lobby" ? "on" : ""; $("go-board").className = st.phase !== "lobby" ? "on" : "";
+    renderLobby(); renderBoard(); renderPoll(); renderInbox(); renderFeat();
+  }
+
+  /* ---------- the card: zoom out of its tile, then flip ---------- */
+  var card = $("card"), stage = $("stage"), flipped = false, anim = 0;
+  function openTile(n) {
+    var i = tileAt(n); if (i < 0 || i >= st.size) return;
+    if (st.cur != null) hideCard(true);
+    if (st.phase !== "tile") { $("lobby").hidden = true; $("board").hidden = false; }
+    var t = S.TILES[i], color = S.shade(i, S.TILES.length), el = $("grid").querySelector('[data-n="' + n + '"]');
+    card.style.setProperty("--tile", color); $("c-front").textContent = String(n); $("c-num").textContent = String(n);
+    $("c-title").textContent = t[1]; $("c-tease").textContent = t[2];
+    st.phase = "tile"; st.cur = n; publish(); fadeMusic();
+    $("go-lobby").className = ""; $("go-board").className = "on";
+    card.hidden = false; card.style.transition = "none"; card.style.opacity = "1"; card.style.transform = "none"; flipped = false;
+    var c = card.getBoundingClientRect(), from = "scale(0.1)";
+    if (el) { var r = el.getBoundingClientRect(); from = "translate(" + (r.left + r.width / 2 - (c.left + c.width / 2)) + "px," + (r.top + r.height / 2 - (c.top + c.height / 2)) + "px) scale(" + (r.width / c.width) + "," + (r.height / c.height) + ")"; el.classList.add("hide"); }
+    card.style.transform = from; card.getBoundingClientRect(); card.style.transition = "";
+    stage.classList.add("on"); var my = ++anim;
+    requestAnimationFrame(function () { card.style.transform = "none"; });
+    setTimeout(function () { if (my === anim && st.cur === n) flip(true); }, 900);
+  }
+  function flip(to) { if (st.cur == null) return; flipped = to === true ? true : !flipped; card.style.transform = flipped ? "rotateY(180deg)" : "none"; }
+  function hideCard(instant) {
+    anim++; stage.classList.remove("on"); card.style.opacity = "0";
+    var done = function () { card.hidden = true; card.style.transform = "none"; };
+    if (instant) done(); else setTimeout(function () { if (st.cur == null) done(); }, 320);
+  }
+  function closeTile() {
+    if (st.cur == null) return;
+    if (st.played.indexOf(st.cur) < 0) st.played.push(st.cur);
+    st.cur = null; st.phase = "board"; hideCard(false); publish(); renderBoard();
+  }
+  card.addEventListener("click", function () { flip(); });
+  stage.addEventListener("click", function (e) { if (e.target === stage) closeTile(); });
+
+  /* ---------- polls ---------- */
+  function pollStart(n) { n = Math.max(2, Math.min(6, n || Number($("p-n").value))); st.poll = { id: rand(6, ALL), n: n, open: true, right: "" }; publish(); renderPoll(); }
+  function pollLock() { if (st.poll && st.poll.open) { st.poll.open = false; publish(); renderPoll(); } }
+  function pollRight(c) { if (st.poll && (c === "" || LETTERS.indexOf(c) < st.poll.n)) { st.poll.open = false; st.poll.right = c; publish(); renderPoll(); } }
+  function pollClear() { st.poll = null; publish(); renderPoll(); }
+  function renderPoll() {
+    var p = st.poll, box = $("poll"), sel = $("p-right"), bc = document.body.classList; box.hidden = !p;
+    bc.toggle("poll-open", !!p && p.open); bc.toggle("poll-bars", !!p && !p.open); bc.toggle("poll-many", !!p && p.n > 4);
+    $("p-start").className = p && p.open ? "on" : "";
+    sel.textContent = ""; var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Right answer"; sel.appendChild(o0);
+    if (!p) return;
+    var votes = store.votes[p.id] || {}, counts = {}, total = 0, max = 1;
+    Object.keys(votes).forEach(function (k) { counts[votes[k]] = (counts[votes[k]] || 0) + 1; total++; });
+    for (var i = 0; i < p.n; i++) { max = Math.max(max, counts[LETTERS[i]] || 0); var o = document.createElement("option"); o.value = o.textContent = LETTERS[i]; sel.appendChild(o); }
+    sel.value = p.right || "";
+    $("p-status").textContent = p.open ? "Answer on your phone" : p.right ? "The answer is " + p.right : "Answers locked";
+    $("p-count").textContent = total + (total === 1 ? " answer" : " answers");
+    var bars = $("p-bars"); bars.textContent = ""; bars.hidden = p.open;
+    for (var j = 0; j < p.n && !p.open; j++) {
+      var L = LETTERS[j], c = counts[L] || 0, row = document.createElement("div"); row.className = "p-row" + (p.right === L ? " right" : "");
+      var a = document.createElement("span"); a.textContent = L;
+      var tr = document.createElement("div"); tr.className = "p-track"; var f = document.createElement("div"); f.className = "p-fill"; f.style.width = (100 * c / max) + "%"; tr.appendChild(f);
+      var b = document.createElement("b"); b.textContent = String(c); row.appendChild(a); row.appendChild(tr); row.appendChild(b); bars.appendChild(row);
+    }
+  }
+
+  /* ---------- inbox ---------- */
+  function renderInbox() {
+    var list = $("in-list"), n = store.msgs.length, badge = $("in-badge"); badge.hidden = !n; badge.textContent = String(n);
+    if ($("inbox").hidden) return; list.textContent = "";
+    if (!n) { var e = document.createElement("p"); e.className = "empty"; e.textContent = "Nothing yet. Questions and comments from phones land here."; list.appendChild(e); return; }
+    store.msgs.slice().reverse().forEach(function (m) {
+      var d = document.createElement("div"); d.className = "msg" + (store.feat === m.id ? " live" : "");
+      var w = document.createElement("div"); w.className = "who"; w.textContent = (m.name || "Anonymous") + (m.tag ? " · " + m.tag : "");
+      var t = document.createElement("div"); t.className = "txt"; t.textContent = m.text;
+      var act = document.createElement("div"); act.className = "act";
+      var show = document.createElement("button"); show.textContent = store.feat === m.id ? "Take off screen" : "Show on screen";
+      show.addEventListener("click", function () { store.feat = store.feat === m.id ? null : m.id; save(); renderInbox(); renderFeat(); });
+      var clr = document.createElement("button"); clr.textContent = "Clear";
+      clr.addEventListener("click", function () { store.msgs = store.msgs.filter(function (x) { return x.id !== m.id; }); if (store.feat === m.id) store.feat = null; save(); renderInbox(); renderFeat(); renderLobby(); });
+      act.appendChild(show); act.appendChild(clr); d.appendChild(w); d.appendChild(t); d.appendChild(act); list.appendChild(d);
+    });
+  }
+  function renderFeat() {
+    var m = null; store.msgs.forEach(function (x) { if (x.id === store.feat) m = x; });
+    $("feat").hidden = !m; if (m) { $("f-who").textContent = m.name || "From the room"; $("f-text").textContent = m.text; }
+  }
+
+  /* ---------- clock ---------- */
+  var left = 3600, tick = null;
+  function showClock() { var m = Math.floor(left / 60), s = left % 60; $("clock").textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s; }
+  function clockToggle() {
+    if (tick) { clearInterval(tick); tick = null; } else tick = setInterval(function () { if (left > 0) left--; showClock(); if (!left) { clearInterval(tick); tick = null; $("ck-go").textContent = "Start"; } }, 1000);
+    $("ck-go").textContent = tick ? "Pause" : "Start";
+  }
+  function clockReset() { if (tick) clockToggle(); left = Number($("mins").value) * 60; showClock(); }
+
+  /* ---------- music: your own files, played from this laptop ---------- */
+  var audio = $("audio"), songs = [], at = -1, fading = null;
+  function playSong(i) { if (!songs.length) return; at = (i + songs.length) % songs.length; audio.src = songs[at].url; audio.volume = Number($("mu-vol").value); audio.play().catch(function () {}); musicUi(); }
+  function musicUi() { $("mu-play").textContent = audio.paused ? "Play" : "Pause"; $("mu-name").textContent = at > -1 && songs[at] ? songs[at].name.replace(/\.[^.]+$/, "").slice(0, 28) : songs.length ? "" : "No songs loaded"; }
+  function fadeMusic() {
+    if (audio.paused || fading) return;
+    fading = setInterval(function () { if (audio.volume > 0.04) audio.volume = Math.max(0, audio.volume - 0.03); else { clearInterval(fading); fading = null; audio.pause(); musicUi(); } }, 120);
+  }
+  $("mu-add").addEventListener("click", function () { $("mu-file").click(); });
+  $("mu-file").addEventListener("change", function () { [].forEach.call(this.files, function (f) { songs.push({ name: f.name, url: URL.createObjectURL(f) }); }); if (at < 0 && songs.length) playSong(0); musicUi(); });
+  $("mu-play").addEventListener("click", function () { if (fading) { clearInterval(fading); fading = null; } if (at < 0) return playSong(0); if (audio.paused) { audio.volume = Number($("mu-vol").value); audio.play().catch(function () {}); } else audio.pause(); musicUi(); });
+  $("mu-next").addEventListener("click", function () { playSong(at + 1); });
+  $("mu-vol").addEventListener("input", function () { audio.volume = Number(this.value); });
+  audio.addEventListener("ended", function () { playSong(at + 1); }); audio.addEventListener("pause", musicUi); audio.addEventListener("play", musicUi);
+
+  /* ---------- controls ---------- */
+  var sizeSel = $("size"); [12, 18, 24, 30].concat(S.TILES.length > 30 ? [S.TILES.length] : []).forEach(function (n) { if (n <= S.TILES.length) { var o = document.createElement("option"); o.value = o.textContent = String(n); sizeSel.appendChild(o); } });
+  $("go-lobby").addEventListener("click", function () { setPhase("lobby"); });
+  $("go-board").addEventListener("click", function () { setPhase("board"); });
+  $("go-back").addEventListener("click", closeTile);
+  $("survey").addEventListener("change", function () { st.survey = this.value; publish(); });
+  sizeSel.addEventListener("change", function () { st.size = Number(this.value); publish(); renderBoard(); });
+  $("unplay").addEventListener("click", function () { if (confirm("Bring every number back to full color?")) { st.played = []; publish(); renderBoard(); } });
+  $("ck-go").addEventListener("click", clockToggle); $("ck-reset").addEventListener("click", clockReset); $("mins").addEventListener("change", clockReset);
+  $("p-start").addEventListener("click", function () { pollStart(); }); $("p-close").addEventListener("click", pollLock);
+  $("p-right").addEventListener("change", function () { pollRight(this.value); }); $("p-clear").addEventListener("click", pollClear);
+  function drawer(id, on) { $("inbox").hidden = true; $("remote").hidden = true; if (on) $(id).hidden = false; renderInbox(); }
+  $("in-open").addEventListener("click", function () { drawer("inbox", $("inbox").hidden); }); $("in-close").addEventListener("click", function () { drawer(); });
+  $("rm-open").addEventListener("click", function () { drawer("remote", $("remote").hidden); }); $("rm-close").addEventListener("click", function () { drawer(); });
+  $("in-clear").addEventListener("click", function () { if (confirm("Clear every message?")) { store.msgs = []; store.feat = null; save(); renderInbox(); renderFeat(); renderLobby(); } });
+  $("ft-clear").addEventListener("click", function () { store.feat = null; save(); renderInbox(); renderFeat(); });
+  $("fs").addEventListener("click", function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); });
+  $("csv").addEventListener("click", function () {
+    var ids = ["exp", "why", "conf", "q"], rows = [["name"].concat(ids)];
+    Object.keys(store.surveys).forEach(function (k) { var s = store.surveys[k]; rows.push([s.name].concat(ids.map(function (i) { return s.a[i] || ""; }))); });
+    var csv = rows.map(function (r) { return r.map(function (c) { c = String(c); if (/^[=+\-@]/.test(c)) c = "'" + c; return '"' + c.replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "survey-" + store.room + ".csv"; a.click();
+  });
+  $("newshow").addEventListener("click", function () {
+    if (!confirm("Start a new show? This makes a new room code and wipes this show's players, survey answers, and messages from this laptop.")) return;
+    if (client && client.connected) client.publish(base + "/state", "", { qos: 1, retain: true });
+    var old = client; setTimeout(function () { if (old) old.end(true); }, 300);
+    store = fresh(); st = store.state; save(); hideCard(true); renderJoin(); render(); setTimeout(connect, 400);
+  });
+  $("bar").addEventListener("click", function (e) { if (e.target.tagName === "BUTTON") e.target.blur(); });
+  function barToggle() { var b = $("bar"); b.hidden = !b.hidden; $("hint").hidden = !b.hidden; document.body.classList.toggle("bar", !b.hidden); renderBoard(); }
+  document.body.classList.add("bar");
+  var typed = "", typedT = null;
+  document.addEventListener("keydown", function (e) {
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== "range") return;
+    var k = e.key;
+    if (/^[0-9]$/.test(k)) { typed = (typed + k).slice(-2); clearTimeout(typedT); typedT = setTimeout(function () { typed = ""; }, 2500); }
+    else if (k === "Enter" && typed) { e.preventDefault(); openTile(Number(typed)); typed = ""; }
+    else if (k === "Escape") { if (!$("inbox").hidden || !$("remote").hidden) drawer(); else closeTile(); }
+    else if (k === " ") { e.preventDefault(); flip(); }
+    else if (k === "h" || k === "H") barToggle();
+    else if (k === "i" || k === "I") drawer("inbox", $("inbox").hidden);
+    else if (k === "b" || k === "B") setPhase("board");
+    else if (k === "l" || k === "L") setPhase("lobby");
+  });
+
+  if (st.phase === "tile") { st.phase = "board"; st.cur = null; }
+  renderJoin(); render(); showClock(); musicUi(); connect();
+  window.addEventListener("resize", renderBoard);
+})();
+</script>
+</body>
+</html>

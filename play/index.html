@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15231C">
+<title>Play along | Daniel Hofstein</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@700&amp;family=Hanken+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root { --ink: #15231C; --deep: #0D1712; --card: #1D2D25; --line: #34463C; --gold: #FFC94A; --muted: #A9B6AD; --display: "Besley", Rockwell, Georgia, serif; --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; color-scheme: dark; }
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--ink); color: #fff; font-family: var(--body); font-size: 1.0625rem; line-height: 1.45; -webkit-text-size-adjust: 100%; }
+h1, h2, p { margin: 0; }
+h1, h2 { font-family: var(--display); line-height: 1.12; text-wrap: balance; }
+button, input, textarea { font: inherit; color: inherit; }
+.app { max-width: 30rem; margin: 0 auto; min-height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1.125rem; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
+.dot { display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #C24A4A; margin-right: 0.4rem; }
+.dot.ok { background: #4FD08A; }
+main { padding: 1.5rem 1.125rem; display: grid; align-content: start; gap: 1.125rem; }
+.center { align-content: center; text-align: center; justify-items: center; }
+.kicker { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+h1 { font-size: 2rem; } h2 { font-size: 1.5rem; }
+.sub { color: var(--muted); }
+.btn { display: block; width: 100%; min-height: 3.25rem; border: 0; border-radius: 14px; background: var(--gold); color: var(--ink); font-weight: 700; font-size: 1.125rem; cursor: pointer; }
+.btn:disabled { opacity: 0.45; }
+.btn.ghost { background: none; color: var(--muted); border: 1px solid var(--line); font-weight: 600; }
+input[type=text], textarea { width: 100%; background: var(--deep); border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 0.9rem; font-size: 1.0625rem; }
+textarea { min-height: 6.5rem; resize: vertical; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#code-in { text-align: center; font-size: 2rem; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 700; }
+.q { display: grid; gap: 0.6rem; }
+.q-label { font-weight: 700; font-size: 1.125rem; }
+.opts { display: grid; gap: 0.5rem; }
+.opt { min-height: 3rem; text-align: left; padding: 0.6rem 0.9rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+.opt[aria-pressed=true] { background: var(--gold); color: var(--ink); border-color: var(--gold); font-weight: 700; }
+.scale { grid-template-columns: repeat(5, 1fr); } .scale .opt { text-align: center; font-weight: 700; padding: 0; }
+.ends { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--muted); }
+.big-num { display: grid; place-items: center; min-width: 5.5rem; height: 5.5rem; padding: 0 1rem; border-radius: 18px; background: var(--tile, var(--gold)); color: var(--ink); font-family: var(--display); font-size: 3rem; justify-self: start; }
+.pad { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.ans { min-height: 6rem; border: 0; border-radius: 18px; font-family: var(--display); font-size: 2.75rem; color: var(--ink); cursor: pointer; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45); }
+.ans:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
+.ans.dim { opacity: 0.3; }
+.ans.pick { outline: 4px solid #fff; outline-offset: 2px; }
+.ans:disabled { cursor: default; box-shadow: none; }
+.note { color: var(--muted); font-size: 0.9375rem; min-height: 1.4em; }
+.note.good { color: #4FD08A; font-weight: 700; } .note.bad { color: #FF9D8A; font-weight: 700; }
+.menu { list-style: none; margin: 0; padding: 0; }
+.menu li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.75rem; align-items: center; padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.menu .n { display: grid; place-items: center; height: 2rem; border-radius: 8px; background: var(--tile); color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.menu .t { font-weight: 600; }
+.menu li.played { opacity: 0.38; } .menu li.played .n { background: #55645B; }
+.menu li.now .t { color: var(--gold); }
+.tabs { position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--deep); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.tab { min-height: 3.5rem; background: none; border: 0; font-weight: 700; color: var(--muted); cursor: pointer; border-top: 3px solid transparent; }
+.tab[aria-selected=true] { color: #fff; border-top-color: var(--gold); }
+.keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.4rem; }
+.key { aspect-ratio: 1; border: 0; border-radius: 10px; background: var(--tile); color: var(--ink); font-weight: 700; font-size: 1.125rem; cursor: pointer; }
+.key.played { background: #2B3A32; color: #6B7B72; }
+.key.now { outline: 3px solid #fff; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: 0.5rem; }
+.row .btn { min-height: 2.9rem; font-size: 0.9375rem; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><span><span class="dot" id="dot"></span><span id="top-l">Connecting</span></span><span id="top-r"></span></div>
+
+  <main id="s-code" class="center" hidden>
+    <p class="kicker">Play along</p>
+    <h1>Enter the code on the big screen</h1>
+    <input type="text" id="code-in" maxlength="4" autocomplete="off" autocapitalize="characters" aria-label="Four-letter code">
+    <button class="btn" id="code-go">Join</button>
+  </main>
+
+  <main id="s-wait" class="center" hidden>
+    <h2 id="wait-h">Finding the show</h2>
+    <p class="sub" id="wait-p">One second.</p>
+    <button class="btn ghost" id="wait-code" hidden>Enter a different code</button>
+  </main>
+
+  <main id="s-name" hidden>
+    <p class="kicker">You're in</p>
+    <h1>What should we call you?</h1>
+    <p class="sub">First name or a nickname. Or stay anonymous.</p>
+    <input type="text" id="name-in" maxlength="30" autocomplete="given-name" placeholder="First name">
+    <button class="btn" id="name-go">Continue</button>
+    <button class="btn ghost" id="name-skip">Stay anonymous</button>
+  </main>
+
+  <main id="s-survey" hidden>
+    <p class="kicker" id="sv-kicker">Before we start</p>
+    <div id="sv-body" style="display:grid;gap:1.5rem"></div>
+    <button class="btn" id="sv-go">Send</button>
+    <button class="btn ghost" id="sv-skip">Skip</button>
+  </main>
+
+  <main id="s-play" hidden>
+    <div id="p-lobby" class="center" style="display:grid;gap:1rem;padding-top:3rem">
+      <p class="kicker">You're in</p>
+      <h1>Eyes on the big screen.</h1>
+      <p class="sub">When the show starts, this turns into your game controller.</p>
+    </div>
+    <div id="p-board" style="display:grid;gap:0.75rem" hidden>
+      <p class="kicker">Pick a number</p>
+      <h1>See one you'd hate to miss? Call it out.</h1>
+      <p class="sub">The menu tab has every number on the board.</p>
+    </div>
+    <div id="p-tile" style="display:grid;gap:0.75rem" hidden>
+      <div class="big-num" id="t-num"></div>
+      <h2 id="t-title"></h2>
+    </div>
+    <div id="p-poll" style="display:grid;gap:0.75rem" hidden>
+      <div class="pad" id="pad"></div>
+      <p class="note" id="p-note"></p>
+    </div>
+  </main>
+
+  <main id="s-menu" hidden>
+    <p class="kicker">The menu</p>
+    <ul class="menu" id="menu"></ul>
+  </main>
+
+  <main id="s-ask" hidden>
+    <p class="kicker">Ask or say anything</p>
+    <h2>It goes straight to Daniel.</h2>
+    <textarea id="ask-in" maxlength="280" placeholder="A question, a comment, a heckle"></textarea>
+    <button class="btn" id="ask-go">Send</button>
+    <p class="note" id="ask-note"></p>
+  </main>
+
+  <main id="s-remote" hidden>
+    <p class="kicker">Host remote</p>
+    <div class="keys" id="keys"></div>
+    <div class="row"><button class="btn" data-a="flip">Flip card</button><button class="btn" data-a="back">Close card</button></div>
+    <div class="row"><button class="btn ghost" data-a="lobby">Lobby</button><button class="btn ghost" data-a="board">Board</button></div>
+    <p class="kicker" style="margin-top:0.5rem">Poll</p>
+    <div class="row"><button class="btn" data-a="pstart" data-n="2">A-B</button><button class="btn" data-a="pstart" data-n="3">A-C</button><button class="btn" data-a="pstart" data-n="4">A-D</button></div>
+    <div class="row"><button class="btn ghost" data-a="plock">Lock</button><button class="btn ghost" data-a="pclear">Clear</button></div>
+    <div class="row" id="rights"></div>
+    <p class="note" id="r-note"></p>
+  </main>
+
+  <nav class="tabs" id="tabs" hidden>
+    <button class="tab" data-tab="play" aria-selected="true">Play</button>
+    <button class="tab" data-tab="menu" aria-selected="false">Menu</button>
+    <button class="tab" data-tab="ask" aria-selected="false">Ask</button>
+  </nav>
+</div>
+
+<script src="../seminar/vendor/mqtt.min.js"></script>
+<script src="../seminar/topics.js"></script>
+<script>
+(function () {
+  var S = window.SEMINAR, qs = new URLSearchParams(location.search), DEV = qs.get("dev"), HOST = qs.get("host");
+  var $ = function (id) { return document.getElementById(id); }, LETTERS = "ABCDEF", COLORS = ["#FF8E7A", "#6FC3FF", "#FFD35A", "#7DDF9A", "#D7A2FF", "#FFAE5C"];
+  var room = (qs.get("r") || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
+  function rand(n) { var s = "", a = new Uint32Array(n), set = "abcdefghjkmnpqrstuvwxyz23456789"; crypto.getRandomValues(a); for (var i = 0; i < n; i++) s += set[a[i] % set.length]; return s; }
+  function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var cid = lsGet("dh-cid"); if (!cid) { cid = rand(14); lsSet("dh-cid", cid); }
+  var me = { named: false, name: "", survey: false, ans: {} }, st = null, client = null, base, tab = "play", waited = false;
+  function saveMe() { lsSet("dh-me-" + room, me); }
+  function send(obj) { obj.name = me.name; if (client) client.publish(base + "/up/" + cid, JSON.stringify(obj), { qos: 1 }); }
+
+  var SCREENS = ["code", "wait", "name", "survey", "play", "menu", "ask", "remote"], shown = "";
+  function show(id) { if (shown === id) return; shown = id; SCREENS.forEach(function (s) { $("s-" + s).hidden = s !== id; }); $("tabs").hidden = ["play", "menu", "ask"].indexOf(id) < 0; window.scrollTo(0, 0); }
+
+  function start() {
+    if (room.length !== 4) return show("code");
+    me = lsGet("dh-me-" + room) || me; base = S.TOPIC + room;
+    $("top-r").textContent = "Room " + room; show("wait");
+    var b = "NPQRSTUVWXYZ".indexOf(room[0]) > -1 ? 1 : 0;
+    client = mqtt.connect(DEV || S.BROKERS[b], { clientId: (HOST ? "rm-" : "p-") + cid + "-" + rand(4), clean: true, reconnectPeriod: 2000, connectTimeout: 8000 });
+    client.on("connect", function () { $("dot").className = "dot ok"; $("top-l").textContent = "Connected"; client.subscribe(base + "/state", { qos: 1 }); if (!HOST && me.named) send({ t: "join" }); });
+    client.on("close", function () { $("dot").className = "dot"; $("top-l").textContent = "Reconnecting"; });
+    client.on("error", function () {});
+    client.on("message", function (t, p) {
+      if (!p.length) { st = null; return route(); }
+      var s; try { s = JSON.parse(p.toString()); } catch (e) { return; }
+      if (!s || typeof s !== "object" || (st && s.seq < st.seq && st.seq - s.seq < 1000)) return;
+      st = s; route();
+    });
+    setTimeout(function () { waited = true; route(); }, 7000);
+  }
+
+  function route() {
+    if (!st) {
+      show("wait");
+      if (waited) { $("wait-h").textContent = "No show here yet"; $("wait-p").textContent = "Check the four-letter code on the big screen. If it matches, hang tight."; $("wait-code").hidden = false; }
+      return;
+    }
+    if (HOST) { show("remote"); return drawRemote(); }
+    if (!me.named) return show("name");
+    if (st.survey !== "off" && !me.survey) { if (shown !== "survey") { buildSurvey(); show("survey"); } return; }
+    show(tab); drawPlay(); drawMenu();
+  }
+
+  /* ---------- join ---------- */
+  $("code-go").addEventListener("click", function () { var c = $("code-in").value.toUpperCase().replace(/[^A-Z]/g, ""); if (c.length === 4) { qs.set("r", c); location.search = qs.toString(); } });
+  $("wait-code").addEventListener("click", function () { location.search = ""; });
+  function named(n) { me.named = true; me.name = String(n || "").trim().slice(0, 30); saveMe(); send({ t: "join" }); route(); }
+  $("name-go").addEventListener("click", function () { named($("name-in").value); });
+  $("name-skip").addEventListener("click", function () { named(""); });
+
+  /* ---------- survey ---------- */
+  var answers = {}, questions = [];
+  function buildSurvey() {
+    var full = st.survey !== "one", box = $("sv-body"); questions = full ? S.SURVEY : [S.ONE_QUESTION]; answers = {}; box.textContent = "";
+    $("sv-kicker").textContent = full ? "Before we start: " + questions.length + " quick questions" : "Before we start";
+    $("sv-skip").hidden = st.survey === "required";
+    questions.forEach(function (q) {
+      var d = document.createElement("div"); d.className = "q"; var l = document.createElement("p"); l.className = "q-label"; l.textContent = q.label; d.appendChild(l);
+      if (q.type === "text") { var ta = document.createElement("textarea"); ta.maxLength = 280; ta.setAttribute("aria-label", q.label); ta.addEventListener("input", function () { answers[q.id] = ta.value; check(); }); d.appendChild(ta); }
+      else {
+        var o = document.createElement("div"); o.className = "opts" + (q.type === "scale" ? " scale" : ""); var list = q.type === "scale" ? ["1", "2", "3", "4", "5"] : q.options;
+        list.forEach(function (v) { var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = v; b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", function () { answers[q.id] = v; [].forEach.call(o.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); }); check(); }); o.appendChild(b); });
+        d.appendChild(o);
+        if (q.type === "scale") { var e = document.createElement("div"); e.className = "ends"; var a = document.createElement("span"); a.textContent = q.low; var z = document.createElement("span"); z.textContent = q.high; e.appendChild(a); e.appendChild(z); d.appendChild(e); }
+      }
+      box.appendChild(d);
+    });
+    check();
+  }
+  function check() {
+    var ok = true, any = false;
+    questions.forEach(function (q) { var v = (answers[q.id] || "").trim(); if (v) any = true; else if (q.type !== "text" && st.survey === "required") ok = false; });
+    $("sv-go").disabled = !(ok && (any || st.survey === "required"));
+  }
+  function surveyDone(sendIt) { if (sendIt) { var a = {}; questions.forEach(function (q) { var v = (answers[q.id] || "").trim(); if (v) a[q.id] = v; }); send({ t: "survey", a: a }); } me.survey = true; saveMe(); route(); }
+  $("sv-go").addEventListener("click", function () { surveyDone(true); });
+  $("sv-skip").addEventListener("click", function () { surveyDone(false); });
+
+  /* ---------- controller ---------- */
+  function tile(n) { for (var i = 0; i < S.TILES.length; i++) if (S.TILES[i][0] === n) return i; return -1; }
+  var padFor = "";
+  function drawPlay() {
+    var i = st.cur != null ? tile(st.cur) : -1, p = st.poll;
+    $("p-lobby").hidden = st.phase !== "lobby" || !!p; $("p-board").hidden = st.phase !== "board" || !!p; $("p-tile").hidden = !(st.phase === "tile" && i > -1);
+    if (i > -1) { $("t-num").textContent = String(st.cur); $("t-num").style.setProperty("--tile", S.shade(i, S.TILES.length)); $("t-title").textContent = S.TILES[i][1]; }
+    $("p-poll").hidden = !p; if (!p) { padFor = ""; return; }
+    var pad = $("pad"), mine = me.ans[p.id] || "";
+    if (padFor !== p.id) {
+      padFor = p.id; pad.textContent = "";
+      for (var k = 0; k < p.n; k++) (function (L, color) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "ans"; b.textContent = L; b.style.background = color; b.setAttribute("aria-label", "Answer " + L);
+        b.addEventListener("click", function () { if (!st.poll || !st.poll.open || st.poll.id !== p.id) return; me.ans[p.id] = L; saveMe(); send({ t: "ans", id: p.id, c: L }); if (navigator.vibrate) navigator.vibrate(20); drawPlay(); });
+        pad.appendChild(b);
+      })(LETTERS[k], COLORS[k]);
+    }
+    [].forEach.call(pad.children, function (b) { var L = b.textContent; b.disabled = !p.open; b.className = "ans" + (mine === L ? " pick" : "") + ((mine && mine !== L) || (!p.open && p.right && p.right !== L) ? " dim" : ""); });
+    var note = $("p-note"); note.className = "note";
+    if (p.open) note.textContent = mine ? "Locked in: " + mine + ". Tap another to change it." : "Tap your answer.";
+    else if (p.right) { if (!mine) note.textContent = "The answer was " + p.right + "."; else if (mine === p.right) { note.textContent = "You got it. " + p.right + " it is."; note.className = "note good"; } else { note.textContent = "You said " + mine + ". It was " + p.right + "."; note.className = "note bad"; } }
+    else note.textContent = mine ? "Answers are locked. You said " + mine + "." : "Answers are locked.";
+  }
+  var menuKey = "";
+  function drawMenu() {
+    var key = st.size + "|" + st.played.join(",") + "|" + st.cur; if (key === menuKey) return; menuKey = key;
+    var ul = $("menu"); ul.textContent = "";
+    S.TILES.slice(0, st.size).forEach(function (t, i) {
+      var li = document.createElement("li"); li.className = (st.played.indexOf(t[0]) > -1 ? "played" : "") + (st.cur === t[0] ? " now" : ""); li.style.setProperty("--tile", S.shade(i, S.TILES.length));
+      var n = document.createElement("span"); n.className = "n"; n.textContent = String(t[0]); var ti = document.createElement("span"); ti.className = "t"; ti.textContent = t[1];
+      li.appendChild(n); li.appendChild(ti); ul.appendChild(li);
+    });
+  }
+  [].forEach.call(document.querySelectorAll(".tab"), function (b) {
+    b.addEventListener("click", function () { tab = b.dataset.tab; [].forEach.call(document.querySelectorAll(".tab"), function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); }); route(); });
+  });
+
+  /* ---------- ask or say anything ---------- */
+  var lastAsk = 0;
+  $("ask-go").addEventListener("click", function () {
+    var v = $("ask-in").value.trim(), note = $("ask-note"); if (!v) return;
+    if (Date.now() - lastAsk < 5000) { note.textContent = "Give it a few seconds between messages."; return; }
+    if (!client || !client.connected) { note.textContent = "Not connected right now. Try again in a moment."; return; }
+    lastAsk = Date.now(); send({ t: "msg", id: rand(8), text: v.slice(0, 280) }); $("ask-in").value = ""; note.className = "note good"; note.textContent = "Sent.";
+    setTimeout(function () { note.textContent = ""; note.className = "note"; }, 3000);
+  });
+
+  /* ---------- host remote ---------- */
+  function cmd(o) { if (client && client.connected) { client.publish(base + "/cmd/" + HOST, JSON.stringify(o), { qos: 1 }); if (navigator.vibrate) navigator.vibrate(15); } else $("r-note").textContent = "Not connected."; }
+  var keysKey = "";
+  function drawRemote() {
+    $("top-l").textContent = "Remote"; var key = st.size + "|" + st.played.join(",") + "|" + st.cur + "|" + (st.poll ? st.poll.id + st.poll.n : "");
+    $("r-note").textContent = (st.joined || 0) + " in the room. " + (st.cur != null ? "Card " + st.cur + " is up." : st.phase === "lobby" ? "Lobby is up." : "Board is up.") + (st.poll ? (st.poll.open ? " Poll open." : " Poll locked.") : "");
+    if (key === keysKey) return; keysKey = key;
+    var box = $("keys"); box.textContent = "";
+    S.TILES.slice(0, st.size).forEach(function (t, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "key" + (st.played.indexOf(t[0]) > -1 ? " played" : "") + (st.cur === t[0] ? " now" : ""); b.textContent = String(t[0]);
+      b.title = t[1]; b.style.setProperty("--tile", S.shade(i, S.TILES.length)); b.addEventListener("click", function () { cmd({ a: "open", n: t[0] }); }); box.appendChild(b);
+    });
+    var r = $("rights"); r.textContent = "";
+    for (var k = 0; st.poll && k < st.poll.n; k++) (function (L) { var b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.textContent = L + " is right"; b.addEventListener("click", function () { cmd({ a: "pright", c: L }); }); r.appendChild(b); })(LETTERS[k]);
+  }
+  [].forEach.call(document.querySelectorAll("#s-remote [data-a]"), function (b) { b.addEventListener("click", function () { var o = { a: b.dataset.a }; if (b.dataset.n) o.n = Number(b.dataset.n); cmd(o); }); });
+
+  start();
+})();
+</script>
+</body>
+</html>
