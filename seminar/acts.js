@@ -64,7 +64,7 @@
         note: "Doubling every 10 years is about 7.2% a year." },
       { k: "slide", encore: true, build: true, kicker: "Born in 1960. Poverty-level wages every year since 18.", h: "They invested 20% of every paycheck in the S&P 500.",
         lines: ["Put in over 49 years: about $94,000.", "Worth today: about $2.2 million.", "Safe to pull out at 4%: about $88,000 a year."],
-        note: "Run in December 2026: $94,264 in, $2.16 to $2.23 million out depending on the day. Wages = the Census poverty line for one person under 65, each year from 1978. S&P 500 with dividends reinvested (Shiller monthly data), no taxes, no fees. Those 49 years (1978 through 2026) returned about 12% a year, which is far above average, and the total moves with the market: two years earlier it was about $1.75 million. Rerun before you quote it." }
+        note: "Run in December 2026: $94,264 in, $2.16 to $2.23 million out depending on the day. Wages = the Census poverty line for one person under 65, each year from 1978. S&P 500 with dividends reinvested, no taxes, no fees. Those 49 years returned about 12% a year, far above average. Two years earlier the total was about $1.75 million. Rerun before you quote it." }
     ] },
 
     quick: { steps: [
