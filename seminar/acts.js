@@ -111,7 +111,7 @@
 
     drag: { mins: 4, steps: [
       { k: "slide", secs: 20, h: "The Drag", sub: "Or: how volatility can kill." },
-      { k: "slide", secs: 20, h: "Triple-leveraged funds", sub: "And the VIX ETNs.",
+      { k: "slide", secs: 20, h: "Triple-leveraged funds", sub: "And the VIX.",
         note: "Your slide says XXX ETF XXX. The tickers to name here are still to come." },
       { k: "ask", secs: 20, q: "$100 goes up 20%, then down 20%. What do you have?", opts: ["$104", "$100", "$96", "It depends"], right: 2, why: "$100 \u2192 $120 \u2192 $96." },
       { k: "slide", secs: 20, build: true, kicker: "Now at 3x", h: "Up 60%, then down 60%.", punch: "$64" },
