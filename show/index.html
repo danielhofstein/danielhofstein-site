@@ -294,11 +294,11 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
 <button id="hint" type="button" title="H" hidden>Controls</button>
 <audio id="audio"></audio>
 
-<script src="../seminar/vendor/qrcode.js?v=11"></script>
-<script src="../seminar/vendor/mqtt.min.js?v=11"></script>
-<script src="../seminar/topics.js?v=11"></script>
-<script src="../seminar/acts.js?v=11"></script>
-<script src="../seminar/net.js?v=11"></script>
+<script src="../seminar/vendor/qrcode.js?v=12"></script>
+<script src="../seminar/vendor/mqtt.min.js?v=12"></script>
+<script src="../seminar/topics.js?v=12"></script>
+<script src="../seminar/acts.js?v=12"></script>
+<script src="../seminar/net.js?v=12"></script>
 <script>
 (function () {
   "use strict";
@@ -381,15 +381,33 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
     save(); if (net && !passive) net.setState(st);
   }
   function publishSoon() { if (!pubT) pubT = setTimeout(function () { pubT = null; publish(); renderLobby(); }, 1000); }
+  var OWN = "dh-relay-owner", renames = 0;
   function onStatus(s) {
+    if (s.refused) return refusedBy(s.refused);
     var first = !everUp && s.up > 0; if (first) everUp = true;
     $("net").className = s.up ? "ok" : "";
-    $("b-room").textContent = "Room " + store.room + " \u00b7 " + (s.up ? "live on " + s.up + " of " + s.total + " relays" : everUp ? "reconnecting" : "connecting");
+    $("b-room").textContent = "Room " + store.room + " \u00b7 " + (s.up ? (s.mine ? "live on your private relay" : "live on " + s.up + " of " + s.total + " relays") : everUp ? "reconnecting" : "connecting");
     $("offline").hidden = !(everUp && !s.up);
     if (first) renderJoin();
   }
+  /* The private relay turned this screen away. */
+  function refusedBy(why) {
+    $("net").className = "";
+    if (why === "key" && !count(store.people) && renames < 5) {
+      /* Someone else's show holds this four-letter code. Nobody has joined ours yet, so take another. */
+      renames++; if (net) net.close(); store.room = newRoom(); flushSave(); everUp = false; startNet(); renderJoin(); return;
+    }
+    if (why === "owner") {
+      /* The relay is locked to its owner. The key is typed here once and stays in this browser. */
+      var had = null; try { had = localStorage.getItem(OWN); } catch (e) {}
+      var v = prompt(had ? "That owner key did not work. Type the relay's owner key again." : "This relay is locked. Type its owner key (the OWNER_SECRET set in Cloudflare).");
+      if (v) { try { localStorage.setItem(OWN, v.trim()); } catch (e2) {} if (net) net.close(); everUp = false; startNet(); return; }
+    }
+    $("b-room").textContent = "Room " + store.room + " \u00b7 " + (why === "key" ? "this room code is in use. Press New show." : why === "owner" ? "the relay needs its owner key. Reload to try again." : "the relay refused this screen (" + clean(why, 20) + ")");
+  }
   function startNet() {
-    net = Net.host({ room: store.room, key: store.key, onUp: onUp, onCmd: onCmd, onStatus: onStatus });
+    var own = ""; try { own = localStorage.getItem(OWN) || ""; } catch (e) {}
+    net = Net.host({ room: store.room, key: store.key, own: own, onUp: onUp, onCmd: onCmd, onStatus: onStatus });
     publish(); pushSide(true);
     setTimeout(function () { if (!everUp) { gaveUp = true; renderJoin(); } }, 12000);
   }

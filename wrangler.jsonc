@@ -1,0 +1,13 @@
+{
+  // Cloudflare settings for the show's private relay (the code is in relay/index.js).
+  // Cloudflare reads this file when it deploys from this repository. It has nothing to do with the website itself,
+  // which GitHub Pages serves.
+  "name": "danielhofstein-site",
+  "main": "relay/index.js",
+  "compatibility_date": "2026-11-01",
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "Room" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "observability": { "enabled": true }
+}

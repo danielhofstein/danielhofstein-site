@@ -36,9 +36,9 @@ button:disabled { opacity: 0.5; }
   <button id="again" disabled>Run again</button>
   <p id="ua"></p>
 </main>
-<script src="../seminar/vendor/mqtt.min.js?v=11"></script>
-<script src="../seminar/topics.js?v=11"></script>
-<script src="../seminar/net.js?v=11"></script>
+<script src="../seminar/vendor/mqtt.min.js?v=12"></script>
+<script src="../seminar/topics.js?v=12"></script>
+<script src="../seminar/net.js?v=12"></script>
 <script>
 (function () {
   "use strict";
@@ -74,6 +74,18 @@ button:disabled { opacity: 0.5; }
       });
     });
   }
+  /* The private relay: open its check line, say ping, and wait for pong. */
+  function testMine(url) {
+    return new Promise(function (resolve) {
+      var t0 = Date.now(), ws, done = false, step = "could not connect";
+      function fin(ok) { if (done) return; done = true; clearTimeout(timer); try { ws.close(); } catch (e) {} resolve({ ok: ok, ms: Date.now() - t0, why: step }); }
+      var timer = setTimeout(function () { step += " (timed out)"; fin(false); }, 10000);
+      try { ws = new WebSocket(url + "/ping"); } catch (e) { step = "bad address"; return fin(false); }
+      ws.onopen = function () { step = "connected, but the relay did not answer"; try { ws.send("ping"); } catch (e) {} };
+      ws.onmessage = function (e) { if (e.data === "pong") fin(true); };
+      ws.onerror = function () {}; ws.onclose = function () { fin(false); };
+    });
+  }
   function testControl(url) {
     return new Promise(function (resolve) {
       var ws, done = false, fin = function (ok) { if (done) return; done = true; try { ws.close(); } catch (e) {} resolve(ok); };
@@ -86,6 +98,23 @@ button:disabled { opacity: 0.5; }
     out.textContent = ""; verdict.className = ""; verdict.textContent = "Testing"; again.disabled = true;
     /* ?try=wss://one,wss://two tests other relays with the same round trip, for choosing new ones. Secure addresses only. */
     var extra = (new URLSearchParams(location.search).get("try") || "").split(",").filter(function (u) { return /^wss:\/\/[^\s]+$/.test(u); });
+    var mine = extra.length ? "" : Net.backend();
+    if (mine) {
+      /* The show runs on Daniel's own relay, so that is the one thing to test. The outside services are only asked if it fails, to say why. */
+      var mark = row("Your private relay (" + host(mine) + ")");
+      testMine(mine).then(function (r) {
+        mark(r.ok, r.ok ? "works, " + (r.ms / 1000).toFixed(1) + " seconds" : r.why);
+        if (r.ok) { verdict.className = "good"; verdict.textContent = "Good to go. Your private relay works on this connection."; again.disabled = false; return; }
+        var ctl0 = row("Live connections in general");
+        Promise.all(CONTROLS.map(testControl)).then(function (list) {
+          var general = list.indexOf(true) > -1; ctl0(general, general ? "allowed on this network" : "two outside test services could not be reached either");
+          verdict.className = "poor";
+          verdict.textContent = general ? "The show will not run on this connection. Live connections work here, but your relay cannot be reached." : "The show will not run on this connection. This network or browser blocks live connections altogether. Try phone data in place of wifi.";
+          again.disabled = false;
+        });
+      });
+      return;
+    }
     var relays = extra.length ? extra : Net.relays(), marks = relays.map(function (u, i) { return row((extra.length ? "Candidate " : "Relay ") + (i + 1) + " (" + host(u) + ")"); }), ctl = row("Live connections in general");
     var tests = relays.map(function (u, i) { return testRelay(u).then(function (r) { marks[i](r.ok, r.ok ? "works, " + (r.ms / 1000).toFixed(1) + " seconds" : r.why); return r.ok; }); });
     var control = Promise.all(CONTROLS.map(testControl)).then(function (list) { var ok = list.indexOf(true) > -1; ctl(ok, ok ? "allowed on this network" : "two outside test services could not be reached either"); return ok; });

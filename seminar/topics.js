@@ -4,6 +4,10 @@
 window.SEMINAR = {
   TITLE: "1000 Frameworks for Investing",
 
+  /* The private relay: the address of Daniel's own Worker, for example "wss://seminar-relay.example.workers.dev".
+     While this is empty, the show runs on the free public relays below, which are for rehearsal only. */
+  BACKEND: "",
+
   /* Free public relays that carry messages between the screen and the phones (prototype only).
      The screen and every phone use all of the ones they can reach, so losing one costs nothing. */
   RELAYS: [
