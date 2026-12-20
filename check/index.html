@@ -84,7 +84,9 @@ button:disabled { opacity: 0.5; }
   }
   function run() {
     out.textContent = ""; verdict.className = ""; verdict.textContent = "Testing"; again.disabled = true;
-    var relays = Net.relays(), marks = relays.map(function (u, i) { return row("Relay " + (i + 1) + " (" + host(u) + ")"); }), ctl = row("Live connections in general");
+    /* ?try=wss://one,wss://two tests other relays with the same round trip, for choosing new ones. Secure addresses only. */
+    var extra = (new URLSearchParams(location.search).get("try") || "").split(",").filter(function (u) { return /^wss:\/\/[^\s]+$/.test(u); });
+    var relays = extra.length ? extra : Net.relays(), marks = relays.map(function (u, i) { return row((extra.length ? "Candidate " : "Relay ") + (i + 1) + " (" + host(u) + ")"); }), ctl = row("Live connections in general");
     var tests = relays.map(function (u, i) { return testRelay(u).then(function (r) { marks[i](r.ok, r.ok ? "works, " + (r.ms / 1000).toFixed(1) + " seconds" : r.why); return r.ok; }); });
     var control = Promise.all(CONTROLS.map(testControl)).then(function (list) { var ok = list.indexOf(true) > -1; ctl(ok, ok ? "allowed on this network" : "two outside test services could not be reached either"); return ok; });
     Promise.all([Promise.all(tests), control]).then(function (res) {
