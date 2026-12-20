@@ -154,7 +154,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
 /* Every item whose text changes keeps a fixed width, so the bar never re-wraps and the board never jumps. */
 #b-room { display: inline-block; min-width: 27em; }
 #mu-name { display: inline-block; width: 21em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
-#m-survey { min-width: 13.5em; text-align: left; } #m-size { min-width: 8em; text-align: left; } #ck-go, #mu-play { min-width: 4.6em; }
+#m-survey { min-width: 13.5em; text-align: left; } #m-size { min-width: 8em; text-align: left; } #m-menu { min-width: 9.5em; text-align: left; } #ck-go, #mu-play { min-width: 4.6em; }
 #bar #stale { color: var(--gold); font-size: 12px; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 #net { width: 9px; height: 9px; border-radius: 50%; background: #C24A4A; display: inline-block; }
@@ -283,6 +283,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   <div class="grp"><span class="lbl">Screen</span><button id="go-lobby">Lobby</button><button id="go-welcome" title="Why are you here, about me, how to play">Welcome</button><button id="go-board">Board</button><button id="go-finale" title="The $2 winner game">Finale</button><button id="go-exit" title="Phones switch to the exit survey">Exit survey</button><button id="go-thanks">Thanks</button><button id="go-back" title="Esc: close the card and gray out its number">Close card</button><button id="go-put" title="Backspace: close the card and leave its number as it was">Put back</button></div>
   <div class="grp"><span class="lbl">Step</span><button id="st-prev" title="Left arrow or Page Up">&#9664; Back</button><button id="st-next" title="Right arrow or Page Down">Next &#9654;</button><span class="lbl" id="st-pos"></span></div>
   <div class="grp"><span class="lbl">Survey</span><button id="m-survey" aria-haspopup="true"></button></div>
+  <div class="grp"><span class="lbl">Menu</span><button id="m-menu" aria-haspopup="true" title="Which list of topics the board is built from"></button></div>
   <div class="grp"><span class="lbl">Board</span><button id="m-size" aria-haspopup="true"></button><button id="unplay" title="Bring every number back to full color">Reset</button></div>
   <div class="grp"><span class="lbl">Clock</span><button id="m-mins" aria-haspopup="true"></button><button id="ck-go">Start</button><button id="ck-reset">Reset</button></div>
   <div class="grp"><span class="lbl">Music</span><button id="mu-add">Add songs</button><button id="mu-play">Play</button><button id="mu-next">Next</button><input type="range" id="mu-vol" min="0" max="1" step="0.05" value="0.6" aria-label="Music volume"><span class="lbl" id="mu-name"></span><button id="mu-clear">Remove songs</button><input type="file" id="mu-file" accept="audio/*" multiple hidden></div>
@@ -293,11 +294,11 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
 <button id="hint" type="button" title="H" hidden>Controls</button>
 <audio id="audio"></audio>
 
-<script src="../seminar/vendor/qrcode.js?v=10"></script>
-<script src="../seminar/vendor/mqtt.min.js?v=10"></script>
-<script src="../seminar/topics.js?v=10"></script>
-<script src="../seminar/acts.js?v=10"></script>
-<script src="../seminar/net.js?v=10"></script>
+<script src="../seminar/vendor/qrcode.js?v=11"></script>
+<script src="../seminar/vendor/mqtt.min.js?v=11"></script>
+<script src="../seminar/topics.js?v=11"></script>
+<script src="../seminar/acts.js?v=11"></script>
+<script src="../seminar/net.js?v=11"></script>
 <script>
 (function () {
   "use strict";
@@ -336,8 +337,8 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   /* ---------- this show's data, kept in this browser ---------- */
   function fresh() {
     return { room: newRoom(), key: Net.rid(16), made: Date.now(), people: {}, surveys: {}, exits: {}, msgs: [], log: [], seen: {}, votes: {}, ruin: {}, rcfg: {}, feat: null, asked: 0,
-      clock: { mins: 60, left: 3600, endsAt: 0 },
-      state: { seq: 0, phase: "lobby", survey: "optional", size: Math.min(Number(S.BOARD) || 30, S.TILES.length), played: [], cur: null, poll: null, game: null, joined: 0 } };
+      clock: { mins: 60, left: 3600, endsAt: 0 }, menu: S.START_MENU,
+      state: { seq: 0, phase: "lobby", survey: "optional", size: S.useMenu(S.START_MENU).board || S.TILES.length, played: [], cur: null, poll: null, game: null, joined: 0 } };
   }
   var store = null; try { store = JSON.parse(localStorage.getItem(LS)); } catch (e) {}
   if (!store || typeof store !== "object" || !store.state || typeof store.state !== "object" || !/^[BCDFGHJ-NP-TV-Z]{4}$/.test(store.room) || !/^[a-z0-9]{12,40}$/.test(store.key)) store = fresh();
@@ -345,9 +346,11 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   ["msgs", "log"].forEach(function (k) { if (!Array.isArray(store[k])) store[k] = []; });
   if (!store.clock || typeof store.clock !== "object") store.clock = { mins: 60, left: 3600, endsAt: 0 };
   var st = store.state, ck = store.clock;
+  if (!S.menuById(store.menu)) store.menu = "standard";      /* a show saved before menus existed was on the standard one */
+  S.useMenu(store.menu);
   if (!Array.isArray(st.played)) st.played = [];
   if (["one", "optional", "required", "off"].indexOf(st.survey) < 0) st.survey = "one";
-  st.size = Math.max(1, Math.min(S.TILES.length, Number(st.size) || Number(S.BOARD) || 30));
+  st.size = Math.max(1, Math.min(S.TILES.length, Number(st.size) || Number(S.BOARD) || S.TILES.length));
   st.cur = null; st.game = null; st.sg = ""; if (st.phase !== "lobby" && st.phase !== "exit") st.phase = "board";   /* a reload in the middle of a card lands on the board */
   if (st.poll && (typeof st.poll !== "object" || typeof st.poll.id !== "string" || st.poll.q)) st.poll = null;     /* a question that belonged to a card goes with the card */
 
@@ -1194,11 +1197,12 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   function closePop() { var a = document.activeElement; pop.hidden = true; popFor = null; if (a && a !== document.body && a.blur) a.blur(); }   /* and hand the keyboard back to the show */
   function menu(id, options, get, set) {
     var b = $(id);
-    function paint() { var v = get(), lab = ""; options.forEach(function (o) { if (o[0] === v) lab = o[1]; }); b.textContent = (lab || String(v)) + " \u25BE"; }
+    function opts() { return typeof options === "function" ? options() : options; }      /* a function, when the choices can change */
+    function paint() { var v = get(), lab = ""; opts().forEach(function (o) { if (o[0] === v) lab = o[1]; }); b.textContent = (lab || String(v)) + " \u25BE"; }
     b.addEventListener("click", function (e) {
       e.stopPropagation(); if (popFor === id) return closePop();
       pop.textContent = ""; popFor = id;
-      options.forEach(function (o) {
+      opts().forEach(function (o) {
         var x = document.createElement("button"); x.type = "button"; x.textContent = o[1]; if (o[0] === get()) x.className = "on";
         x.addEventListener("click", function () { closePop(); set(o[0]); paint(); }); pop.appendChild(x);
       });
@@ -1210,9 +1214,17 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   function paintMenus() { paints.forEach(function (f) { f(); }); }
   document.addEventListener("click", function (e) { if (popFor && !pop.contains(e.target)) closePop(); });
   menu("m-survey", [["one", "One question"], ["optional", "Full survey, optional"], ["required", "Full survey, required"], ["off", "No survey"]], function () { return st.survey; }, function (v) { st.survey = v; publish(); });
-  menu("m-size", [12, 15, 18, 20, 24, 25, 30, S.TILES.length].filter(function (n, i, a) { return n <= S.TILES.length && a.indexOf(n) === i; }).map(function (n) { return [n, n + " numbers"]; }), function () { return st.size; }, function (n) {
+  menu("m-size", function () { return [12, 15, 18, 20, 24, 25, 30, S.TILES.length].filter(function (n, i, a) { return n <= S.TILES.length && a.indexOf(n) === i; }).sort(function (a, b) { return a - b; }).map(function (n) { return [n, n + " numbers"]; }); }, function () { return st.size; }, function (n) {
     if (st.cur != null && tileAt(st.cur) >= n) closeTile(false);
     st.size = n; publish(); renderBoard();
+  });
+  /* Which menu the board is built from. Switching renumbers everything, so it starts the board over. */
+  menu("m-menu", function () { return S.MENUS.map(function (m) { return [m.id, m.name + " \u00B7 " + m.keys.length]; }); }, function () { return store.menu; }, function (id) {
+    var m = S.menuById(id); if (!m || id === store.menu) return;
+    if ((st.played.length || run) && !confirm("Switch to the " + m.name + " menu?\n\nThe numbers change, any open card closes, and every number comes back to full color.")) return;
+    if (run) { endRun(); dropCard(); dropPoll(); pace = {}; st.cur = null; st.sg = ""; if (st.phase === "tile" || st.phase === "seg") st.phase = "board"; }
+    store.menu = id; S.useMenu(id); st.size = Math.min(m.board || S.TILES.length, S.TILES.length); st.played = [];
+    save(); publish(); render(); paintMenus();
   });
   menu("m-mins", [30, 45, 60, 90].map(function (n) { return [n, n + " min"]; }), function () { return ck.mins; }, function (n) { ck.mins = n; clockReset(); });
   menu("m-pn", [[2, "A-B"], [3, "A-C"], [4, "A-D"], [5, "A-E"], [6, "A-F"]], function () { return pollN; }, function (n) { pollN = n; renderPoll(); });
@@ -1289,7 +1301,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   function barSize() { document.documentElement.style.setProperty("--bar", barH() + "px"); fitLobby(); fitCard(); if (!card.hidden) fitCardText(); }
   function barToggle() { var b = $("bar"); b.hidden = !b.hidden; $("hint").hidden = !b.hidden; closePop(); barSize(); }
   $("hint").addEventListener("click", barToggle); $("bar-hide").addEventListener("click", barToggle);
-  var typed = "", typedT = null, DIGITS = String(S.TILES.reduce(function (m, t) { return Math.max(m, t[0]); }, 0)).length;
+  var typed = "", typedT = null, DIGITS = 2;      /* boards top out at 60 numbers */
   function showTyped() { $("typed").hidden = !typed; $("typed").textContent = typed; }
   document.addEventListener("keydown", function (e) {
     if (passive || e.ctrlKey || e.metaKey || e.altKey) return;

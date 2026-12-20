@@ -58,14 +58,25 @@ window.SEMINAR = {
     ["scam", "Spot the Scam", ""]
   ],
 
-  /* The standard menu, in board order. The board numbers them 1, 2, 3, and so on, and shows the first 12, 15, 18, 20,
-     24, 25, or 30 (the Board menu on the show screen picks). To change the menu for one event, reorder these keys.
-     Numbers 1 to 22, 24, 27, and 30 are Daniel's. 23, 25, 26, 28, and 29 were blank on his list. */
-  MENU: ["ruin", "trouble", "pay", "quick", "twenty", "rather", "drag", "type", "simple", "double",
-    "tjmaxx", "luck", "g24", "whats", "two", "speed", "fact", "onepct", "shakes", "tricks",
-    "freedom", "order", "million", "risk", "goats", "once", "luckiest", "debt", "ideas", "chips"],
-  /* How many numbers a new show starts with. */
-  BOARD: 20,
+  /* Menus. A menu is a list of topic keys in board order. The board numbers them 1, 2, 3, and so on. The Menu button on
+     the show screen switches between these, and the Board button picks how many numbers show. board is the size a new
+     show starts with on that menu.
+
+     ready     every topic that has its slides, questions, or game built. Add a key here when its topic is finished.
+     standard  Daniel's list of 2026-12-20, in his order. Numbers 1 to 22, 24, 27, and 30 are his. 23, 25, 26, 28, and
+               29 were blank on his list.
+
+     To make a menu for one event, add a line here with its own id and name. */
+  MENUS: [
+    { id: "ready", name: "Ready now", board: 15,
+      keys: ["ruin", "trouble", "pay", "quick", "twenty", "rather", "drag", "double", "tjmaxx", "two", "speed", "fact", "shakes", "tricks", "freedom"] },
+    { id: "standard", name: "Standard", board: 20,
+      keys: ["ruin", "trouble", "pay", "quick", "twenty", "rather", "drag", "type", "simple", "double",
+        "tjmaxx", "luck", "g24", "whats", "two", "speed", "fact", "onepct", "shakes", "tricks",
+        "freedom", "order", "million", "risk", "goats", "once", "luckiest", "debt", "ideas", "chips"] }
+  ],
+  /* The menu a new show starts on. */
+  START_MENU: "ready",
 
   /* Surveys. Types: "text" (free answer), "choice" (pick one of options), "scale" (1 to 5 between low and high),
      and "level" (A to E between low and high). Keep each id short, lowercase, and unique across all three lists.
@@ -91,12 +102,20 @@ window.SEMINAR = {
   ]
 };
 
-/* The board itself: [number, title, teaser, key], built from the menu. */
+/* The board itself: [number, title, teaser, key], built from the menu in use. useMenu() swaps it in place. */
 (function (S) {
   var by = {};
   S.LIBRARY.forEach(function (t) { by[t[0]] = t; });
   S.TILES = [];
-  S.MENU.forEach(function (key) { var t = by[key]; if (t && S.TILES.length < 60) S.TILES.push([S.TILES.length + 1, t[1], t[2], key]); });
+  S.menuById = function (id) { for (var i = 0; i < S.MENUS.length; i++) if (S.MENUS[i].id === id) return S.MENUS[i]; return null; };
+  S.useMenu = function (id) {
+    var m = S.menuById(id) || S.MENUS[0];
+    S.TILES.length = 0;
+    m.keys.forEach(function (key) { var t = by[key]; if (t && S.TILES.length < 60) S.TILES.push([S.TILES.length + 1, t[1], t[2], key]); });
+    S.MENU = m.keys; S.MENU_ID = m.id; S.BOARD = Math.min(m.board || S.TILES.length, S.TILES.length);
+    return m;
+  };
+  S.useMenu(S.START_MENU);
 })(window.SEMINAR);
 
 /* Tile colors: the same wheel the home page board uses. */
