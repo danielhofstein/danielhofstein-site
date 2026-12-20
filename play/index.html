@@ -81,6 +81,8 @@ textarea { min-height: 6.5rem; resize: vertical; }
 .menu-btn { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 3.4rem; padding: 0 1rem; border-radius: 14px; border: 2px solid var(--gold); background: none; font-family: var(--display); font-weight: 700; font-size: 1.25rem; cursor: pointer; }
 .menu-btn span { display: grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 0.5rem; border-radius: 99px; background: #C24A4A; font: 700 0.9375rem var(--body); }
 #p-ask textarea { min-height: 4.5rem; }
+.how { margin: 0.25rem 0 0; padding: 0 0 0 1.1rem; display: grid; gap: 0.45rem; color: var(--muted, #A9B8AE); font-size: 0.9375rem; line-height: 1.4; }
+.how b { color: inherit; font-weight: 700; }
 #sheet { position: fixed; inset: 0; z-index: 10; background: var(--ink); overflow-y: auto; -webkit-overflow-scrolling: touch; }
 #sheet > div { max-width: 30rem; margin: 0 auto; padding: 1rem 1.125rem 2rem; padding-top: calc(1rem + env(safe-area-inset-top)); display: grid; gap: 0.75rem; }
 .sheet-head { display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--ink); padding: 0.25rem 0; }
@@ -172,6 +174,11 @@ textarea { min-height: 6.5rem; resize: vertical; }
       <p class="kicker" id="pl-k">You're in</p>
       <h1 id="pl-h">Eyes on the big screen.</h1>
       <p class="sub" id="pl-s">When the show starts, this turns into your game controller.</p>
+      <ul class="how" id="pl-how">
+        <li><b>The Menu</b> shows every number on the board.</li>
+        <li><b>Slow down</b>, <b>Speed up</b>, and <b>Next!</b> tell Daniel how the pace feels.</li>
+        <li><b>The box below</b> sends him a question or a comment, any time.</li>
+      </ul>
     </div>
     <div id="p-board" class="stack" hidden>
       <p class="kicker">Pick a number</p>
@@ -271,9 +278,9 @@ textarea { min-height: 6.5rem; resize: vertical; }
   </main>
 </div>
 
-<script src="../seminar/vendor/mqtt.min.js?v=6"></script>
-<script src="../seminar/topics.js?v=6"></script>
-<script src="../seminar/net.js?v=6"></script>
+<script src="../seminar/vendor/mqtt.min.js?v=7"></script>
+<script src="../seminar/topics.js?v=7"></script>
+<script src="../seminar/net.js?v=7"></script>
 <script>
 (function () {
   "use strict";
@@ -447,6 +454,7 @@ textarea { min-height: 6.5rem; resize: vertical; }
       $("pl-k").textContent = st.phase === "exit" ? "That's the show" : st.phase === "seg" ? st.sg || "On the big screen" : "You're in";
       $("pl-h").textContent = st.phase === "exit" ? "Thank you." : "Eyes on the big screen.";
       $("pl-s").textContent = st.phase === "exit" ? "Anything left to ask or say? The box below still works." : st.phase === "seg" ? "" : "When the show starts, this turns into your game controller.";
+      $("pl-how").hidden = st.phase !== "lobby";
     }
     if (onTile) { $("t-num").textContent = String(st.cur); $("t-num").style.setProperty("--tile", S.shade(i, st.tot)); $("t-title").textContent = st.tiles[i][1]; }
     /* Slow down, Speed up, Next, and the menu step aside while a question or a game has the screen. */

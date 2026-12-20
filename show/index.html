@@ -293,11 +293,11 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
 <button id="hint" type="button" title="H" hidden>Controls</button>
 <audio id="audio"></audio>
 
-<script src="../seminar/vendor/qrcode.js?v=6"></script>
-<script src="../seminar/vendor/mqtt.min.js?v=6"></script>
-<script src="../seminar/topics.js?v=6"></script>
-<script src="../seminar/acts.js?v=6"></script>
-<script src="../seminar/net.js?v=6"></script>
+<script src="../seminar/vendor/qrcode.js?v=7"></script>
+<script src="../seminar/vendor/mqtt.min.js?v=7"></script>
+<script src="../seminar/topics.js?v=7"></script>
+<script src="../seminar/acts.js?v=7"></script>
+<script src="../seminar/net.js?v=7"></script>
 <script>
 (function () {
   "use strict";
@@ -337,7 +337,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   function fresh() {
     return { room: newRoom(), key: Net.rid(16), made: Date.now(), people: {}, surveys: {}, exits: {}, msgs: [], log: [], seen: {}, votes: {}, ruin: {}, rcfg: {}, feat: null, asked: 0,
       clock: { mins: 60, left: 3600, endsAt: 0 },
-      state: { seq: 0, phase: "lobby", survey: "one", size: Math.min(Number(S.BOARD) || 30, S.TILES.length), played: [], cur: null, poll: null, game: null, joined: 0 } };
+      state: { seq: 0, phase: "lobby", survey: "optional", size: Math.min(Number(S.BOARD) || 30, S.TILES.length), played: [], cur: null, poll: null, game: null, joined: 0 } };
   }
   var store = null; try { store = JSON.parse(localStorage.getItem(LS)); } catch (e) {}
   if (!store || typeof store !== "object" || !store.state || typeof store.state !== "object" || !/^[BCDFGHJ-NP-TV-Z]{4}$/.test(store.room) || !/^[a-z0-9]{12,40}$/.test(store.key)) store = fresh();
