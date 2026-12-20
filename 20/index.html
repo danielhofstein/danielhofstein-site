@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The 20-Year Retirement Plan | Daniel Hofstein</title>
+<meta name="description" content="How many years of work does it take to earn retirement? Move two sliders and see.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Same banknote inks as the home page. One narrow column, built for a phone held in a seminar seat. */
+  --bg: #F2F4EE; --surface: #FFFFFF; --ink: #15231C; --muted: #55645B; --rule: #C9D1C6;
+  --m1: #235A8C; --m2: #1F6B4F; --m3: #8C2F3D;
+  --display: "Besley", Rockwell, Georgia, serif; --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; border-top: 6px solid; border-image: linear-gradient(90deg, #1F6B4F 0 25%, #235A8C 25% 50%, #8C2F3D 50% 75%, #8A5A0B 75%) 1; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.55; }
+h1, h2, p { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.12; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 2px solid var(--m2); outline-offset: 3px; border-radius: 3px; }
+.wrap { max-width: 44rem; margin-inline: auto; padding: 1.75rem 1.25rem 3rem; display: grid; gap: 1.75rem; }
+.label { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--m2); }
+h1 { font-size: clamp(2rem, 8vw, 3rem); }
+.lede { font-size: 1.1875rem; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 1.25rem; display: grid; gap: 1.25rem; }
+.ctl { display: grid; gap: 0.35rem; }
+.ctl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.ctl label { font-weight: 600; }
+.ctl output { font-family: var(--display); font-weight: 700; font-size: 1.75rem; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; height: 2.5rem; accent-color: var(--m2); margin: 0; }
+.ends { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--muted); }
+.miles { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.miles li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; align-items: baseline; background: var(--surface); border: 1px solid var(--rule); border-left: 6px solid var(--c); border-radius: 10px; padding: 0.9rem 1rem; }
+.miles strong { font-weight: 600; }
+.miles b { font-family: var(--display); font-size: 1.75rem; font-variant-numeric: tabular-nums; color: var(--c); white-space: nowrap; }
+.miles b small { font-family: var(--body); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; }
+.miles span { grid-column: 1 / -1; color: var(--muted); font-size: 0.9375rem; }
+.short { font-family: var(--display); font-weight: 500; font-size: 1.3125rem; line-height: 1.3; }
+figure { margin: 0; display: grid; gap: 0.5rem; }
+svg { width: 100%; height: auto; display: block; }
+figcaption { font-size: 0.875rem; color: var(--muted); }
+.key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.875rem; font-weight: 600; }
+.key span::before { content: ""; display: inline-block; width: 1.25rem; height: 0.3rem; border-radius: 99px; background: var(--c); vertical-align: middle; margin-right: 0.4rem; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 0.5rem 0.4rem; border-top: 1px solid var(--rule); }
+th { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; border-top: 0; vertical-align: bottom; }
+th:first-child, td:first-child { text-align: left; font-weight: 600; }
+tr.on td { background: #E6EFE8; font-weight: 700; }
+.fine { font-size: 0.9375rem; color: var(--muted); display: grid; gap: 0.6rem; }
+.fine strong { color: var(--ink); font-weight: 600; }
+.foot { font-size: 0.875rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header style="display:grid;gap:0.75rem">
+    <p class="label">Daniel Hofstein</p>
+    <h1>The 20-Year Retirement Plan</h1>
+    <p class="lede">What is an appropriate number of years to work to earn retirement? It comes down to two numbers: your savings rate, and your return.</p>
+  </header>
+
+  <section class="panel" aria-label="Your numbers">
+    <div class="ctl">
+      <div class="ctl-top"><label for="sr">Share of your pay you invest</label><output id="sr-out" for="sr">25%</output></div>
+      <input type="range" id="sr" min="5" max="75" step="1" value="25">
+      <div class="ends"><span>5%</span><span>75%</span></div>
+    </div>
+    <div class="ctl">
+      <div class="ctl-top"><label for="ror">What your investments earn a year</label><output id="ror-out" for="ror">7%</output></div>
+      <input type="range" id="ror" min="1" max="12" step="0.5" value="7">
+      <div class="ends"><span>1%</span><span>12%</span></div>
+    </div>
+    <div class="ctl">
+      <div class="ctl-top"><label for="swr">Safe share to spend each year in retirement</label><output id="swr-out" for="swr">4.0%</output></div>
+      <input type="range" id="swr" min="3" max="5" step="0.25" value="4">
+      <div class="ends"><span>3%</span><span>5%</span></div>
+    </div>
+  </section>
+
+  <p class="short" id="short" aria-live="polite"></p>
+
+  <ol class="miles" aria-label="Three milestones" aria-live="polite">
+    <li style="--c:var(--m1)"><strong>Your balance equals a year of pay</strong><b id="m1"></b><span>The first full year of income you own outright.</span></li>
+    <li style="--c:var(--m2)"><strong>Your growth covers your spending</strong><b id="m2"></b><span id="m2-s"></span></li>
+    <li style="--c:var(--m3)"><strong id="m3-t"></strong><b id="m3"></b><span id="m3-s"></span></li>
+  </ol>
+
+  <figure>
+    <div class="key"><span style="--c:var(--m1)">A year of pay</span><span style="--c:var(--m2)">Growth covers spending</span><span style="--c:var(--m3)" id="key3"></span></div>
+    <svg id="chart" viewBox="0 0 640 430" role="img" aria-label="Years to each milestone, by share of pay invested"></svg>
+    <figcaption id="cap"></figcaption>
+  </figure>
+
+  <section aria-label="Years by savings rate">
+    <table>
+      <thead><tr><th>You invest</th><th>A year of pay</th><th>Growth covers spending</th><th id="th3"></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section class="fine">
+    <p><strong>What this assumes.</strong> You start from zero. Your pay holds steady in today's dollars, and you invest the same share of it every year. Whatever you don't invest, you spend, in retirement too. The return is after inflation and arrives evenly, which real markets never do. No taxes and no fees.</p>
+    <p><strong>What it is.</strong> Arithmetic to show how savings rate and time trade off. It is not a forecast and it is not advice about your own money.</p>
+  </section>
+
+  <p class="foot"><a href="/">danielhofstein.com</a></p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  /* Pay is 1 a year. You invest s of it at each year's end and it earns r. w is the share of the balance you can spend each year. */
+  function m1(s, r) { return Math.log(1 + r / s) / Math.log(1 + r); }                            /* balance reaches one year of pay */
+  function m2(s, r) { return Math.log(1 / s) / Math.log(1 + r); }                                /* a year's growth equals a year's spending */
+  function m3(s, r, w) { return Math.log(1 + r * (1 - s) / (w * s)) / Math.log(1 + r); }        /* w of the balance equals a year's spending */
+  function yrs(v) { return v >= 99.95 ? "100+" : v.toFixed(1); }
+  function pct(v) { return (Math.round(v * 100) / 100).toString().replace(/\.0+$/, "") + "%"; }
+  function mult(v) { return (Math.round(v * 10) / 10).toString(); }
+  var NS = "http://www.w3.org/2000/svg";
+  function sv(tag, at, text) { var e = document.createElementNS(NS, tag); Object.keys(at).forEach(function (k) { e.setAttribute(k, at[k]); }); if (text != null) e.textContent = text; return e; }
+
+  function draw() {
+    var s = Number($("sr").value) / 100, r = Number($("ror").value) / 100, w = Number($("swr").value) / 100;
+    var a = m1(s, r), b = m2(s, r), c = m3(s, r, w), need = 1 / s, times = 1 / w;
+    $("sr-out").textContent = Math.round(s * 100) + "%"; $("ror-out").textContent = pct(r * 100); $("swr-out").textContent = (w * 100).toFixed(2).replace(/0$/, "") + "%";
+    $("m1").innerHTML = ""; $("m1").appendChild(document.createTextNode(yrs(a) + " ")); $("m1").appendChild(document.createElement("small")).textContent = "years";
+    $("m2").innerHTML = ""; $("m2").appendChild(document.createTextNode(yrs(b) + " ")); $("m2").appendChild(document.createElement("small")).textContent = "years";
+    $("m3").innerHTML = ""; $("m3").appendChild(document.createTextNode(yrs(c) + " ")); $("m3").appendChild(document.createElement("small")).textContent = "years";
+    $("m2-s").textContent = "Invest " + Math.round(s * 100) + "% and you live on " + Math.round((1 - s) * 100) + "%. Once your money has grown " + mult(need) + "x, a year of growth pays for a year of living.";
+    $("m3-t").textContent = pct(w * 100) + " of your balance covers your spending";
+    $("m3-s").textContent = "That is " + mult(times) + " times what you spend in a year, or " + mult((1 - s) * times) + " years of pay." + (w > r + 1e-9 ? " Earning " + pct(r * 100) + " and spending " + pct(w * 100) + " draws the balance down over time." : "");
+    $("short").textContent = "Save " + Math.round(s * 100) + "% and you need a " + mult(need) + "x to get to 100%. At " + pct(r * 100) + ", that takes about " + Math.round(b) + (Math.round(b) === 1 ? " year." : " years.");
+    $("key3").textContent = pct(w * 100) + " covers spending"; $("th3").textContent = pct(w * 100) + " covers spending";
+    $("cap").textContent = "Years to each milestone at a " + pct(r * 100) + " return. The dashed line is your " + Math.round(s * 100) + "%.";
+
+    /* the sliding scale */
+    var g = $("chart"), W = 640, H = 430, L = 62, R = 14, T = 14, B = 78, x0 = 5, x1 = 75, top = 50, p, y, d;
+    var all = [[m3, "#8C2F3D", c], [m2, "#1F6B4F", b], [m1, "#235A8C", a]];
+    top = Math.min(100, Math.max(30, Math.ceil(Math.max(m3(0.10, r, w), c) / 10) * 10));   /* the scale follows the return and always keeps your own dots in the frame */
+    function X(q) { return L + (q - x0) / (x1 - x0) * (W - L - R); } function Y(v) { return H - B - Math.min(v, top * 1.5) / top * (H - B - T); }
+    g.textContent = "";
+    var clip = sv("clipPath", { id: "plot" }); clip.appendChild(sv("rect", { x: L, y: T - 3, width: W - L - R + 3, height: H - B - T + 6 })); g.appendChild(clip);
+    for (y = 0; y <= top; y += top > 60 ? 20 : 10) { g.appendChild(sv("line", { x1: L, x2: W - R, y1: Y(y), y2: Y(y), stroke: "#C9D1C6", "stroke-width": 1 })); g.appendChild(sv("text", { x: L - 10, y: Y(y) + 8, "text-anchor": "end", "font-size": 22, fill: "#55645B" }, String(y))); }
+    for (p = 10; p <= 70; p += 10) g.appendChild(sv("text", { x: X(p), y: H - B + 30, "text-anchor": "middle", "font-size": 22, fill: "#55645B" }, p + "%"));
+    g.appendChild(sv("text", { x: (L + W - R) / 2, y: H - 10, "text-anchor": "middle", "font-size": 22, "font-weight": 600, fill: "#15231C" }, "Share of pay you invest"));
+    g.appendChild(sv("text", { x: 20, y: (H - B + T) / 2, "text-anchor": "middle", "font-size": 22, "font-weight": 600, fill: "#15231C", transform: "rotate(-90 20 " + (H - B + T) / 2 + ")" }, "Years"));
+    g.appendChild(sv("line", { x1: X(s * 100), x2: X(s * 100), y1: Y(0), y2: Y(top), stroke: "#15231C", "stroke-width": 1.5, "stroke-dasharray": "5 5" }));
+    all.forEach(function (f) {
+      d = ""; for (p = x0; p <= x1; p += 1) d += (d ? " L" : "M") + X(p).toFixed(1) + " " + Y(f[0](p / 100, r, w)).toFixed(1);
+      g.appendChild(sv("path", { d: d, fill: "none", stroke: f[1], "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round", "clip-path": "url(#plot)" }));   /* a curve taller than the frame runs off the top */
+      g.appendChild(sv("circle", { cx: X(s * 100), cy: Y(Math.min(f[2], top)), r: 9, fill: f[1], stroke: "#F2F4EE", "stroke-width": 2 }));
+    });
+
+    /* the table */
+    var body = $("rows"), near = null, best = 1e9; body.textContent = "";
+    [10, 15, 20, 25, 30, 40, 50, 60].forEach(function (q) { if (Math.abs(q - s * 100) < best) { best = Math.abs(q - s * 100); near = q; } });
+    [10, 15, 20, 25, 30, 40, 50, 60].forEach(function (q) {
+      var tr = document.createElement("tr"), v = [q + "%", yrs(m1(q / 100, r)), yrs(m2(q / 100, r)), yrs(m3(q / 100, r, w))];
+      if (q === near && best < 0.5) tr.className = "on";
+      v.forEach(function (t) { var td = document.createElement("td"); td.textContent = t; tr.appendChild(td); }); body.appendChild(tr);
+    });
+  }
+  ["sr", "ror", "swr"].forEach(function (id) { $(id).addEventListener("input", draw); });
+  draw();
+})();
+</script>
+</body>
+</html>

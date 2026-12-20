@@ -63,7 +63,7 @@
     function status() { if (!closed) o.onStatus({ up: upCount(clients), total: clients.length }); }
     /* Each beat names this connection (e). When a phone sees a new name on a relay, it knows the screen was away
        on that relay, however briefly, and sends its recent taps there again. */
-    function beat(c) { if (c.connected) c.publish(base + "h", JSON.stringify({ q: seq(), e: inst + "." + c._n }), { qos: 0 }); }
+    function beat(c) { if (c.connected) c.publish(base + "h", JSON.stringify({ q: seq(), e: inst + "." + c._n, t: Date.now() }), { qos: 0 }); }   /* t: the screen's clock, so phones can count down in step with it */
     function listen(c, tries) {
       c.subscribe([base + "u/+", base + "c/" + o.key], { qos: 1 }, function (err) {
         if (closed || !c.connected) return;
@@ -124,6 +124,7 @@
         if (!m) return;
         if (topic === base + "h") {
           heard(LIVE);
+          if (typeof m.t === "number" && isFinite(m.t) && o.onBeat) o.onBeat(m.t);
           if (typeof m.e === "string" && c._e !== m.e) { c._e = m.e; flush(c); }   /* the screen (re)connected here: repeat recent taps */
           /* The screen is ahead of what this phone has: ask each relay for its stored copy again. */
           if (typeof m.q === "number" && m.q > best && Date.now() - lastResub > 4000) {
@@ -149,11 +150,12 @@
     }
     document.addEventListener("visibilitychange", onVis);
     return {
-      /* Phone to screen. Sent on every relay that is up, kept briefly, and repeated when a connection returns. */
-      send: function (obj) {
+      /* Phone to screen. Sent on every relay that is up, kept briefly, and repeated when a connection returns.
+         once: true is for taps that are stale a moment later (pace buttons, game progress): sent now, never repeated. */
+      send: function (obj, opt) {
         n = Math.max(n + 1, Date.now()); obj.n = n;
         var it = { p: JSON.stringify(obj), at: Date.now() };
-        outbox.push(it); if (outbox.length > 60) outbox.shift();
+        if (!(opt && opt.once)) { outbox.push(it); if (outbox.length > 60) outbox.shift(); }
         var sent = false;
         clients.forEach(function (c) { if (c.connected) { c.publish(up, it.p, { qos: 1 }); sent = true; } });
         return sent;

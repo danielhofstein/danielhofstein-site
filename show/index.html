@@ -56,9 +56,71 @@ h1, h2, p { margin: 0; }
 #card { width: min(84vw, 150vh); height: 78vh; position: relative; transform-style: preserve-3d; transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1), scale 400ms ease, translate 400ms ease; cursor: pointer; pointer-events: auto; }
 .face { position: absolute; inset: 0; border-radius: 3vh; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: grid; }
 .front { background: var(--tile); color: var(--ink); place-items: center; font-family: var(--display); font-weight: 700; font-size: min(44vh, 40vw); line-height: 1; }
-.back { transform: rotateY(180deg); background: var(--paper); color: var(--ink); border: 1.2vh solid var(--tile); padding: 5vh 5vw; grid-template-rows: auto minmax(0, 1fr); gap: 3vh; }
-.c-num { justify-self: start; display: grid; place-items: center; min-width: 11vh; height: 11vh; padding: 0 2vh; border-radius: 2vh; background: var(--tile); font-family: var(--display); font-weight: 700; font-size: 7vh; }
-.c-body { display: grid; align-content: center; gap: calc(3vh * var(--ck, 1)); min-height: 0; }
+.back { transform: rotateY(180deg); background: var(--paper); color: var(--ink); border: 1.2vh solid var(--tile); padding: 5vh 5vw; grid-template-rows: auto minmax(0, 1fr); gap: 3vh; overflow: hidden; }
+.c-head { display: flex; align-items: center; gap: 2vw; min-width: 0; }
+.c-num { flex: none; display: grid; place-items: center; min-width: 11vh; height: 11vh; padding: 0 2vh; border-radius: 2vh; background: var(--tile); font-family: var(--display); font-weight: 700; font-size: 7vh; }
+.back.stepping .c-num { min-width: 7vh; height: 7vh; font-size: 4.2vh; border-radius: 1.4vh; padding: 0 1.2vh; }
+.c-top { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: min(2.5vh, 1.6vw); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #55645B; }
+.c-pace { flex: none; font-size: min(2.3vh, 1.5vw); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #55645B; white-space: nowrap; }
+.c-pace b { color: var(--ink); font-variant-numeric: tabular-nums; }
+@keyframes hot { 50% { background: #FFE39A; } }
+.c-pace.hot { background: var(--gold); color: var(--ink); border-radius: 99px; padding: 0.6vh 1.4vw; animation: hot 0.8s steps(1) infinite; }
+.c-pos { flex: none; font: 700 min(2.5vh, 1.6vw) ui-monospace, Menlo, Consolas, monospace; color: #55645B; white-space: nowrap; }
+.c-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 1vh; background: transparent; }
+.c-bar i { display: block; height: 100%; width: 0; background: var(--ink); opacity: 0.5; }
+@keyframes over { 50% { opacity: 0.25; } }
+.c-bar.over i { width: 100% !important; background: #D9483B; opacity: 1; animation: over 1s steps(1) infinite; }
+
+/* A step inside a card: slides, tables, questions, games */
+.c-step { display: grid; align-content: center; gap: calc(2.4vh * var(--ck, 1)); min-height: 0; min-width: 0; }
+.s-kick { font-size: calc(min(2.9vh, 1.9vw) * var(--ck, 1)); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #1F6B4F; }
+.s-h { font-family: var(--display); font-weight: 700; font-size: calc(min(8.2vh, 4.9vw) * var(--ck, 1)); line-height: 1.07; text-wrap: balance; }
+.s-sub { font-size: calc(min(4.6vh, 2.9vw) * var(--ck, 1)); color: #3D4C44; line-height: 1.25; }
+.s-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(1.5vh * var(--ck, 1)); font-size: calc(min(4.5vh, 2.8vw) * var(--ck, 1)); line-height: 1.25; max-width: 34em; }
+.s-punch { font-family: var(--display); font-weight: 700; font-size: calc(min(11vh, 6.4vw) * var(--ck, 1)); line-height: 1.05; color: #1F6B4F; text-wrap: balance; }
+.off { visibility: hidden; }
+em.box { font-style: normal; border: 0.55vh solid var(--ink); border-radius: 1.2vh; padding: 0 0.22em; }
+.s-table { border-collapse: collapse; font-size: calc(min(5.2vh, 3.1vw) * var(--ck, 1)); font-variant-numeric: tabular-nums; justify-self: start; }
+.s-table th { text-align: right; font-size: 0.55em; letter-spacing: 0.1em; text-transform: uppercase; color: #55645B; padding: 0 1.1em 0.5em; }
+.s-table td { text-align: right; padding: 0.12em 1.1em; font-weight: 600; }
+.s-table tfoot td { border-top: 0.45vh solid var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.2em; padding-top: 0.2em; }
+.s-q { font-family: var(--display); font-weight: 700; font-size: calc(min(6.2vh, 3.8vw) * var(--ck, 1)); line-height: 1.1; text-wrap: balance; }
+.s-opts { display: grid; gap: calc(1.2vh * var(--ck, 1)); }
+.s-opt { position: relative; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.4vw; padding: calc(1vh * var(--ck, 1)) 1.2vw; border-radius: 1.4vh; background: #E3E8DF; font-size: calc(min(4vh, 2.5vw) * var(--ck, 1)); font-weight: 600; line-height: 1.15; }
+.s-opt .fill { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: #C5D2C8; transition: width 500ms ease; }
+.s-opt > span { position: relative; }
+.s-opt .L { display: grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 0.4em; background: var(--oc, var(--gold)); font-family: var(--display); font-weight: 700; }
+.s-opt .n { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 2.2em; text-align: right; }
+.s-opt.right { box-shadow: inset 0 0 0 0.55vh #1F9D63; } .s-opt.right .fill { background: #A6E3C2; }
+.s-opt.gone { background: none; color: #8A968F; text-decoration: line-through; padding-top: 0; padding-bottom: 0; font-size: calc(min(3vh, 1.9vw) * var(--ck, 1)); }
+.s-why { font-size: calc(min(3.7vh, 2.3vw) * var(--ck, 1)); font-weight: 600; color: #1F6B4F; line-height: 1.25; }
+.s-status { font-size: calc(min(2.9vh, 1.9vw) * var(--ck, 1)); font-weight: 600; color: #55645B; }
+.s-big { font: 700 calc(min(24vh, 14vw) * var(--ck, 1)) ui-monospace, Menlo, Consolas, monospace; line-height: 1; letter-spacing: 0.04em; }
+.s-stats { display: flex; flex-wrap: wrap; gap: calc(1.5vh * var(--ck, 1)) 4vw; font-size: calc(min(3vh, 1.9vw) * var(--ck, 1)); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #55645B; }
+.s-stats b { display: block; font-family: var(--display); font-size: 2.2em; letter-spacing: 0; color: var(--ink); text-transform: none; font-variant-numeric: tabular-nums; }
+.s-hist { display: grid; gap: calc(0.9vh * var(--ck, 1)); }
+.s-hist .r { display: grid; grid-template-columns: 11em minmax(0, 1fr) 2.6em; gap: 1vw; align-items: center; font-size: calc(min(3vh, 1.9vw) * var(--ck, 1)); font-weight: 600; }
+.s-hist .t { height: calc(3.6vh * var(--ck, 1)); background: #E3E8DF; border-radius: 0.8vh; overflow: hidden; }
+.s-hist .f { height: 100%; width: 0; background: var(--c, #55645B); border-radius: 0.8vh; transition: width 500ms ease; }
+.s-hist b { text-align: right; font-variant-numeric: tabular-nums; }
+.s-board { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(2.4vh * var(--ck, 1)) calc(2.6vw * var(--ck, 1)); }
+.s-word { display: flex; gap: calc(0.5vw * var(--ck, 1)); }
+.s-let { display: grid; place-items: center; width: calc(min(9.4vh, 5.3vw) * var(--ck, 1)); height: calc(min(12vh, 6.8vw) * var(--ck, 1)); border-radius: 1vh; background: var(--ink); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: calc(min(7.8vh, 4.4vw) * var(--ck, 1)); text-transform: uppercase; }
+.s-let.on { background: var(--gold); } .s-let.p { background: none; width: auto; }
+.s-rv-top { display: flex; justify-content: space-between; align-items: baseline; gap: 2vw; }
+.s-rows { display: grid; gap: calc(1.2vh * var(--ck, 1)); font-size: calc(min(3.1vh, 2vw) * var(--ck, 1)); }
+.s-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2vw; align-items: baseline; border-bottom: 1px solid #C9D1C6; padding-bottom: calc(0.8vh * var(--ck, 1)); }
+.s-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.s-row span:last-child { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.s-row .ok { color: #1F6B4F; }
+.s-lv { display: grid; grid-template-columns: 11em minmax(0, 1fr) 3.6em; gap: 1.2vw; align-items: center; font-size: calc(min(3.4vh, 2.1vw) * var(--ck, 1)); font-weight: 600; }
+.s-lv .t { display: flex; height: calc(5vh * var(--ck, 1)); border-radius: 0.9vh; overflow: hidden; background: #E3E8DF; }
+.s-lv .t i { display: grid; place-items: center; font-style: normal; font-size: 0.7em; font-weight: 700; color: var(--ink); min-width: 0; overflow: hidden; }
+.s-lv b { text-align: right; font-size: 0.8em; color: #55645B; }
+.s-chart { display: block; width: auto; max-width: 100%; height: calc(50vh * var(--ck, 1)); }
+.s-chips { display: flex; flex-wrap: wrap; gap: 0.8vh 0.7vw; font-size: calc(min(2.7vh, 1.7vw) * var(--ck, 1)); font-weight: 700; font-variant-numeric: tabular-nums; }
+.s-chips span { background: #E3E8DF; border-radius: 99px; padding: 0.2em 0.8em; }
+.c-body { display: grid; align-content: center; gap: calc(3vh * var(--ck, 1)); min-height: 0; min-width: 0; }
 .c-title { font-family: var(--display); font-weight: 700; font-size: calc(min(9vh, 5.4vw) * var(--ck, 1)); line-height: 1.06; text-wrap: balance; }
 .c-tease { font-size: calc(min(4vh, 2.6vw) * var(--ck, 1)); color: #3D4C44; max-width: 30em; line-height: 1.3; }
 
@@ -129,10 +191,11 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   #lobby .qr { width: calc(min(40cqh, 76cqw) * var(--k)); } .qr-wait { font-size: 4vw; }
   #card { width: 90vw; height: 62vh; }
   .b-join { display: none; }
-  .back { padding: 4vh 6vw; } .c-title { font-size: 8.4vw; } .c-tease { font-size: 4.6vw; }
+  .back { padding: 4vh 6vw; } .c-title { font-size: calc(8.4vw * var(--ck, 1)); } .c-tease { font-size: calc(4.6vw * var(--ck, 1)); }
+  .c-pace { display: none; }
   #poll { min-width: 88vw; }
 }
-@media (prefers-reduced-motion: reduce) { #card, #stage, .tile, .p-fill { transition: none !important; } .clock.zero { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #card, #stage, .tile, .p-fill, .s-opt .fill, .s-hist .f { transition: none !important; } .clock.zero, .c-pace.hot, .c-bar.over i { animation: none; } }
 </style>
 </head>
 <body>
@@ -140,9 +203,9 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
 <section class="screen" id="lobby">
   <div class="frame">
     <div class="l-text">
-      <p class="l-kicker">Play along</p>
+      <p class="l-kicker" id="l-kicker">Play along</p>
       <h1 class="l-title" id="l-title"></h1>
-      <p class="l-how">Scan the code. Your phone becomes your game controller.</p>
+      <p class="l-how" id="l-how">Scan the code. Your phone becomes your game controller.</p>
       <p class="l-url" id="l-url" hidden>No camera? Go to <a id="l-host" target="_blank" rel="noopener"></a> and enter <span class="l-code" id="l-code"></span></p>
       <p class="l-count" id="l-count"></p>
     </div>
@@ -164,12 +227,19 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
 <div id="stage">
   <div id="card" hidden>
     <div class="face front" id="c-front"></div>
-    <div class="face back">
-      <div class="c-num" id="c-num"></div>
-      <div class="c-body">
+    <div class="face back" id="c-back">
+      <div class="c-head">
+        <div class="c-num" id="c-num"></div>
+        <p class="c-top" id="c-top"></p>
+        <p class="c-pace" id="c-pace" hidden></p>
+        <p class="c-pos" id="c-pos"></p>
+      </div>
+      <div class="c-body" id="c-body">
         <h2 class="c-title" id="c-title"></h2>
         <p class="c-tease" id="c-tease"></p>
       </div>
+      <div class="c-step" id="c-step" hidden></div>
+      <div class="c-bar" id="c-bar"><i></i></div>
     </div>
   </div>
 </div>
@@ -190,7 +260,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   <div class="d-head"><h2>Your remote</h2><button id="rm-close">Close</button></div>
   <div class="d-list">
     <div class="qr" id="rm-qr"></div>
-    <p>Scan this with your own phone before the room fills. It opens a private remote: tap a number to open its card, flip it, close it, and run A/B/C polls.</p>
+    <p>Scan this with your own phone before the room fills. It opens a private remote: tap a number to open its card, step through it, see your notes for each step, read the room's pace buttons, and run A/B/C polls.</p>
     <p>Anyone who scans this code can run the show, so do not leave this panel up on the big screen. If someone else got it, make a new one and scan again.</p>
     <p><button id="rm-new">Make a new remote code</button></p>
   </div>
@@ -210,26 +280,31 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
 
 <div id="bar">
   <div class="grp"><span id="net" title="Connection"></span><span class="lbl" id="b-room"></span></div>
-  <div class="grp"><span class="lbl">Screen</span><button id="go-lobby">Lobby</button><button id="go-board">Board</button><button id="go-back" title="Esc: close the card and gray out its number">Close card</button><button id="go-put" title="Backspace: close the card and leave its number as it was">Put back</button></div>
+  <div class="grp"><span class="lbl">Screen</span><button id="go-lobby">Lobby</button><button id="go-welcome" title="Why are you here, about me, how to play">Welcome</button><button id="go-board">Board</button><button id="go-finale" title="The $2 winner game">Finale</button><button id="go-exit" title="Phones switch to the exit survey">Exit survey</button><button id="go-thanks">Thanks</button><button id="go-back" title="Esc: close the card and gray out its number">Close card</button><button id="go-put" title="Backspace: close the card and leave its number as it was">Put back</button></div>
+  <div class="grp"><span class="lbl">Step</span><button id="st-prev" title="Left arrow or Page Up">&#9664; Back</button><button id="st-next" title="Right arrow or Page Down">Next &#9654;</button><span class="lbl" id="st-pos"></span></div>
   <div class="grp"><span class="lbl">Survey</span><button id="m-survey" aria-haspopup="true"></button></div>
   <div class="grp"><span class="lbl">Board</span><button id="m-size" aria-haspopup="true"></button><button id="unplay" title="Bring every number back to full color">Reset</button></div>
   <div class="grp"><span class="lbl">Clock</span><button id="m-mins" aria-haspopup="true"></button><button id="ck-go">Start</button><button id="ck-reset">Reset</button></div>
   <div class="grp"><span class="lbl">Music</span><button id="mu-add">Add songs</button><button id="mu-play">Play</button><button id="mu-next">Next</button><input type="range" id="mu-vol" min="0" max="1" step="0.05" value="0.6" aria-label="Music volume"><span class="lbl" id="mu-name"></span><button id="mu-clear">Remove songs</button><input type="file" id="mu-file" accept="audio/*" multiple hidden></div>
   <div class="grp"><span class="lbl">Poll</span><button id="m-pn" aria-haspopup="true" title="How many answers"></button><button id="p-start">Start</button><button id="p-close" title="Stop taking answers and show the bars">Lock</button><span class="lbl">Right answer</span><span class="grp" id="p-rights"></span><button id="p-clear">Clear</button></div>
+  <div class="grp"><span class="lbl">Risk of Ruin</span><button id="m-rbets" aria-haspopup="true" title="How many investments"></button><button id="m-rodds" aria-haspopup="true" title="The odds on each investment"></button><button id="m-rsecs" aria-haspopup="true" title="Time limit"></button><button id="csv3" title="Every Risk of Ruin game this laptop has run">Ruin record CSV</button></div>
   <div class="grp"><button id="in-open" title="I">Inbox<span class="badge none" id="in-badge"></span></button><button id="ft-clear">Clear message</button><button id="rm-open">Remote</button><button id="csv">Survey CSV</button><button id="csv2">Questions CSV</button><button id="fs" title="F">Full screen</button><a class="btn" href="../check/" target="_blank" rel="noopener">Check connection</a><button id="newshow">New show</button><button id="bar-hide" title="H">Hide controls</button><span id="stale" hidden></span></div>
 </div>
 <button id="hint" type="button" title="H" hidden>Controls</button>
 <audio id="audio"></audio>
 
-<script src="../seminar/vendor/qrcode.js?v=5"></script>
-<script src="../seminar/vendor/mqtt.min.js?v=5"></script>
-<script src="../seminar/topics.js?v=5"></script>
-<script src="../seminar/net.js?v=5"></script>
+<script src="../seminar/vendor/qrcode.js?v=6"></script>
+<script src="../seminar/vendor/mqtt.min.js?v=6"></script>
+<script src="../seminar/topics.js?v=6"></script>
+<script src="../seminar/acts.js?v=6"></script>
+<script src="../seminar/net.js?v=6"></script>
 <script>
 (function () {
   "use strict";
   var S = window.SEMINAR, Net = window.SeminarNet;
-  var LS = "dh-show-v2", OWNER = "dh-show-owner", LETTERS = "ABCDEF", CODE = "BCDFGHJKLMNPQRSTVWXYZ";
+  var LS = "dh-show-v2", OWNER = "dh-show-owner", RLOG = "dh-ruin-log-v1", LETTERS = "ABCDEF", CODE = "BCDFGHJKLMNPQRSTVWXYZ";
+  var OC = ["#FF8E7A", "#6FC3FF", "#FFD35A", "#7DDF9A", "#D7A2FF", "#FFAE5C"];   /* answer colors, the same ones the phones use */
+  var ACTS = S.ACTS || {}, SEGS = S.SEGMENTS || {};
   var REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   var $ = function (id) { return document.getElementById(id); };
   var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
@@ -239,27 +314,42 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   function newRoom() { var r; do { r = rand(4, CODE); } while (/KKK|FC?K|SHT|CNT|DCK|NGR|NGG|FGT|FGG|XXX|WTF|BCH|PSS/.test(r)); return r; }
   function clean(v, n) { return String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/\s+/g, " ").trim().slice(0, n); }
   function two(n) { return (n < 10 ? "0" : "") + n; }
+  function mmss(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + two(s % 60); }
+  function money(n) { n = Math.round(n); return (n < 0 ? "\u2212$" : "$") + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  /* Text with *stars* around a word gets that word boxed. Built from text nodes, never from markup. */
+  function rich(e, text) { String(text).split(/\*([^*]+)\*/).forEach(function (part, i) { if (!part) return; if (i % 2) e.appendChild(el("em", "box", part)); else e.appendChild(document.createTextNode(part)); }); return e; }
 
+  var XQ = Array.isArray(S.EXIT_SURVEY) ? S.EXIT_SURVEY : [];
   var QUESTIONS = (function () { var by = {}, out = []; S.SURVEY.concat([S.ONE_QUESTION]).forEach(function (q) { if (!by[q.id]) { by[q.id] = 1; out.push(q); } }); return out; })();
   function surveyDef(mode) { return mode === "off" ? [] : mode === "one" ? [S.ONE_QUESTION] : S.SURVEY; }
+  function cleanAnswers(list, src) {
+    var a = {}, any = false;
+    list.forEach(function (q) {
+      var v = has(src, q.id) ? src[q.id] : null; if (typeof v !== "string") return;
+      if (q.type === "text") v = clean(v, 280); else if (q.type === "scale") v = /^[1-5]$/.test(v) ? v : ""; else if (q.type === "level") v = /^[A-E]$/.test(v) ? v : ""; else v = (q.options || []).indexOf(v) > -1 ? v : "";
+      if (v) { a[q.id] = v; any = true; }
+    });
+    return any ? a : null;
+  }
 
   /* ---------- this show's data, kept in this browser ---------- */
   function fresh() {
-    return { room: newRoom(), key: Net.rid(16), made: Date.now(), people: {}, surveys: {}, msgs: [], log: [], seen: {}, votes: {}, feat: null, asked: 0,
+    return { room: newRoom(), key: Net.rid(16), made: Date.now(), people: {}, surveys: {}, exits: {}, msgs: [], log: [], seen: {}, votes: {}, ruin: {}, rcfg: {}, feat: null, asked: 0,
       clock: { mins: 60, left: 3600, endsAt: 0 },
-      state: { seq: 0, phase: "lobby", survey: "one", size: Math.min(30, S.TILES.length), played: [], cur: null, poll: null, joined: 0 } };
+      state: { seq: 0, phase: "lobby", survey: "one", size: Math.min(Number(S.BOARD) || 30, S.TILES.length), played: [], cur: null, poll: null, game: null, joined: 0 } };
   }
   var store = null; try { store = JSON.parse(localStorage.getItem(LS)); } catch (e) {}
   if (!store || typeof store !== "object" || !store.state || typeof store.state !== "object" || !/^[BCDFGHJ-NP-TV-Z]{4}$/.test(store.room) || !/^[a-z0-9]{12,40}$/.test(store.key)) store = fresh();
-  ["people", "surveys", "seen", "votes"].forEach(function (k) { if (!store[k] || typeof store[k] !== "object") store[k] = {}; });
+  ["people", "surveys", "exits", "seen", "votes", "ruin", "rcfg"].forEach(function (k) { if (!store[k] || typeof store[k] !== "object" || Array.isArray(store[k])) store[k] = {}; });
   ["msgs", "log"].forEach(function (k) { if (!Array.isArray(store[k])) store[k] = []; });
   if (!store.clock || typeof store.clock !== "object") store.clock = { mins: 60, left: 3600, endsAt: 0 };
   var st = store.state, ck = store.clock;
   if (!Array.isArray(st.played)) st.played = [];
   if (["one", "optional", "required", "off"].indexOf(st.survey) < 0) st.survey = "one";
-  st.size = Math.max(1, Math.min(S.TILES.length, Number(st.size) || 30));
-  st.cur = null; if (st.phase !== "lobby") st.phase = "board";            /* a reload in the middle of a card lands on the board */
-  if (st.poll && (typeof st.poll !== "object" || typeof st.poll.id !== "string")) st.poll = null;
+  st.size = Math.max(1, Math.min(S.TILES.length, Number(st.size) || Number(S.BOARD) || 30));
+  st.cur = null; st.game = null; st.sg = ""; if (st.phase !== "lobby" && st.phase !== "exit") st.phase = "board";   /* a reload in the middle of a card lands on the board */
+  if (st.poll && (typeof st.poll !== "object" || typeof st.poll.id !== "string" || st.poll.q)) st.poll = null;     /* a question that belonged to a card goes with the card */
 
   var passive = false, ending = false, saveT = null;
   function flushSave() { clearTimeout(saveT); saveT = null; if (passive) return; try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} }
@@ -273,7 +363,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   window.addEventListener("storage", function (e) { if (e.key === OWNER && e.newValue && e.newValue.indexOf(ME + ":") !== 0) goPassive(); });
   function goPassive() {
     if (passive) return; passive = true; clearTimeout(saveT);
-    if (net) net.close(); audio.pause(); $("passive").hidden = false;
+    if (net) net.close(); audio.pause(); stopReveal(); $("passive").hidden = false;
   }
   $("takeover").addEventListener("click", function () { location.reload(); });
 
@@ -283,14 +373,15 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
     if (ending) return;
     st.seq++; st.joined = count(store.people);
     st.tiles = S.TILES.slice(0, st.size).map(function (t) { return [t[0], t[1]]; });
-    st.tot = S.TILES.length; st.sv = surveyDef(st.survey); st.ck = ck.endsAt ? 1 : 0;
+    st.tot = S.TILES.length; st.sv = surveyDef(st.survey); st.xs = st.phase === "exit" ? XQ : [];
+    st.ck = ck.endsAt ? 1 : 0; st.ce = ck.endsAt || 0; st.cl = ck.endsAt ? 0 : ck.left;      /* phones count down from the screen's own end time */
     save(); if (net && !passive) net.setState(st);
   }
   function publishSoon() { if (!pubT) pubT = setTimeout(function () { pubT = null; publish(); renderLobby(); }, 1000); }
   function onStatus(s) {
     var first = !everUp && s.up > 0; if (first) everUp = true;
     $("net").className = s.up ? "ok" : "";
-    $("b-room").textContent = "Room " + store.room + " · " + (s.up ? "live on " + s.up + " of " + s.total + " relays" : everUp ? "reconnecting" : "connecting");
+    $("b-room").textContent = "Room " + store.room + " \u00b7 " + (s.up ? "live on " + s.up + " of " + s.total + " relays" : everUp ? "reconnecting" : "connecting");
     $("offline").hidden = !(everUp && !s.up);
     if (first) renderJoin();
   }
@@ -301,7 +392,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   }
 
   /* Phones repeat themselves on purpose (every relay, and again after a drop), so everything is checked for repeats. */
-  var seenUp = {}, seenList = [], ansN = {}, lastMsgN = {}, sentBy = {};
+  var seenUp = {}, seenList = [], ansN = {}, lastMsgN = {}, sentBy = {}, pace = {}, paceN = {};
   function dup(id) { if (has(seenUp, id)) return true; seenUp[id] = 1; seenList.push(id); if (seenList.length > 40000) delete seenUp[seenList.shift()]; return false; }
   function onUp(cid, m) {
     if (passive || ending || !/^[a-z0-9]{8,24}$/.test(cid) || cid === "constructor") return;
@@ -313,16 +404,15 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
       store.people[cid] = { name: name };
       if (isNew) publishSoon(); else save();
     } else if (m.t === "survey" && m.a && typeof m.a === "object") {
-      var a = {}, any = false;
-      QUESTIONS.forEach(function (q) {
-        var v = has(m.a, q.id) ? m.a[q.id] : null; if (typeof v !== "string") return;
-        if (q.type === "text") v = clean(v, 280); else if (q.type === "scale") v = /^[1-5]$/.test(v) ? v : ""; else v = q.options.indexOf(v) > -1 ? v : "";
-        if (v) { a[q.id] = v; any = true; }
-      });
-      if (!any) return;
+      var a = cleanAnswers(QUESTIONS, m.a); if (!a) return;
       store.surveys[cid] = { name: name, a: a, ts: has(store.surveys, cid) ? store.surveys[cid].ts : Date.now() };
       if (a.q) addMsg(cid + ":pre", name, a.q, "Before the show");
-      save();
+      save(); stepDirty();
+    } else if (m.t === "xsurvey" && m.a && typeof m.a === "object") {
+      var xa = cleanAnswers(XQ, m.a); if (!xa) return;
+      if (!has(store.exits, cid) && count(store.exits) >= 5000) return;
+      store.exits[cid] = { name: name, a: xa, ts: has(store.exits, cid) ? store.exits[cid].ts : Date.now() };
+      save(); renderLobby();
     } else if (m.t === "msg") {
       var text = clean(m.text, 280), id = cid + ":" + m.n; if (!text || has(store.seen, id)) return;
       /* One phone cannot flood the inbox. Spacing is judged by when each message was written (its own number), not when it
@@ -331,12 +421,21 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
       lastMsgN[cid] = m.n; sentBy[cid] = (sentBy[cid] || 0) + 1;
       addMsg(id, name, text, "");
     } else if (m.t === "ans") {
-      var p = st.poll, c = typeof m.c === "string" ? m.c : "";
-      if (!p || !p.open || m.id !== p.id || c.length !== 1 || LETTERS.indexOf(c) < 0 || LETTERS.indexOf(c) >= p.n) return;
+      var p = st.poll, c = typeof m.c === "string" ? m.c : "", v = Math.round(Number(m.v));
+      if (!p || !p.open || m.id !== p.id) return;
+      if (p.kind === "num") { if (typeof m.v !== "number" || !isFinite(v) || v < 0 || v > 1e9) return; }     /* a typed dollar amount */
+      else if (c.length !== 1 || LETTERS.indexOf(c) < 0 || LETTERS.indexOf(c) >= p.n) return;
       if ((ansN[cid] || 0) > m.n) return; ansN[cid] = m.n;                 /* a late copy of an earlier tap never beats a newer one */
       if (!has(store.votes, p.id)) store.votes[p.id] = {};
-      store.votes[p.id][cid] = c; save(); pollDirty();
-    }
+      if (!has(store.votes[p.id], cid) && count(store.votes[p.id]) >= 5000) return;
+      store.votes[p.id][cid] = p.kind === "num" ? v : c; save(); pollDirty();
+    } else if (m.t === "pace") {
+      /* Slow down, Speed up, Next. Each phone holds one at a time. Anything else clears it. */
+      if ((paceN[cid] || 0) > m.n) return; paceN[cid] = m.n;
+      if (m.v === "s" || m.v === "f" || m.v === "n") { if (!has(pace, cid) && count(pace) >= 5000) return; pace[cid] = { v: m.v, at: Date.now(), k: st.cur }; }
+      else delete pace[cid];
+      paceDirty();
+    } else if (m.t === "g") ruinIn(cid, name, m);
   }
   function addMsg(id, name, text, tag) {
     if (has(store.seen, id)) return;
@@ -348,10 +447,14 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
     if (passive || ending || typeof m.i !== "string" || m.i.length > 24 || dup("c:" + m.i)) return;
     if (m.a === "open") openTile(Number(m.n));
     else if (m.a === "flip") flip();
+    else if (m.a === "next") next();
+    else if (m.a === "prev") prev();
     else if (m.a === "back") closeTile(true);
     else if (m.a === "put") closeTile(false);
     else if (m.a === "board") setPhase("board");
     else if (m.a === "lobby") setPhase("lobby");
+    else if (m.a === "exit") setPhase("exit");
+    else if (m.a === "seg" && typeof m.k === "string") openSeg(m.k);
     else if (m.a === "pstart") pollStart(Number(m.n));
     else if (m.a === "plock") pollLock();
     else if (m.a === "pright") pollRight(typeof m.c === "string" ? m.c : "");
@@ -361,20 +464,20 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
     else if (m.a === "featoff") { store.feat = null; save(); renderInbox(); renderFeat(); }
     else if (m.a === "clear" && typeof m.id === "string") forget(m.id);
   }
-  /* The remote gets its own private copy of the inbox, so questions can be read on a phone while the big screen stays clean. */
+  /* The remote gets its own private channel: the inbox, the step's notes, and the pace buttons, so none of it shows on the big screen. */
   var sideT = null, sideLast = "", sideForce = false;
   function pushSide(force) {
     if (force) sideForce = true;
     if (sideT) return;
     sideT = setTimeout(function () {
       sideT = null; if (!net || passive || ending) return;
-      var body = { n: store.msgs.length, feat: store.feat, msgs: store.msgs.slice(-80).map(function (m) { return [m.id, m.name, m.text, m.tag]; }) }, json = JSON.stringify(body);
+      var body = { n: store.msgs.length, feat: store.feat, msgs: store.msgs.slice(-80).map(function (m) { return [m.id, m.name, m.text, m.tag]; }), step: stepInfo(), pace: paceCounts() }, json = JSON.stringify(body);
       if (json === sideLast && !sideForce) return;
       sideLast = json; sideForce = false; store.iv = (store.iv || 0) + 1; body.v = store.iv; save(); net.setSide(body);
     }, 300);
   }
 
-  /* ---------- lobby ---------- */
+  /* ---------- lobby (and the exit survey, which borrows its layout) ---------- */
   function playUrl(remoteKey) {
     var u = new URL("../play/", location.href), dev = new URLSearchParams(location.search).get("dev");
     u.search = ""; u.hash = ""; u.searchParams.set("r", store.room);
@@ -382,9 +485,9 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
     if (remoteKey) u.hash = "h=" + remoteKey;                              /* after the #, so the key never reaches a server log */
     return u.href;
   }
-  function qrInto(el, text) { var q = qrcode(0, "M"); q.addData(text); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 8, margin: 32, scalable: true }); }
+  function qrInto(e, text) { var q = qrcode(0, "M"); q.addData(text); q.make(); e.innerHTML = q.createSvgTag({ cellSize: 8, margin: 32, scalable: true }); }
   function renderJoin() {
-    var box = $("qr"); $("l-title").textContent = S.TITLE;
+    var box = $("qr");
     if (everUp) {
       qrInto(box, playUrl()); $("l-url").hidden = false;
       $("l-code").textContent = $("b-code").textContent = store.room; $("l-host").textContent = $("b-host").textContent = location.host + "/play"; $("l-host").href = playUrl();
@@ -395,14 +498,23 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
       box.appendChild(p); $("l-url").hidden = true;
     }
     $("b-join").hidden = !everUp;
-    qrInto($("rm-qr"), playUrl(store.key)); fitLobby();
+    qrInto($("rm-qr"), playUrl(store.key)); renderLobby(true);
   }
-  function renderLobby() {
-    var n = count(store.people), q = store.asked || 0, text = n ? n + (n === 1 ? " player in" : " players in") + (q ? ", " + q + (q === 1 ? " question" : " questions") + " so far" : "") : "Be the first one in.";
-    if ($("l-count").textContent !== text) { $("l-count").textContent = text; fitLobby(); }
+  function renderLobby(force) {
+    var exit = st.phase === "exit", n = count(store.people), q = store.asked || 0, x = count(store.exits), text, k, t, h;
+    if (exit) {
+      k = "One last thing"; t = "Before you go"; h = XQ.length + (XQ.length === 1 ? " quick question" : " quick questions") + ", on your phone now. Not in yet? Scan the code.";
+      text = x ? x + (x === 1 ? " answer so far" : " answers so far") : "Be the first to answer.";
+    } else {
+      k = "Play along"; t = S.TITLE; h = "Scan the code. Your phone becomes your game controller.";
+      text = n ? n + (n === 1 ? " player in" : " players in") + (q ? ", " + q + (q === 1 ? " question" : " questions") + " so far" : "") : "Be the first one in.";
+    }
+    var same = $("l-count").textContent === text && $("l-title").textContent === t;
+    $("l-kicker").textContent = k; $("l-title").textContent = t; $("l-how").textContent = h; $("l-count").textContent = text;
+    if (!same || force) fitLobby();
   }
   /* Type is sized from the frame. If a long title or a short screen still would not fit, shrink in steps until it does. */
-  function shrinkToFit(el, prop, over) { var k = 1; el.style.setProperty(prop, "1"); while (k > 0.4 && over()) { k -= 0.05; el.style.setProperty(prop, k.toFixed(2)); } }
+  function shrinkToFit(e, prop, over) { var k = 1; e.style.setProperty(prop, "1"); while (k > 0.4 && over()) { k -= 0.05; e.style.setProperty(prop, k.toFixed(2)); } }
   function fitLobby() { var f = document.querySelector("#lobby .frame"); if (!$("lobby").hidden) shrinkToFit(f, "--k", function () { return f.scrollHeight > f.clientHeight + 1 || f.scrollWidth > f.clientWidth + 1; }); }
 
   /* ---------- board ---------- */
@@ -410,7 +522,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   function tileAt(n) { for (var i = 0; i < S.TILES.length; i++) if (S.TILES[i][0] === n) return i; return -1; }
   function tileEl(n) { return $("grid").querySelector('[data-n="' + Number(n) + '"]'); }
   function renderBoard() {
-    var g = $("grid"), n = st.size, cols = n <= 12 ? 4 : n <= 30 ? 6 : n <= 40 ? 8 : 10, rows = Math.ceil(n / cols);
+    var g = $("grid"), n = st.size, cols = n <= 12 ? 4 : n <= 25 && n % 5 === 0 ? 5 : n <= 30 ? 6 : n <= 40 ? 8 : 10, rows = Math.ceil(n / cols);
     g.style.setProperty("--cols", cols); g.style.setProperty("--rows", rows);
     g.textContent = "";
     S.TILES.slice(0, n).forEach(function (t, i) {
@@ -424,13 +536,18 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
     });
   }
   function togglePlayed(n) { var k = st.played.indexOf(n); if (k > -1) st.played.splice(k, 1); else st.played.push(n); publish(); renderBoard(); }
-  function showScreen(which) { $("lobby").hidden = which !== "lobby"; $("board").hidden = which === "lobby"; fitLobby(); }
+  function screenNow() { return st.phase === "lobby" || st.phase === "exit" || (st.phase === "seg" && run && run.back !== "board") ? "lobby" : "board"; }
+  function showScreen(which) { $("lobby").hidden = which !== "lobby"; $("board").hidden = which === "lobby"; renderLobby(true); }
   function renderBar() {
     paintMenus();
-    $("go-lobby").classList.toggle("on", st.phase === "lobby"); $("go-board").classList.toggle("on", st.phase !== "lobby");
-    $("go-back").disabled = $("go-put").disabled = st.cur == null;
+    var seg = st.phase === "seg" && run ? run.key : "";
+    $("go-lobby").classList.toggle("on", st.phase === "lobby"); $("go-board").classList.toggle("on", st.phase === "board" || st.phase === "tile");
+    $("go-exit").classList.toggle("on", st.phase === "exit");
+    $("go-welcome").classList.toggle("on", seg === "welcome"); $("go-finale").classList.toggle("on", seg === "finale"); $("go-thanks").classList.toggle("on", seg === "thanks");
+    $("go-back").disabled = !run; $("go-put").disabled = st.cur == null;
+    paintStepBar();
   }
-  function render() { showScreen(st.phase === "lobby" ? "lobby" : "board"); renderBar(); renderLobby(); renderBoard(); renderPoll(); renderInbox(); renderFeat(); }
+  function render() { showScreen(screenNow()); renderBar(); renderBoard(); renderPoll(); renderInbox(); renderFeat(); }
 
   /* ---------- the card: flies out of its tile, flips, and later flies home ---------- */
   var card = $("card"), stage = $("stage"), flipped = false, anim = 0;
@@ -446,10 +563,13 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
     fit.s = Math.max(0.25, Math.min(1, space / H)); fit.y = Math.round((top + bottom) / 2 - vh / 2);
     card.style.scale = String(fit.s); card.style.translate = "0px " + fit.y + "px";
   }
-  function fitCardText() { var b = card.querySelector(".c-body"); shrinkToFit(card, "--ck", function () { return b.scrollHeight > b.clientHeight + 1; }); }
-  function homeOf(el) {
+  function fitCardText() {
+    var b = $("c-step").hidden ? $("c-body") : $("c-step");
+    shrinkToFit(card, "--ck", function () { return b.scrollHeight > b.clientHeight + 1 || b.scrollWidth > b.clientWidth + 1; });
+  }
+  function homeOf(e) {
     /* Where the card must go to sit exactly on a tile, given where fitCard has put its resting place. */
-    var r = el.getBoundingClientRect(), W = card.offsetWidth || 1, H = card.offsetHeight || 1;
+    var r = e.getBoundingClientRect(), W = card.offsetWidth || 1, H = card.offsetHeight || 1;
     return [(r.left + r.width / 2 - innerWidth / 2) / fit.s, (r.top + r.height / 2 - innerHeight / 2 - fit.y) / fit.s, r.width / (W * fit.s), r.height / (H * fit.s)];
   }
   /* A poll belongs to what is on screen. Whenever the screen changes, the poll goes with it, so results never sit on top of the board. */
@@ -458,50 +578,484 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   function openTile(n) {
     var i = tileAt(n); if (passive || i < 0 || i >= st.size || st.cur === n) return;
     if (st.cur != null && st.played.indexOf(st.cur) < 0) st.played.push(st.cur);   /* jumping card to card: the first one counts as played */
-    dropCard(); dropPoll(); st.phase = "tile"; st.cur = n; publish(); fadeMusic();
+    endRun(); dropCard(); dropPoll(); pace = {}; st.phase = "tile"; st.cur = n; st.sg = ""; startRun(n, "board"); publish(); fadeMusic();
     showScreen("board"); renderBar(); renderBoard();
-    var t = S.TILES[i], el = tileEl(n), my = anim;
+    var t = S.TILES[i], e = tileEl(n), my = anim;
     card.style.setProperty("--tile", S.shade(i, S.TILES.length));
-    $("c-front").textContent = String(n); $("c-num").textContent = String(n); $("c-title").textContent = t[1]; $("c-tease").textContent = t[2];
-    flipped = false; card.hidden = false; card.style.transition = "none"; fitCard(); fitCardText();
-    var h = el && !REDUCED ? homeOf(el) : [0, 0, 1, 1];
+    $("c-front").textContent = String(n); $("c-num").textContent = String(n); $("c-num").hidden = false; $("c-title").textContent = t[1]; $("c-tease").textContent = t[2];
+    flipped = false; card.hidden = false; card.style.transition = "none"; fitCard(); renderStep();
+    var h = e && !REDUCED ? homeOf(e) : [0, 0, 1, 1];
     card.style.transform = T(h[0], h[1], h[2], h[3], 0);
     void card.offsetWidth;                                                 /* lock in the starting spot before the move begins */
     card.style.transition = ""; stage.classList.add("on");
     card.style.transform = T(0, 0, 1, 1, 0);
     setTimeout(function () { if (my === anim && st.cur === n) flip(true); }, REDUCED ? 0 : 800);
   }
-  function flip(to) { if (st.cur == null) return; flipped = to === true ? true : !flipped; card.style.transform = T(0, 0, 1, 1, flipped ? 180 : 0); }
+  /* Welcome, the finale, and the thank-you are cards too. They have no number, so they rise from the middle of the screen. */
+  function openSeg(key) {
+    if (passive || !has(SEGS, key) || (run && run.key === key)) return;
+    var back = screenNow();
+    if (st.cur != null && st.played.indexOf(st.cur) < 0) st.played.push(st.cur);
+    endRun(); dropCard(); dropPoll(); pace = {}; st.phase = "seg"; st.cur = null; st.sg = clean(SEGS[key].title, 60); startRun(key, back); fadeMusic();
+    showScreen(back); renderBar(); renderBoard();
+    card.style.setProperty("--tile", "#FFC94A"); $("c-front").textContent = ""; $("c-num").hidden = true;
+    flipped = true; card.hidden = false; card.style.transition = "none"; fitCard();
+    card.style.transform = T(0, 0, REDUCED ? 1 : 0.5, REDUCED ? 1 : 0.5, 180);
+    void card.offsetWidth; card.style.transition = ""; stage.classList.add("on");
+    card.style.transform = T(0, 0, 1, 1, 180);
+    enterStep(false);
+  }
+  function flip(to) { if (!run) return; flipped = to === true ? true : !flipped; card.style.transform = T(0, 0, 1, 1, flipped ? 180 : 0); }
   function closeTile(played) {
-    if (st.cur == null) return;
+    if (!run) return;
+    if (typeof run.key !== "number") { var back = run.back; endRun(); dropCard(); dropPoll(); st.phase = back; st.sg = ""; publish(); render(); return; }
     var n = st.cur; if (played && st.played.indexOf(n) < 0) st.played.push(n);
-    dropPoll(); st.cur = null; st.phase = "board"; publish(); renderBar();
+    endRun(); dropPoll(); pace = {}; st.cur = null; st.phase = "board"; publish(); renderBar();
     var my = ++anim; flying = n; renderBoard(); stage.classList.remove("on");
-    var el = tileEl(n), done = function () { if (my !== anim) return; card.hidden = true; flying = null; var e2 = tileEl(n); if (e2) e2.classList.remove("hide"); };
-    if (!el || REDUCED) return done();
-    var h = homeOf(el); card.style.transform = T(h[0], h[1], h[2], h[3], 0);
+    var e = tileEl(n), done = function () { if (my !== anim) return; card.hidden = true; flying = null; var e2 = tileEl(n); if (e2) e2.classList.remove("hide"); };
+    if (!e || REDUCED) return done();
+    var h = homeOf(e); card.style.transform = T(h[0], h[1], h[2], h[3], 0);
     setTimeout(done, 680);
   }
   function setPhase(p) {
     if (passive) return;
     if (st.cur != null && st.played.indexOf(st.cur) < 0) st.played.push(st.cur);
-    dropCard(); dropPoll(); st.phase = p; st.cur = null; publish(); render();
+    endRun(); dropCard(); dropPoll(); pace = {}; st.phase = p; st.cur = null; st.sg = ""; publish(); render();
     if (p !== "lobby") fadeMusic();
   }
-  card.addEventListener("click", function () { flip(); });
+  card.addEventListener("click", function () { if (run && run.steps.length) next(); else flip(); });
   stage.addEventListener("click", function (e) { if (e.target === stage) closeTile(true); });
+
+  /* ---------- acts: the steps behind a number (the content is in acts.js) ---------- */
+  var run = null, barT = null, stepRaf = 0;
+  function stepsOf(key) { var a = typeof key === "number" ? ACTS[(S.TILES[tileAt(key)] || [])[3]] : SEGS[key]; return a && Array.isArray(a.steps) ? a.steps : []; }   /* a number's steps follow its topic, wherever it sits on the menu */
+  function startRun(key, back) { run = { key: key, steps: stepsOf(key), i: typeof key === "number" ? -1 : 0, ph: 0, sub: null, done: [], map: [], gate: null, uid: Net.rid(5), gid: {}, back: back, at: Date.now() }; }
+  function endRun() { if (!run) return; leaveStep(); run = null; st.game = null; paintStepBar(); pushSide(); }
+  function parentStep() { return run && run.i >= 0 ? run.steps[run.i] : null; }
+  function curStep() { var s = parentStep(); return s && run.sub ? s.opts[run.sub.o].steps[run.sub.j] : s; }
+  function headed(s) { return !!(s.h || s.kicker || s.sub); }
+  function phasesOf(s) {
+    if (!s) return 1;
+    if (s.k === "slide") { var n = (s.lines ? s.lines.length : 0) + (s.punch ? 1 : 0); return !s.build ? 1 : headed(s) ? n + 1 : Math.max(1, n); }
+    if (s.k === "table") return s.build ? s.rows.length + (s.foot ? 1 : 0) : 1;
+    if (s.k === "ask") return s.right != null || s.why ? 3 : 2;
+    if (s.k === "pick" || s.k === "num") return 2;
+    if (s.k === "ruin") return 3;
+    if (s.k === "reveal") return s.phrases.length * 2 + 1;
+    return 1;
+  }
+  function askId() { return run.uid + two(run.i) + (run.sub ? "s" + run.sub.o + run.sub.j : parentStep().k === "pick" ? "r" + run.done.length : ""); }
+  function votesFor(id) { return has(store.votes, id) ? store.votes[id] : {}; }
+  function tally(id, n) { var v = votesFor(id), c = [], total = 0, i; for (i = 0; i < n; i++) c.push(0); Object.keys(v).forEach(function (k) { var j = LETTERS.indexOf(v[k]); if (j > -1 && j < n) { c[j]++; total++; } }); return { c: c, total: total }; }
+  function pickLeft(s) { var out = []; s.opts.forEach(function (o, i) { if (run.done.indexOf(i) < 0) out.push(i); }); return out; }
+
+  function leaveStep() {
+    var s = curStep(); clearTimeout(barT); stopReveal();
+    if (!s) return;
+    if (s.k === "ask" || s.k === "pick" || s.k === "num") st.poll = null;
+    if (s.k === "ruin") { if (st.game && st.game.ph === 1) ruinEnd(); st.game = null; }
+  }
+  function enterStep(atEnd) {
+    var s = curStep(), last = phasesOf(s) - 1; run.ph = 0; run.at = Date.now();
+    if (s && atEnd) {
+      if (s.k === "slide" || s.k === "table" || s.k === "reveal") run.ph = last;
+      else if (s.k === "ask" || s.k === "pick" || s.k === "num") run.ph = count(votesFor(askId())) ? last : 0;     /* coming back to a question shows how the room answered */
+      else if (s.k === "ruin") run.ph = run.gid[run.i] && has(store.ruin, run.gid[run.i]) && count(store.ruin[run.gid[run.i]].res) ? 2 : 0;
+    }
+    applyPhase(true);
+  }
+  function applyPhase(entered) {
+    var s = curStep(), id, labels;
+    if (s && (s.k === "ask" || s.k === "pick")) {
+      id = askId();
+      if (s.k === "pick") { run.map = pickLeft(s); labels = run.map.map(function (i) { return s.opts[i].t; }); } else labels = s.opts;
+      labels = labels.slice(0, 6).map(function (t) { return clean(t, 80); });
+      if (!labels.length) { st.poll = null; run.ph = 1; }
+      else if (run.ph === 0) st.poll = { id: id, n: labels.length, open: true, right: "", q: clean(s.q, 200), o: labels };
+      else {
+        if (!st.poll || st.poll.id !== id) st.poll = { id: id, n: labels.length, open: false, right: "", q: clean(s.q, 200), o: labels };
+        st.poll.open = false;
+        if (run.ph === 2) { st.poll.right = s.right != null ? LETTERS.charAt(s.right) : ""; st.poll.why = clean(s.why || "", 240); st.poll.done = 1; }
+      }
+    } else if (s && s.k === "num") {
+      id = askId();
+      if (!st.poll || st.poll.id !== id) st.poll = { id: id, kind: "num", n: 0, open: true, right: "", q: clean(s.q, 200), o: [] };
+      st.poll.open = run.ph === 0;
+    } else if (s && s.k === "ruin") {
+      if (run.ph === 0) ruinNew(); else if (run.ph === 1) ruinStart(); else ruinEnd();
+    } else if (s && s.k === "reveal") revealPhase();
+    if (entered || (s && s.k === "ruin")) startBar(s);
+    renderStep(); renderPoll(); publish(); pushSide(); paintStepBar();
+  }
+  function next() {
+    if (passive || !run || !run.steps.length) return;
+    if (!flipped) flip(true);
+    var s = curStep(), p = parentStep(), left, ni;
+    if (run.gate != null) { ni = run.gate; run.gate = null; run.i = ni; run.sub = null; run.done = []; return enterStep(false); }
+    if (s && run.ph < phasesOf(s) - 1) { run.ph++; return applyPhase(false); }
+    if (run.sub) {                                                       /* inside the option the room picked */
+      if (run.sub.j + 1 < p.opts[run.sub.o].steps.length) { leaveStep(); run.sub.j++; return enterStep(false); }
+      leaveStep(); run.done.push(run.sub.o); run.sub = null; left = pickLeft(p);
+      if (left.length > 1) return enterStep(false);                      /* the room picks again from what is left */
+      if (left.length === 1) { run.sub = { o: left[0], j: 0 }; return enterStep(false); }
+      if (run.i + 1 >= run.steps.length) return enterStep(false);         /* every option has played, and nothing follows: rest on the finished list */
+    } else if (s && s.k === "pick" && pickLeft(s).length) {
+      var t = tally(askId(), run.map.length), best = 0; t.c.forEach(function (c, i) { if (c > t.c[best]) best = i; });
+      leaveStep(); run.sub = { o: run.map[best], j: 0 }; return enterStep(false);
+    }
+    ni = run.i + 1; if (ni >= run.steps.length) return;
+    leaveStep();
+    /* The steps marked encore only run if the room wants more. The card stops and asks first. */
+    if (run.steps[ni].encore && run.i >= 0 && !run.steps[run.i].encore) { run.gate = ni; startBar(null); renderStep(); renderPoll(); publish(); pushSide(); paintStepBar(); return; }
+    run.i = ni; run.sub = null; run.done = []; enterStep(false);
+  }
+  function prev() {
+    if (passive || !run || !run.steps.length) return;
+    var s = curStep();
+    if (run.gate != null) { run.gate = null; return enterStep(true); }
+    if (s && run.ph > 0 && (s.k === "slide" || s.k === "table")) { run.ph--; return applyPhase(false); }
+    if (run.sub) { leaveStep(); if (run.sub.j > 0) { run.sub.j--; return enterStep(true); } run.sub = null; return enterStep(true); }
+    if (run.i <= 0) { if (run.i === 0 && typeof run.key === "number") { leaveStep(); run.i = -1; run.ph = 0; renderStep(); renderPoll(); publish(); pushSide(); paintStepBar(); } return; }
+    leaveStep(); run.i--; run.done = []; enterStep(true);
+  }
+  /* The thin bar under a step drains over the seconds budgeted for it, then turns red. */
+  function startBar(s) {
+    /* The game keeps its own time: a minute for the rules, the game clock while it runs, nothing over the results. */
+    var bar = $("c-bar"), f = bar.firstChild, g = st.game, ruin = !!s && s.k === "ruin", secs = !s ? 0 : ruin ? (run.ph === 0 ? 60 : run.ph === 1 && g ? Math.max(1, (g.e - Date.now()) / 1000) : 0) : Number(s.secs) || 0;
+    clearTimeout(barT); bar.classList.remove("over"); f.style.transition = "none"; f.style.width = secs ? "100%" : "0";
+    if (!secs || !run || (run.ph > 0 && !ruin)) { f.style.width = "0"; return; }
+    void f.offsetWidth; f.style.transition = "width " + secs + "s linear"; f.style.width = "0";
+    barT = setTimeout(function () { bar.classList.add("over"); }, secs * 1000);
+  }
+  function stepLabel() {
+    if (!run || !run.steps.length) return "";
+    if (run.gate != null) return "Encore?";
+    if (run.i < 0) return "Title";
+    var main = run.steps.filter(function (x) { return !x.encore; }).length, s = run.steps[run.i];
+    if (s.encore) return "Encore " + (run.i - main + 1) + " / " + (run.steps.length - main);
+    return (run.i + 1) + " / " + main;
+  }
+  function stepHead(s) { return !s ? "" : clean(s.h || s.q || s.punch || (s.k === "ruin" ? "Risk of Ruin: the game" : s.k === "ruinlog" ? "Risk of Ruin: every game" : s.k === "reveal" ? "Letter reveal" : (s.lines || [""])[0]), 80).replace(/\*/g, ""); }
+  function stepInfo() {
+    if (!run) return null;
+    var s = curStep(), title = typeof run.key === "number" ? (S.TILES[tileAt(run.key)] || [0, ""])[1] : SEGS[run.key].title;
+    return { t: clean(title, 60), p: stepLabel(), h: run.gate != null ? "Encore, or next?" : run.i < 0 ? "The title card" : stepHead(s), note: s && run.gate == null ? clean(s.note || "", 400) : "", secs: s && run.gate == null ? Number(s.secs) || 0 : 0, n: run.steps.length };
+  }
+  function paintStepBar() { var on = !!(run && run.steps.length); $("st-prev").disabled = $("st-next").disabled = !on; $("st-pos").textContent = on ? stepLabel() : run ? "No steps yet" : ""; }
+  function stepDirty() { if (!stepRaf) stepRaf = requestAnimationFrame(function () { stepRaf = 0; if (run && run.gate == null) { var s = curStep(); if (s && (s.k === "ruin" || s.k === "room" || s.k === "results" || s.k === "ruinlog")) renderStep(); } }); }
+  window.addEventListener("storage", function (e) { if (e.key === RLOG) stepDirty(); });
+
+  /* ----- drawing a step ----- */
+  function renderStep() {
+    var back = $("c-back"), box = $("c-step"), s = run ? curStep() : null, stepping = !!run && (run.i >= 0 || run.gate != null);
+    back.classList.toggle("stepping", stepping); $("c-body").hidden = stepping; box.hidden = !stepping; $("c-pos").textContent = stepping ? stepLabel() : "";
+    $("c-top").textContent = stepping ? stepInfo().t : "";
+    renderPace(); box.textContent = "";
+    if (!stepping) { fitCardText(); return; }
+    if (run.gate != null) { box.appendChild(el("h2", "s-h", "Encore, or next?")); box.appendChild(el("p", "s-sub", "Shout it out.")); }
+    else if (s.k === "slide") drawSlide(box, s);
+    else if (s.k === "table") drawTable(box, s);
+    else if (s.k === "ask" || s.k === "pick") drawAsk(box, s);
+    else if (s.k === "num") drawNum(box, s);
+    else if (s.k === "ruin") drawRuin(box);
+    else if (s.k === "ruinlog") drawRuinLog(box);
+    else if (s.k === "reveal") drawReveal(box, s);
+    else if (s.k === "results") drawResults(box, s);
+    else if (s.k === "room") drawRoom(box, s);
+    else if (s.k === "chart") drawChart(box, s);
+    fitCardText();
+  }
+  var WORDS = { 12: "Twelve", 15: "Fifteen", 18: "Eighteen", 20: "Twenty", 24: "Twenty-four", 25: "Twenty-five", 30: "Thirty" };
+  function tokens(text) {
+    /* {numbers} is this board's size as a word, {mins} is the clock's length. Both follow the control bar. */
+    text = String(text).replace("{numbers}", WORDS[st.size] || String(st.size)).replace("{mins}", String(ck.mins));
+    if (text.indexOf("{kelly}") < 0) return text;
+    var c = ruinCfg(), k = function (p) { return Math.max(0, 2 * p - 100); };
+    return text.replace("{kelly}", c.mode === "ladder" ? "The math says put in about " + k(c.lo) + "% of what you have at " + c.lo + "%, up to " + k(c.hi) + "% at " + c.hi + "%." : "At " + c.p + "%, the math says put in about " + k(c.p) + "% of what you have, every time.");
+  }
+  function drawSlide(box, s) {
+    var lines = s.lines || [], shown = !s.build ? 99 : headed(s) ? run.ph : run.ph + 1, ul;
+    if (s.kicker) box.appendChild(rich(el("p", "s-kick"), s.kicker));
+    if (s.h) box.appendChild(rich(el("h2", "s-h"), tokens(s.h)));
+    if (s.sub) box.appendChild(rich(el("p", "s-sub"), tokens(s.sub)));
+    if (lines.length) { ul = el("ul", "s-lines"); lines.forEach(function (t, i) { ul.appendChild(rich(el("li", i < shown ? "" : "off"), tokens(t))); }); box.appendChild(ul); }
+    if (s.punch) box.appendChild(rich(el("p", "s-punch" + (lines.length < shown ? "" : " off")), s.punch));
+  }
+  function drawTable(box, s) {
+    var t = el("table", "s-table"), shown = s.build ? run.ph + 1 : 99, tr, body = el("tbody");
+    if (s.h) box.appendChild(rich(el("h2", "s-h"), s.h));
+    if (s.head) { tr = el("tr"); s.head.forEach(function (c) { tr.appendChild(el("th", "", c)); }); var th = el("thead"); th.appendChild(tr); t.appendChild(th); }
+    s.rows.forEach(function (r, i) { tr = el("tr", i < shown ? "" : "off"); r.forEach(function (c) { tr.appendChild(el("td", "", c)); }); body.appendChild(tr); });
+    t.appendChild(body);
+    if (s.foot) { tr = el("tr", s.rows.length < shown ? "" : "off"); s.foot.forEach(function (c) { tr.appendChild(el("td", "", c)); }); var tf = el("tfoot"); tf.appendChild(tr); t.appendChild(tf); }
+    box.appendChild(t);
+  }
+  function drawAsk(box, s) {
+    var p = st.poll, pick = s.k === "pick", labels = pick ? run.map.map(function (i) { return s.opts[i].t; }) : s.opts, t = tally(askId(), labels.length), max = 1, wrap = el("div", "s-opts"), win = -1;
+    t.c.forEach(function (c, i) { max = Math.max(max, c); if (pick && run.ph > 0 && (win < 0 || c > t.c[win])) win = i; });
+    box.appendChild(rich(el("h2", "s-q"), s.q));
+    labels.forEach(function (label, i) {
+      var row = el("div", "s-opt" + ((run.ph === 2 && s.right === i) || win === i ? " right" : "")), fill = el("span", "fill"), L = el("span", "L", LETTERS.charAt(i)), n = el("span", "n", run.ph > 0 ? String(t.c[i]) : "");
+      L.style.setProperty("--oc", OC[i]); fill.style.width = run.ph > 0 ? (100 * t.c[i] / max) + "%" : "0";
+      row.appendChild(fill); row.appendChild(L); row.appendChild(el("span", "", label)); row.appendChild(n); wrap.appendChild(row);
+    });
+    if (pick) run.done.forEach(function (i) { wrap.appendChild(el("div", "s-opt gone", s.opts[i].t)); });
+    box.appendChild(wrap);
+    if (s.why) box.appendChild(el("p", "s-why" + (run.ph === 2 ? "" : " off"), s.why));
+    box.appendChild(el("p", "s-status", !labels.length ? "That's all of them." : run.ph === 0 ? "Answer on your phone \u00b7 " + t.total + (t.total === 1 ? " answer" : " answers") : t.total + (t.total === 1 ? " answer" : " answers")));
+  }
+  function drawNum(box, s) {
+    var v = votesFor(askId()), rows = [], stats, chips, i, step;
+    Object.keys(v).forEach(function (cid) { if (typeof v[cid] === "number") rows.push({ v: v[cid], name: has(store.people, cid) ? store.people[cid].name : "" }); });
+    rows.sort(function (a, b) { return a.v - b.v; });
+    box.appendChild(rich(el("h2", "s-q"), s.q));
+    if (run.ph === 0) { box.appendChild(el("p", "s-status", "Type it on your phone \u00b7 " + rows.length + " in")); return; }
+    if (!rows.length) { box.appendChild(el("p", "s-sub", "Nobody answered.")); return; }
+    var lo = rows[0], hi = rows[rows.length - 1], n = rows.length, med = n % 2 ? rows[(n - 1) / 2].v : Math.round((rows[n / 2 - 1].v + rows[n / 2].v) / 2);
+    stats = el("div", "s-stats"); stat(stats, "Lowest" + (lo.name ? ": " + lo.name : ""), money(lo.v)); stat(stats, "Typical", money(med)); stat(stats, "Highest" + (hi.name ? ": " + hi.name : ""), money(hi.v)); box.appendChild(stats);
+    chips = el("div", "s-chips"); step = Math.max(1, n / 28);
+    for (i = 0; i < n && chips.childNodes.length < 28; i = Math.max(i + 1, Math.round(chips.childNodes.length * step))) chips.appendChild(el("span", "", money(rows[Math.min(n - 1, i)].v)));
+    box.appendChild(chips); box.appendChild(el("p", "s-status", n + (n === 1 ? " answer" : " answers") + (n > 28 ? ", a sample shown from lowest to highest" : ", lowest to highest")));
+  }
+  function drawResults(box, s) {
+    var asks = [], scores = {}, scored = 0, rows = el("div", "s-rows");
+    run.steps.forEach(function (x, i) { if (i < run.i && x.k === "ask") asks.push({ s: x, id: run.uid + two(i) }); });
+    box.appendChild(el("h2", "s-h", s.h || "Results"));
+    asks.forEach(function (a) {
+      var t = tally(a.id, a.s.opts.length), v = votesFor(a.id), row = el("div", "s-row"), parts = [];
+      a.s.opts.forEach(function (o, i) { parts.push(LETTERS.charAt(i) + " " + (t.total ? Math.round(100 * t.c[i] / t.total) : 0) + "%"); });
+      row.appendChild(el("span", "", a.s.q)); row.appendChild(el("span", a.s.right != null ? "ok" : "", parts.join("  ") + (a.s.right != null ? "  \u2713 " + LETTERS.charAt(a.s.right) : "")));
+      rows.appendChild(row);
+      if (a.s.right != null) { scored++; Object.keys(v).forEach(function (cid) { if (!has(scores, cid)) scores[cid] = 0; if (v[cid] === LETTERS.charAt(a.s.right)) scores[cid]++; }); }
+    });
+    box.appendChild(rows);
+    if (scored) {
+      var best = 0, names = [], anon = 0; Object.keys(scores).forEach(function (c) { best = Math.max(best, scores[c]); });
+      Object.keys(scores).forEach(function (c) { if (scores[c] === best) { var n = has(store.people, c) ? store.people[c].name : ""; if (n) names.push(n); else anon++; } });
+      if (best > 0) box.appendChild(el("p", "s-why", "Most right (" + best + " of " + scored + "): " + names.slice(0, 6).join(", ") + (names.length > 6 ? ", and " + (names.length - 6 + anon) + " more" : anon ? (names.length ? ", and " : "") + anon + " anonymous" : "")));
+    }
+    if (!asks.length) box.appendChild(el("p", "s-sub", "No questions were asked yet."));
+  }
+  function drawRoom(box, s) {
+    var qs = S.SURVEY.filter(function (q) { return q.type === "level"; }), n = count(store.surveys), shades = ["#DCE8DF", "#B5D6C1", "#86C3A0", "#4FAE7C", "#1F8F5C"];
+    box.appendChild(el("h2", "s-h", s.h || "Who's in the room"));
+    qs.forEach(function (q) {
+      var c = [0, 0, 0, 0, 0], tot = 0, row = el("div", "s-lv"), t = el("div", "t");
+      Object.keys(store.surveys).forEach(function (k) { var j = "ABCDE".indexOf(store.surveys[k].a[q.id] || "-"); if (j > -1) { c[j]++; tot++; } });
+      c.forEach(function (v, j) { if (!v) return; var i = el("i", "", "ABCDE".charAt(j)); i.style.flex = v + " 0 0"; i.style.background = shades[j]; if (j > 2) i.style.color = "#fff"; t.appendChild(i); });
+      row.appendChild(el("span", "", q.label.replace(/^[^:]*:\s*/, "").replace(/^./, function (ch) { return ch.toUpperCase(); }))); row.appendChild(t); row.appendChild(el("b", "", String(tot)));
+      box.appendChild(row);
+    });
+    box.appendChild(el("p", "s-status", !qs.length ? "The survey has no level questions." : n ? "A: " + (qs[0].low || "low").toLowerCase() + ". E: " + (qs[0].high || "high").toLowerCase() + ". " + n + (n === 1 ? " survey in." : " surveys in.") : "No surveys in yet. Set Survey to the full survey before people join."));
+  }
+  /* The 20-year plan's sliding scale: years to three milestones, by savings rate, at one rate of return. */
+  function drawChart(box, s) {
+    var r = 0.07, W = 1000, H = 470, L = 86, R = 24, Tp = 16, B = 74, x0 = 5, x1 = 75, y1 = 50, NS = "http://www.w3.org/2000/svg";
+    function sv(tag, at, text) { var e = document.createElementNS(NS, tag); Object.keys(at).forEach(function (k) { e.setAttribute(k, at[k]); }); if (text != null) e.textContent = text; return e; }
+    function X(p) { return L + (p - x0) / (x1 - x0) * (W - L - R); } function Y(y) { return H - B - Math.min(y, y1) / y1 * (H - B - Tp); }
+    var fns = [["4% of your balance covers spending", "#8C2F3D", function (q) { return Math.log(1 + r * (1 - q) / (0.04 * q)) / Math.log(1 + r); }],
+      ["Your growth covers your spending", "#1F6B4F", function (q) { return Math.log(1 / q) / Math.log(1 + r); }],
+      ["Your balance equals a year of pay", "#235A8C", function (q) { return Math.log(1 + r / q) / Math.log(1 + r); }]];
+    var g = sv("svg", { viewBox: "0 0 " + W + " " + H, "class": "s-chart", role: "img", "aria-label": "Years to each milestone by savings rate, at a 7% return" }), p, y, d;
+    for (y = 0; y <= y1; y += 10) { g.appendChild(sv("line", { x1: L, x2: W - R, y1: Y(y), y2: Y(y), stroke: "#C9D1C6", "stroke-width": 1.5 })); g.appendChild(sv("text", { x: L - 14, y: Y(y) + 8, "text-anchor": "end", "font-size": 24, fill: "#55645B" }, String(y))); }
+    for (p = 10; p <= 70; p += 10) g.appendChild(sv("text", { x: X(p), y: H - B + 32, "text-anchor": "middle", "font-size": 24, fill: "#55645B" }, p + "%"));
+    g.appendChild(sv("text", { x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle", "font-size": 24, "font-weight": 700, fill: "#15231C" }, "Share of pay you invest"));
+    g.appendChild(sv("text", { x: 24, y: (H - B + Tp) / 2, "text-anchor": "middle", "font-size": 24, "font-weight": 700, fill: "#15231C", transform: "rotate(-90 24 " + (H - B + Tp) / 2 + ")" }, "Years"));
+    g.appendChild(sv("line", { x1: X(25), x2: X(25), y1: Y(0), y2: Y(y1), stroke: "#15231C", "stroke-width": 2, "stroke-dasharray": "7 7" }));
+    fns.forEach(function (f, i) {
+      d = ""; for (p = x0; p <= x1; p += 1) d += (d ? " L" : "M") + X(p).toFixed(1) + " " + Y(f[2](p / 100)).toFixed(1);
+      g.appendChild(sv("path", { d: d, fill: "none", stroke: f[1], "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+      var at25 = f[2](0.25), ly = 44 + i * 42;
+      g.appendChild(sv("circle", { cx: X(25), cy: Y(at25), r: 10, fill: f[1], stroke: "#F2F4EE", "stroke-width": 3 }));
+      g.appendChild(sv("text", { x: X(25) + 18, y: Y(at25) - 12, "font-size": 28, "font-weight": 700, fill: f[1] }, at25.toFixed(1)));
+      g.appendChild(sv("line", { x1: 500, x2: 546, y1: ly - 8, y2: ly - 8, stroke: f[1], "stroke-width": 6, "stroke-linecap": "round" }));
+      g.appendChild(sv("text", { x: 560, y: ly, "font-size": 23, "font-weight": 700, fill: f[1] }, f[0]));
+    });
+    if (s.h) box.appendChild(el("p", "s-kick", s.h + " \u00b7 at a 7% return \u00b7 the dots are a 25% savings rate"));
+    box.appendChild(g);
+  }
+
+  /* ----- the letter reveal (Speed Run) ----- */
+  var rv = null, rvT = null;
+  function stopReveal() { clearInterval(rvT); rvT = null; }
+  function revealPhase() {
+    var s = curStep(), N = s.phrases.length, p = Math.floor(run.ph / 2), solved = run.ph % 2 === 1, i, order = [];
+    stopReveal();
+    if (!rv || rv.i !== run.i || rv.uid !== run.uid) rv = { i: run.i, uid: run.uid, t0: 0, end: 0, p: -1, on: {} };
+    if (run.ph >= N * 2) { if (!rv.end) rv.end = Date.now(); return; }
+    if (!rv.t0) rv.t0 = Date.now(); rv.end = 0;
+    if (rv.p !== p) { rv.p = p; rv.on = {}; }
+    var text = s.phrases[p];
+    if (solved) { for (i = 0; i < text.length; i++) rv.on[i] = 1; return; }
+    for (i = 0; i < text.length; i++) if (/[a-z0-9]/i.test(text.charAt(i)) && !rv.on[i]) order.push(i);
+    for (i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+    rvT = setInterval(function () {
+      if (!order.length || !run || curStep() !== s) return stopReveal();
+      rv.on[order.pop()] = 1; paintReveal();
+    }, Number(S.REVEAL_MS) || 700);
+  }
+  function drawReveal(box, s) {
+    var N = s.phrases.length, p = Math.min(N - 1, Math.floor(run.ph / 2)), top = el("div", "s-rv-top");
+    if (run.ph >= N * 2) {
+      box.appendChild(el("p", "s-kick", "Speed run")); box.appendChild(el("h2", "s-h", N + " in " + mmss(((rv && rv.end ? rv.end : Date.now()) - (rv && rv.t0 ? rv.t0 : Date.now())) / 1000)));
+      var ul = el("ul", "s-lines"); ul.style.fontSize = "calc(min(3.1vh, 2vw) * var(--ck, 1))"; ul.style.gridTemplateColumns = "1fr 1fr"; ul.style.maxWidth = "none";
+      s.phrases.forEach(function (t, i) { ul.appendChild(el("li", "", (i + 1) + ". " + t)); }); box.appendChild(ul); return;
+    }
+    top.appendChild(el("p", "s-kick", (s.cat || "Phrase") + " " + (p + 1) + " of " + N)); var w = el("p", "s-status"); w.id = "rv-clock"; top.appendChild(w); box.appendChild(top);
+    var board = el("div", "s-board"); board.id = "rv-board";
+    s.phrases[p].split(" ").forEach(function (word, wi, all) {
+      var we = el("div", "s-word"), base = all.slice(0, wi).join(" ").length + (wi ? 1 : 0);
+      word.split("").forEach(function (ch, ci) { var c = el("span", "s-let" + (/[a-z0-9]/i.test(ch) ? "" : " p")); c.dataset.i = base + ci; c.dataset.c = ch; we.appendChild(c); });
+      board.appendChild(we);
+    });
+    box.appendChild(board); paintReveal();
+  }
+  function paintReveal() {
+    var b = $("rv-board"), w = $("rv-clock"); if (!b || !rv) return;
+    [].forEach.call(b.querySelectorAll(".s-let"), function (c) { var on = c.classList.contains("p") || rv.on[c.dataset.i]; c.textContent = on ? c.dataset.c : ""; if (!c.classList.contains("p")) c.classList.toggle("on", !!on); });
+    if (w) w.textContent = mmss(Math.floor((Date.now() - rv.t0) / 1000));
+  }
+
+  /* ----- Risk of Ruin: the phones play, the screen keeps score ----- */
+  function ruinCfg() {
+    var d = S.RUIN || {}, c = store.rcfg || {}, num = function (v, lo, hi, def) { v = Math.round(Number(v)); return v >= lo && v <= hi ? v : def; };
+    return { start: num(d.start, 1, 1000000, 100), bets: num(c.bets, 1, 40, num(d.bets, 1, 40, 10)), secs: num(c.secs, 20, 900, num(d.secs, 20, 900, 120)),
+      mode: d.mode === "ladder" ? "ladder" : "same", p: num(c.p, 1, 99, num(d.p, 1, 99, 55)), lo: num(d.lo, 1, 99, 51), hi: num(d.hi, 1, 99, 60) };
+  }
+  function ruinOdds(c, seed) {
+    var od = [], i, h = 7, j, t;
+    if (c.mode !== "ladder") { for (i = 0; i < c.bets; i++) od.push(c.p); return od; }
+    for (i = 0; i < c.bets; i++) od.push(Math.round(c.lo + (c.hi - c.lo) * (c.bets > 1 ? i / (c.bets - 1) : 0)));
+    for (i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;     /* the same shuffle on every phone */
+    for (i = od.length - 1; i > 0; i--) { h = (h * 1664525 + 1013904223) >>> 0; j = h % (i + 1); t = od[i]; od[i] = od[j]; od[j] = t; }
+    return od;
+  }
+  function ruinNew() {
+    var c = ruinCfg(), id = Net.rid(8), keys;
+    st.game = { id: id, k: "ruin", s: c.start, od: ruinOdds(c, id), secs: c.secs, b: 0, e: 0, ph: 0 };
+    store.ruin[id] = { at: Date.now(), cfg: c, res: {} }; run.gid[run.i] = id;
+    keys = Object.keys(store.ruin).sort(function (a, b) { return store.ruin[a].at - store.ruin[b].at; });
+    while (keys.length > 12) delete store.ruin[keys.shift()];               /* this show keeps its last dozen games. The all-time record keeps the totals. */
+  }
+  function ruinStart() { var g = st.game; if (!g) return ruinNew(); g.ph = 1; g.b = Date.now() + 3500; g.e = g.b + g.secs * 1000; }
+  function ruinEnd() {
+    var g = st.game, id = run.gid[run.i];
+    if (!g && id && has(store.ruin, id)) { var c = store.ruin[id].cfg; g = st.game = { id: id, k: "ruin", s: c.start, od: ruinOdds(c, id), secs: c.secs, b: 0, e: 1, ph: 2 }; }
+    if (!g) return; g.ph = 2; if (!g.e || Date.now() < g.e) g.e = Date.now(); ruinLog(g.id);
+  }
+  function ruinIn(cid, name, m) {
+    var g = st.game; if (!g || g.k !== "ruin" || m.id !== g.id || !has(store.ruin, g.id) || g.ph < 1) return;
+    var G = store.ruin[g.id], i = m.i | 0, b = Math.round(Number(m.b)), d = [0, 1, 2, 3].indexOf(m.d) > -1 ? m.d : 0, r;
+    if (i < 0 || i > g.od.length || !isFinite(b) || b < 0 || b > 1e12) return;
+    if (!has(G.res, cid)) { if (count(G.res) >= 5000) return; G.res[cid] = { name: name, i: 0, b: g.s, d: 0, h: null }; }
+    r = G.res[cid];
+    if ((r.d && !d) || (i < r.i && !d)) return;                              /* a late progress note never undoes a newer one, or a final */
+    r.name = name; r.i = i; r.b = b; r.d = d;
+    if (Array.isArray(m.h)) { r.h = []; m.h.slice(0, g.od.length).forEach(function (x) { x = Math.round(Number(x)); if (isFinite(x) && Math.abs(x) <= 1e12) r.h.push(x); }); }
+    save(); if (g.ph === 2) ruinLog(g.id); stepDirty();
+  }
+  function ruinSum(id) {
+    var G = store.ruin[id], s = G.cfg.start, rows = [], out, fin;
+    Object.keys(G.res).forEach(function (k) { rows.push(G.res[k]); });
+    fin = rows.map(function (r) { return r.b; }).sort(function (a, b) { return a - b; });
+    out = { id: id, at: G.at, room: store.room, n: rows.length, start: s, bets: G.cfg.bets, secs: G.cfg.secs, odds: G.cfg.mode === "ladder" ? G.cfg.lo + "-" + G.cfg.hi : String(G.cfg.p),
+      broke: 0, down: 0, up: 0, med: fin.length ? (fin.length % 2 ? fin[(fin.length - 1) / 2] : Math.round((fin[fin.length / 2 - 1] + fin[fin.length / 2]) / 2)) : 0, best: 0, bestName: "", allin: 0, allinBroke: 0, playing: 0, bk: [0, 0, 0, 0, 0, 0] };
+    rows.forEach(function (r) {
+      var b = r.b, all = false, was = s;
+      if (!r.d) out.playing++;
+      if (b < 1) { out.broke++; out.bk[0]++; } else if (b <= s / 2) out.bk[1]++; else if (b < s) out.bk[2]++; else if (b === s) out.bk[3]++; else if (b < 2 * s) out.bk[4]++; else out.bk[5]++;
+      if (b < s) out.down++; else if (b > s) out.up++;
+      if (b > out.best) { out.best = b; out.bestName = r.name || "Anonymous"; }
+      (r.h || []).forEach(function (x) { if (was > 0 && Math.abs(x) >= was) all = true; was += x; });
+      if (all) { out.allin++; if (b < 1) out.allinBroke++; }
+    });
+    return out;
+  }
+  /* Every game is added to a record that outlives the show, so the statistics build up over time. */
+  function ruinAll() { var a = null; try { a = JSON.parse(localStorage.getItem(RLOG)); } catch (e) {} return Array.isArray(a) ? a.filter(function (x) { return x && typeof x === "object" && typeof x.id === "string"; }) : []; }
+  function ruinLog(id) {
+    if (passive || !has(store.ruin, id)) return;
+    var sum = ruinSum(id), all = ruinAll().filter(function (x) { return x.id !== id; });
+    delete sum.playing; if (sum.n) all.push(sum); while (all.length > 400) all.shift();
+    try { localStorage.setItem(RLOG, JSON.stringify(all)); } catch (e) {}
+  }
+  var BK = [["Broke", "#C24A4A"], ["Lost half or more", "#D98A4E"], ["Lost some", "#E0B25A"], ["Broke even", "#8A968F"], ["Made money", "#7CC49B"], ["Doubled or better", "#1F8F5C"]];
+  function hist(box, bk) {
+    var max = 1, wrap = el("div", "s-hist"); bk.forEach(function (v) { max = Math.max(max, v); });
+    bk.forEach(function (v, i) { var r = el("div", "r"), t = el("div", "t"), f = el("div", "f"); f.style.width = (100 * v / max) + "%"; f.style.setProperty("--c", BK[i][1]); t.appendChild(f); r.appendChild(el("span", "", BK[i][0])); r.appendChild(t); r.appendChild(el("b", "", String(v))); wrap.appendChild(r); });
+    box.appendChild(wrap);
+  }
+  function stat(wrap, label, value) { var d = el("div"); d.appendChild(el("b", "", value)); d.appendChild(document.createTextNode(label)); wrap.appendChild(d); }
+  function drawRuin(box) {
+    var g = st.game, c, sum, stats, left, ul;
+    if (!g) return;
+    c = has(store.ruin, g.id) ? store.ruin[g.id].cfg : ruinCfg(); sum = ruinSum(g.id);
+    if (g.ph === 0) {
+      box.appendChild(el("p", "s-kick", "The game")); box.appendChild(el("h2", "s-h", "You have " + money(g.s) + "."));
+      ul = el("ul", "s-lines");
+      [g.od.length + (g.od.length === 1 ? " investment." : " investments."), c.mode === "ladder" ? "The odds run from " + c.lo + "% to " + c.hi + "%. You see them before you bet." : "Each one wins " + c.p + "% of the time.",
+        "Win, and you double what you put in. Lose, and it's gone.", "Maximize your winnings."].forEach(function (t) { ul.appendChild(el("li", "", t)); });
+      box.appendChild(ul); box.appendChild(el("p", "s-status", mmss(g.secs) + " on the clock. It's on your phone.")); return;
+    }
+    if (g.ph === 1) {
+      left = (g.e - Date.now()) / 1000; var lead = (g.b - Date.now()) / 1000, big = el("p", "s-big", lead > 0 ? String(Math.ceil(lead)) : mmss(left)); big.id = "ru-clock";
+      box.appendChild(el("p", "s-kick", lead > 0 ? "Get ready" : "Risk of Ruin")); box.appendChild(big);
+      stats = el("div", "s-stats"); stat(stats, "Playing", String(sum.playing)); stat(stats, "Finished", String(sum.n - sum.playing - sum.broke)); stat(stats, "Broke", String(sum.broke)); box.appendChild(stats); return;
+    }
+    box.appendChild(el("h2", "s-h", !sum.n ? "No results came in." : sum.broke === 0 ? "Nobody went broke." : sum.broke + " of " + sum.n + " went broke."));
+    if (!sum.n) return;
+    hist(box, sum.bk);
+    stats = el("div", "s-stats"); stat(stats, "Typical finish", money(sum.med)); stat(stats, "Best: " + sum.bestName, money(sum.best)); stat(stats, "Lost money", sum.down + " of " + sum.n);
+    if (sum.allin) stat(stats, "Bet it all at least once", sum.allin + ", and " + sum.allinBroke + " went broke");
+    box.appendChild(stats);
+  }
+  function drawRuinLog(box) {
+    var all = ruinAll(), n = 0, broke = 0, down = 0, bk = [0, 0, 0, 0, 0, 0], stats;
+    all.forEach(function (x) { n += x.n | 0; broke += x.broke | 0; down += x.down | 0; if (Array.isArray(x.bk)) x.bk.forEach(function (v, i) { if (i < 6) bk[i] += v | 0; }); });
+    box.appendChild(el("p", "s-kick", "Every game so far")); box.appendChild(el("h2", "s-h", !n ? "No games on record yet." : Math.round(100 * broke / n) + "% went broke."));
+    if (!n) return;
+    hist(box, bk);
+    stats = el("div", "s-stats"); stat(stats, "Games", String(all.length)); stat(stats, "Players", String(n)); stat(stats, "Lost money", Math.round(100 * down / n) + "%"); box.appendChild(stats);
+  }
+  function tickStep() {
+    var g = st.game, s = run ? curStep() : null, c;
+    if (g && g.ph === 1 && s && s.k === "ruin" && run.gate == null) {
+      if (Date.now() > g.e + 2000) return next();                           /* time is up: two seconds for the last results to land, then the results */
+      c = $("ru-clock"); if (c) { var lead = (g.b - Date.now()) / 1000; if ((lead > 0) !== (c.dataset.lead === "1")) { renderStep(); c = $("ru-clock"); } if (c) { c.dataset.lead = lead > 0 ? "1" : "0"; c.textContent = lead > 0 ? String(Math.ceil(lead)) : mmss((g.e - Date.now()) / 1000); } }
+    }
+    if (rv && $("rv-clock") && s && s.k === "reveal" && run.ph < s.phrases.length * 2) $("rv-clock").textContent = mmss(Math.floor((Date.now() - rv.t0) / 1000));
+  }
+  setInterval(tickStep, 250);
+
+  /* ----- pace: what the room's Slow down, Speed up, and Next buttons say right now ----- */
+  var paceRaf = 0;
+  function paceCounts() {
+    var s = 0, f = 0, n = 0, now = Date.now();
+    Object.keys(pace).forEach(function (k) { var p = pace[k]; if (p.v === "n") { if (st.cur != null && p.k === st.cur) n++; } else if (now - p.at < 90000) { if (p.v === "s") s++; else f++; } });
+    return [s, f, n];
+  }
+  function renderPace() {
+    var e = $("c-pace"), c = paceCounts(), need = Math.max(3, Math.ceil(count(store.people) / 2)), hot = c[2] >= need, on = !!run && (c[0] || c[1] || c[2]);
+    e.hidden = !on; e.classList.toggle("hot", hot); e.textContent = "";
+    if (!on) return;
+    if (hot) { e.textContent = "The room says next! " + c[2]; return; }
+    [["Slow down", c[0]], ["Speed up", c[1]], ["Next", c[2]]].forEach(function (x, i) { if (!x[1]) return; if (e.childNodes.length) e.appendChild(document.createTextNode(" \u00b7 ")); e.appendChild(document.createTextNode(x[0] + " ")); e.appendChild(el("b", "", String(x[1]))); });
+  }
+  function paceDirty() { if (!paceRaf) paceRaf = requestAnimationFrame(function () { paceRaf = 0; renderPace(); pushSide(); }); }
+  setInterval(function () { if (count(pace)) paceDirty(); }, 5000);             /* Slow down and Speed up fade after a minute and a half */
 
   /* ---------- polls ---------- */
   var pollRaf = 0, optsFor = null, barsFor = null, pollN = 4;
-  function pollDirty() { if (!pollRaf) pollRaf = requestAnimationFrame(function () { pollRaf = 0; renderPoll(); }); }
-  function pollStart(n) { n = Math.max(2, Math.min(6, Math.round(n) || pollN)); st.poll = { id: Net.rid(8), n: n, open: true, right: "" }; publish(); renderPoll(); }
-  function pollLock() { if (st.poll && st.poll.open) { st.poll.open = false; publish(); renderPoll(); } }
-  function pollRight(c) { var p = st.poll; if (!p || (c !== "" && (c.length !== 1 || LETTERS.indexOf(c) < 0 || LETTERS.indexOf(c) >= p.n))) return; p.open = false; p.right = c; publish(); renderPoll(); }   /* naming the answer also locks the poll */
-  function pollClear() { if (st.poll) { st.poll = null; publish(); renderPoll(); } }
+  function pollDirty() { if (!pollRaf) pollRaf = requestAnimationFrame(function () { pollRaf = 0; renderPoll(); if (st.poll && st.poll.q && run) renderStep(); }); }
+  function scripted() { return !!(st.poll && st.poll.q); }
+  function pollStart(n) { if (scripted()) return; n = Math.max(2, Math.min(6, Math.round(n) || pollN)); st.poll = { id: Net.rid(8), n: n, open: true, right: "" }; publish(); renderPoll(); }
+  function pollLock() { if (scripted()) { if (run && run.ph === 0) next(); return; } if (st.poll && st.poll.open) { st.poll.open = false; publish(); renderPoll(); } }
+  function pollRight(c) { var p = st.poll; if (scripted() || !p || (c !== "" && (c.length !== 1 || LETTERS.indexOf(c) < 0 || LETTERS.indexOf(c) >= p.n))) return; p.open = false; p.right = c; publish(); renderPoll(); }   /* naming the answer also locks the poll */
+  function pollClear() { if (scripted()) return; if (st.poll) { st.poll = null; publish(); renderPoll(); } }
   function renderPoll() {
-    var p = st.poll, bc = document.body.classList, rights = $("p-rights"), key = p ? p.id + ":" + p.n : "", i;
+    var p = scripted() ? null : st.poll, bc = document.body.classList, rights = $("p-rights"), key = p ? p.id + ":" + p.n : "", i;   /* a card's own question draws itself on the card */
     $("poll").hidden = !p; bc.toggle("poll-open", !!p && p.open); bc.toggle("poll-bars", !!p && !p.open); bc.toggle("poll-many", !!p && p.n > 4);
-    $("p-start").classList.toggle("on", !!p && p.open); $("p-close").disabled = !(p && p.open); $("p-clear").disabled = !p;
+    $("p-start").classList.toggle("on", !!p && p.open); $("p-start").disabled = scripted(); $("p-close").disabled = !(p && p.open); $("p-clear").disabled = !p;
     var want = p ? p.n : pollN;
     if (want !== optsFor) {                                                /* one button per answer: a single click names the right one */
       optsFor = want; rights.textContent = "";
@@ -540,7 +1094,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   function buildMsg(m) {
     var d = document.createElement("div"), w = document.createElement("div"), t = document.createElement("div"), act = document.createElement("div"), show = document.createElement("button"), clr = document.createElement("button");
     d.className = "msg"; w.className = "who"; t.className = "txt"; act.className = "act";
-    w.textContent = (m.name || "Anonymous") + (m.tag ? " · " + m.tag : ""); t.textContent = m.text; clr.textContent = "Clear";
+    w.textContent = (m.name || "Anonymous") + (m.tag ? " \u00b7 " + m.tag : ""); t.textContent = m.text; clr.textContent = "Clear";
     show.addEventListener("click", function () { store.feat = store.feat === m.id ? null : m.id; save(); renderInbox(); renderFeat(); });
     clr.addEventListener("click", function () { forget(m.id); });
     act.appendChild(show); act.appendChild(clr); d.appendChild(w); d.appendChild(t); d.appendChild(act); d._show = show;
@@ -569,9 +1123,9 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   /* ---------- clock: survives a reload ---------- */
   function clockLeft() { return ck.endsAt ? Math.max(0, Math.ceil((ck.endsAt - Date.now()) / 1000)) : ck.left; }
   function showClock() {
-    var s = clockLeft(), el = $("clock");
+    var s = clockLeft(), e = $("clock");
     if (ck.endsAt && s === 0) { ck.endsAt = 0; ck.left = 0; publish(); }
-    el.textContent = two(Math.floor(s / 60)) + ":" + two(s % 60); el.classList.toggle("zero", s === 0);
+    e.textContent = two(Math.floor(s / 60)) + ":" + two(s % 60); e.classList.toggle("zero", s === 0);
     $("ck-go").textContent = ck.endsAt ? "Pause" : "Start";
   }
   function clockToggle() { if (ck.endsAt) { ck.left = clockLeft(); ck.endsAt = 0; } else if (ck.left > 0) ck.endsAt = Date.now() + ck.left * 1000; showClock(); publish(); }
@@ -623,6 +1177,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   $("mu-play").addEventListener("click", musicToggle);
   $("mu-next").addEventListener("click", function () { playSong(at + 1); });
   $("mu-vol").addEventListener("input", function () { stopFade(); audio.volume = Number(this.value); });
+  $("mu-vol").addEventListener("change", function () { this.blur(); });           /* so the arrow keys go back to the slides, not the volume */
   $("mu-clear").addEventListener("click", function () {
     if (!confirm("Remove every song from this page? The files on your computer are not touched.")) return;
     stopFade(); audio.pause(); audio.removeAttribute("src"); songs.forEach(function (s) { URL.revokeObjectURL(s.url); }); songs = []; at = -1;
@@ -639,7 +1194,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   function closePop() { var a = document.activeElement; pop.hidden = true; popFor = null; if (a && a !== document.body && a.blur) a.blur(); }   /* and hand the keyboard back to the show */
   function menu(id, options, get, set) {
     var b = $(id);
-    function paint() { var v = get(), lab = ""; options.forEach(function (o) { if (o[0] === v) lab = o[1]; }); b.textContent = lab + " \u25BE"; }
+    function paint() { var v = get(), lab = ""; options.forEach(function (o) { if (o[0] === v) lab = o[1]; }); b.textContent = (lab || String(v)) + " \u25BE"; }
     b.addEventListener("click", function (e) {
       e.stopPropagation(); if (popFor === id) return closePop();
       pop.textContent = ""; popFor = id;
@@ -655,16 +1210,29 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   function paintMenus() { paints.forEach(function (f) { f(); }); }
   document.addEventListener("click", function (e) { if (popFor && !pop.contains(e.target)) closePop(); });
   menu("m-survey", [["one", "One question"], ["optional", "Full survey, optional"], ["required", "Full survey, required"], ["off", "No survey"]], function () { return st.survey; }, function (v) { st.survey = v; publish(); });
-  menu("m-size", [12, 18, 24, 30, S.TILES.length].filter(function (n, i, a) { return n <= S.TILES.length && a.indexOf(n) === i; }).map(function (n) { return [n, n + " numbers"]; }), function () { return st.size; }, function (n) {
+  menu("m-size", [12, 15, 18, 20, 24, 25, 30, S.TILES.length].filter(function (n, i, a) { return n <= S.TILES.length && a.indexOf(n) === i; }).map(function (n) { return [n, n + " numbers"]; }), function () { return st.size; }, function (n) {
     if (st.cur != null && tileAt(st.cur) >= n) closeTile(false);
     st.size = n; publish(); renderBoard();
   });
   menu("m-mins", [30, 45, 60, 90].map(function (n) { return [n, n + " min"]; }), function () { return ck.mins; }, function (n) { ck.mins = n; clockReset(); });
   menu("m-pn", [[2, "A-B"], [3, "A-C"], [4, "A-D"], [5, "A-E"], [6, "A-F"]], function () { return pollN; }, function (n) { pollN = n; renderPoll(); });
+  /* Risk of Ruin settings. A change takes hold on the next game, or right away if the rules are still on screen. */
+  function ruinSet(k, v) {
+    store.rcfg[k] = v; save();
+    var s = run ? curStep() : null; if (s && s.k === "ruin" && run.gate == null && run.ph === 0) { if (st.game && has(store.ruin, st.game.id)) delete store.ruin[st.game.id]; applyPhase(false); }
+  }
+  menu("m-rbets", [5, 10, 15, 20, 30].map(function (n) { return [n, n + " bets"]; }), function () { return ruinCfg().bets; }, function (n) { ruinSet("bets", n); });
+  menu("m-rodds", [[52, "52% each"], [55, "55% each"], [60, "60% each"]], function () { return ruinCfg().p; }, function (n) { ruinSet("p", n); });
+  menu("m-rsecs", [[60, "1 min"], [90, "1:30"], [120, "2 min"], [180, "3 min"], [300, "5 min"]], function () { return ruinCfg().secs; }, function (n) { ruinSet("secs", n); });
   $("go-lobby").addEventListener("click", function () { setPhase("lobby"); });
   $("go-board").addEventListener("click", function () { setPhase("board"); });
+  $("go-exit").addEventListener("click", function () { setPhase("exit"); });
+  $("go-welcome").addEventListener("click", function () { openSeg("welcome"); });
+  $("go-finale").addEventListener("click", function () { openSeg("finale"); });
+  $("go-thanks").addEventListener("click", function () { openSeg("thanks"); });
   $("go-back").addEventListener("click", function () { closeTile(true); });
   $("go-put").addEventListener("click", function () { closeTile(false); });
+  $("st-next").addEventListener("click", next); $("st-prev").addEventListener("click", prev);
   $("unplay").addEventListener("click", function () { if (confirm("Bring every number back to full color?")) { st.played = []; publish(); renderBoard(); } });
   $("ck-go").addEventListener("click", clockToggle); $("ck-reset").addEventListener("click", clockReset);
   $("p-start").addEventListener("click", function () { pollStart(); }); $("p-close").addEventListener("click", pollLock);
@@ -687,8 +1255,13 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   }
   function stamp(ts) { var d = new Date(ts); return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) + " " + two(d.getHours()) + ":" + two(d.getMinutes()); }
   $("csv").addEventListener("click", function () {
-    var rows = [["Name"].concat(QUESTIONS.map(function (q) { return q.label; })).concat(["When"])];
-    Object.keys(store.surveys).forEach(function (k) { var s = store.surveys[k]; rows.push([s.name].concat(QUESTIONS.map(function (q) { return s.a[q.id] || ""; })).concat([stamp(s.ts)])); });
+    /* One row per phone: the entry survey, then the exit survey. */
+    var rows = [["Name"].concat(QUESTIONS.map(function (q) { return q.label; })).concat(["When"]).concat(XQ.map(function (q) { return "Exit: " + q.label; })).concat(XQ.length ? ["Exit when"] : [])], ids = {};
+    Object.keys(store.surveys).concat(Object.keys(store.exits)).forEach(function (k) { ids[k] = 1; });
+    Object.keys(ids).forEach(function (k) {
+      var s = has(store.surveys, k) ? store.surveys[k] : null, x = has(store.exits, k) ? store.exits[k] : null;
+      rows.push([(s || x).name].concat(QUESTIONS.map(function (q) { return s ? s.a[q.id] || "" : ""; })).concat([s ? stamp(s.ts) : ""]).concat(XQ.map(function (q) { return x ? x.a[q.id] || "" : ""; })).concat(XQ.length ? [x ? stamp(x.ts) : ""] : []));
+    });
     download("survey-" + store.room + ".csv", rows);
   });
   $("csv2").addEventListener("click", function () {
@@ -696,9 +1269,14 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
     store.log.forEach(function (m) { rows.push([m.name, m.text, m.tag || "During the show", stamp(m.ts)]); });
     download("questions-" + store.room + ".csv", rows);
   });
+  $("csv3").addEventListener("click", function () {
+    var rows = [["When", "Room", "Players", "Start", "Bets", "Odds %", "Seconds", "Went broke", "Lost money", "Made money", "Typical finish", "Best finish", "Best player", "Bet it all at least once", "Of those, went broke"].concat(BK.map(function (b) { return b[0]; }))];
+    ruinAll().forEach(function (x) { rows.push([stamp(x.at), x.room, x.n, x.start, x.bets, x.odds, x.secs, x.broke, x.down, x.up, x.med, x.best, x.bestName, x.allin, x.allinBroke].concat(Array.isArray(x.bk) ? x.bk : [])); });
+    download("risk-of-ruin-record.csv", rows);
+  });
   $("newshow").addEventListener("click", function () {
-    if (!confirm("Start a new show?\n\nThis ends the current one on every phone, makes a new room code, and wipes this show's players, survey answers, and messages from this laptop. Download the two CSVs first if you want to keep them.")) return;
-    ending = true; net.end(); store = fresh(); flushSave();
+    if (!confirm("Start a new show?\n\nThis ends the current one on every phone, makes a new room code, and wipes this show's players, survey answers, and messages from this laptop. Download the CSVs first if you want to keep them. The Risk of Ruin record is kept.")) return;
+    ending = true; stopReveal(); net.end(); store = fresh(); flushSave();
     setTimeout(function () { location.reload(); }, 950);
   });
   (function staleNote() {
@@ -708,7 +1286,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
 
   /* Keys. After any click or menu choice the control lets go of the keyboard, so typing a number never changes a setting. */
   $("bar").addEventListener("click", function (e) { if (e.target.tagName === "BUTTON" || e.target.tagName === "A") e.target.blur(); });
-  function barSize() { document.documentElement.style.setProperty("--bar", barH() + "px"); fitLobby(); fitCard(); }
+  function barSize() { document.documentElement.style.setProperty("--bar", barH() + "px"); fitLobby(); fitCard(); if (!card.hidden) fitCardText(); }
   function barToggle() { var b = $("bar"); b.hidden = !b.hidden; $("hint").hidden = !b.hidden; closePop(); barSize(); }
   $("hint").addEventListener("click", barToggle); $("bar-hide").addEventListener("click", barToggle);
   var typed = "", typedT = null, DIGITS = String(S.TILES.reduce(function (m, t) { return Math.max(m, t[0]); }, 0)).length;
@@ -721,6 +1299,9 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
     if (k === "Enter" && typed) { e.preventDefault(); clearTimeout(typedT); var n = Number(typed); typed = ""; showTyped(); openTile(n); return; }
     if (k === "Escape") { if (popFor) closePop(); else if (typed) { typed = ""; showTyped(); } else if (!$("inbox").hidden || !$("remote").hidden) drawer(); else closeTile(true); return; }
     if (k === "Backspace") { e.preventDefault(); if (typed) { typed = typed.slice(0, -1); showTyped(); } else closeTile(false); return; }
+    /* A clicker's forward and back buttons send the arrow keys or Page Down and Page Up. */
+    if (k === "ArrowRight" || k === "PageDown") { if (tag === "INPUT") return; e.preventDefault(); next(); return; }
+    if (k === "ArrowLeft" || k === "PageUp") { if (tag === "INPUT") return; e.preventDefault(); prev(); return; }
     if (k === " ") { if (tag === "BUTTON" || tag === "A") return; e.preventDefault(); flip(); return; }
     k = k.toLowerCase();
     /* Only harmless things get a letter key. Nothing that changes the show can be set off by a stray keypress. */
