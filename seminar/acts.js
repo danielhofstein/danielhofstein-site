@@ -203,6 +203,79 @@
       { k: "ask", q: "Leverage, or no leverage?", opts: ["Leverage", "No leverage"] }
     ] },
 
+    /* The five topics below were built on 2026-12-24 at Daniel's request. His pages for them are blank, so every step is a
+       DRAFT by Claude for him to rewrite, reorder, or cut. */
+    luck: { steps: [
+      { k: "slide", h: "It's bad luck to be superstitious.", sub: "Lucky socks, hot streaks, and stocks that are \"due.\"",
+        note: "DRAFT. Your page for this one is blank. Everything here is a first pass built from your teaser." },
+      { k: "ask", secs: 30, q: "A fair coin lands heads five times in a row. What are the odds the next flip is heads?", opts: ["Less than 50%. Tails is due.", "50%", "More than 50%. Heads is hot."], right: 1,
+        why: "The coin has no memory. Five heads in a row happens about 1 time in 32, and the sixth flip is still 50/50.",
+        note: "DRAFT. 0.5 to the fifth power is 1/32." },
+      { k: "ask", secs: 30, q: "A stock has fallen five days in a row. It is...", opts: ["Due for a bounce", "Going to keep falling", "Neither. The streak tells you nothing."], right: 2,
+        why: "Yesterday's price moves don't tell you tomorrow's. A streak is something we notice afterward.",
+        note: "DRAFT. This is the standard teaching point, and it is a simplification: studies find small momentum and reversal effects over some periods, too small and unreliable to plan on. Say it your way." },
+      { k: "slide", build: true, kicker: "How to tell a pattern from a coincidence", lines: ["Is there a reason it should happen?", "Did someone call it before it happened?", "Does it keep working on new data?"], punch: "If not, it's luck.",
+        note: "DRAFT. Three tests, yours to replace." },
+      { k: "results", h: "Results" }
+    ] },
+
+    g24: { steps: [
+      { k: "slide", build: true, kicker: "Ask the room", h: "What is the one investment with a guaranteed return?", punch: "Paying off your credit card.",
+        note: "DRAFT. Your page for this one is blank. The reveal follows the old rehearsal script for this topic." },
+      { k: "slide", build: true, kicker: "The math", h: "A $5,000 balance at 24%.", lines: ["Costs you $1,200 a year in interest.", "Pay it off, and you keep $1,200 a year.", "That's 24% on your $5,000. Guaranteed."],
+        note: "DRAFT. $5,000 x 24% = $1,200. Where 24% comes from, checked December 2026: LendingTree's average rate on new card offers was 24.00%. Other measures are lower: Bankrate's average was 19.77% and the Federal Reserve's was 21.19% (August 2026). If someone challenges the 24, that's the answer." },
+      { k: "ask", secs: 30, q: "You have $5,000 in cash and a $5,000 card balance at 24%. What do you do?", opts: ["Invest the cash in the stock market", "Pay off the card", "Half and half"], right: 1,
+        why: "The market might earn 7% to 10% in a good year. The card costs 24% every year, no matter what.",
+        note: "DRAFT. This leaves out an emergency fund on purpose, to keep it to one idea. The Proper Order for Building Wealth is where that goes." },
+      { k: "slide", h: "No stock, no fund, and no advisor can promise you 24%.", punch: "Your credit card already did." , note: "DRAFT closer." }
+    ] },
+
+    whats: { steps: [
+      { k: "slide", h: "What's what!?", sub: "Stocks, brokerages, and index funds.",
+        note: "DRAFT. Your page for this one is blank. Three questions in the same format as You're Just My Type, then one summary slide." },
+      { k: "ask", secs: 20, q: "This one is a piece of a company. Own it, and you own a share of the profits.", opts: ["A stock", "A brokerage", "An index fund"], right: 0, why: "A stock. What you own." },
+      { k: "ask", secs: 20, q: "This one is the account where your investments live. It's the store, not the product.", opts: ["A stock", "A brokerage", "An index fund"], right: 1, why: "A brokerage. Where it lives. Schwab, Fidelity, and Vanguard are brokerages." },
+      { k: "ask", secs: 20, q: "This one is a single purchase that owns a little of hundreds of companies.", opts: ["A stock", "A brokerage", "An index fund"], right: 2, why: "An index fund. How to own a little of everything." },
+      { k: "slide", build: true, lines: ["A stock: what you own.", "A brokerage: where it lives.", "An index fund: how to own a little of everything."],
+        note: "DRAFT. The three lines are from your teaser on the menu." },
+      { k: "results", h: "Results" }
+    ] },
+
+    onepct: { steps: [
+      { k: "slide", h: "The 1% that eats your money.", sub: "Is hiring an advisor worthwhile?",
+        note: "DRAFT. Your page for this one is blank." },
+      { k: "ask", secs: 30, q: "You invest $500 a month for 40 years and earn 7%. An advisor charges 1% of your balance each year. How much of your ending balance does the fee eat?", opts: ["About 1%", "About 10%", "About 25%", "About 50%"], right: 2,
+        why: "About a quarter. A 1% fee turns your 7% into 6%, every year, for 40 years.",
+        note: "DRAFT. $500 a month for 40 years, compounded monthly, no taxes: about $1,312,000 at 7% and about $996,000 at 6%. The gap is about $317,000, which is 24% of the 7% total. Computed 2026-12-24." },
+      { k: "table", build: true, h: "$500 a month for 40 years", head: ["", "Ends with"],
+        rows: [["You put in", "$240,000"], ["At 7%, no fee", "$1,312,000"], ["At 7%, minus a 1% fee", "$996,000"]], foot: ["The fee", "$317,000"],
+        note: "DRAFT. Rounded to the nearest thousand. The fee line is more than everything you put in." },
+      { k: "ask", secs: 30, q: "So, is hiring an advisor worthwhile?", opts: ["Yes", "No", "It depends"],
+        note: "DRAFT. Left unscored so the room argues. One line you could land on: an advisor is worth it if they keep you from one big mistake, such as selling everything in a crash. Flat-fee and hourly advisors also exist." },
+      { k: "slide", h: "The question isn't whether 1% is a lot.", punch: "It's what you get for a quarter of your money.", note: "DRAFT closer." }
+    ] },
+
+    order: { steps: [
+      { k: "slide", h: "The proper order for building wealth.", sub: "A discussion.",
+        note: "DRAFT. Your page for this one is blank and you have not given your order yet. The order on the next slides is the one most often taught, not yours. Replace it with yours." },
+      { k: "ask", secs: 30, q: "You have an extra $500 this month. What comes first?", opts: ["Pay down the credit card", "Get the employer match", "Build a small cash cushion", "Buy an index fund"],
+        note: "DRAFT. Left unscored so the room argues before they see the order." },
+      { k: "slide", build: true, kicker: "One common order", lines: ["1. A small cash cushion.", "2. The full employer match.", "3. Pay off high-interest debt.", "4. Three to six months of expenses in cash.", "5. Roth IRA or HSA.", "6. Max out the retirement accounts.", "7. A regular brokerage account."],
+        note: "DRAFT, and not your order. This is the sequence most personal finance teachers give, with small differences between them. Reorder it to what you teach." },
+      { k: "slide", h: "Why this order?", punch: "Guaranteed returns first. Free money second. Everything else after.",
+        note: "DRAFT. The match is an instant return on what you put in, and paying off a card is The Only Guaranteed 24%." }
+    ] },
+
+    /* These two need Daniel's own material. Their teasers say a game happens, and he has not said what it is. */
+    luckiest: { steps: [
+      { k: "slide", h: "The luckiest person in the room.", sub: "Let's play a game.",
+        note: "NOT BUILT. Your teaser says \"Let's play a game,\" and you have not said which game. Tell Claude the game and it gets built here. One idea, yours to take or leave: everyone stands and calls heads or tails, you flip, the losers sit, and you repeat until one person is left. Then ask the room whether that person is skilled." }
+    ] },
+    chips: { steps: [
+      { k: "slide", h: "Invest in chips, buy the dip!", sub: "You have to be in the room for this one.",
+        note: "NOT BUILT. Only you know what happens here. Tell Claude and it gets built." }
+    ] },
+
     freedom: { steps: [
       { k: "slide", h: "Freedom!", sub: "Ask any question. It's on your phone." }
     ] }

@@ -67,6 +67,8 @@ window.SEMINAR = {
      show starts with on that menu.
 
      ready     every topic that has its slides, questions, or game built. Add a key here when its topic is finished.
+     site      the 23 topics on the public home page since 2026-12-24, in his order. Eight of them are drafts or not
+               built yet (type, luck, g24, whats, onepct, order, luckiest, chips), so they stay off "ready".
      standard  Daniel's list of 2026-12-20, in his order. Numbers 1 to 22, 24, 27, and 30 are his. 23, 25, 26, 28, and
                29 were blank on his list.
 
@@ -74,6 +76,10 @@ window.SEMINAR = {
   MENUS: [
     { id: "ready", name: "Ready now", board: 15,
       keys: ["ruin", "trouble", "pay", "quick", "twenty", "rather", "drag", "double", "tjmaxx", "two", "speed", "fact", "shakes", "tricks", "freedom"] },
+    { id: "site", name: "Front page 23", board: 23,
+      keys: ["ruin", "trouble", "pay", "quick", "twenty", "rather", "drag", "type", "double", "tjmaxx",
+        "luck", "g24", "whats", "two", "speed", "fact", "onepct", "shakes", "tricks", "freedom",
+        "order", "luckiest", "chips"] },
     { id: "standard", name: "Standard", board: 20,
       keys: ["ruin", "trouble", "pay", "quick", "twenty", "rather", "drag", "type", "simple", "double",
         "tjmaxx", "luck", "g24", "whats", "two", "speed", "fact", "onepct", "shakes", "tricks",
