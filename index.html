@@ -85,7 +85,7 @@ section + section { border-top: 1px solid var(--rule); }
     <div class="hero-text">
       <p class="label">Personal finance speaker</p>
       <h1>The personal finance seminar where the audience picks the topics.</h1>
-      <p class="sub">Thirty numbers on a board and 60 minutes on the clock. Your audience calls a number, then plays a game, hears a story, or learns a framework. No two shows are the same.</p>
+      <p class="sub">Fifteen numbers on a board and 60 minutes on the clock. Your audience calls a number, then plays a game, hears a story, or learns a framework. No two shows are the same.</p>
       <a class="btn" href="https://calendar.app.google/34nNXvaNUgAk4H3YA" rel="noopener">Book a call</a>
       <p class="who">For conferences, trade shows, employers, colleges, and schools.</p>
     </div>
@@ -121,7 +121,7 @@ section + section { border-top: 1px solid var(--rule); }
 .board-note { font-size: 0.8125rem; color: #B9C4BC; }
 @keyframes bulbs { 50% { border-color: #FFF1BF; } }
 @media (prefers-reduced-motion: no-preference) { .board-box { animation: bulbs 1.4s steps(1) infinite; } }
-.board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; max-width: 26rem; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; max-width: 26rem; }
 .tile { aspect-ratio: 1 / 1; min-height: 2.75rem; padding: 0; border: 0; border-radius: 10px; background: var(--tile); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: clamp(1rem, 4.4vw, 1.3125rem); cursor: pointer; transform: rotate(var(--tilt, 0deg)); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); transition: transform 140ms ease; }
 .tile-more { grid-column: span 4; display: grid; place-items: center; border: 2px dashed #FFC94A; border-radius: 10px; color: #FFFFFF; font-family: var(--display); font-weight: 700; font-size: clamp(0.9375rem, 3.8vw, 1.125rem); }
 .tile:hover { transform: rotate(0deg) scale(1.12); }
@@ -150,7 +150,7 @@ section + section { border-top: 1px solid var(--rule); }
       <p class="label">The signature seminar</p>
       <h2>1000 Frameworks for Investing</h2>
       <p class="lede lede-head">We build the board. Your audience calls the show.</p>
-      <p class="lede">For each seminar, we handpick 30 financial frameworks, mini-games, and live acts to fit your audience. They call out a number to decide what comes next.</p>
+      <p class="lede">For each seminar, we handpick 15 financial frameworks, mini-games, and live acts to fit your audience. They call out a number to decide what comes next.</p>
       <p class="lede">We&rsquo;ve got 60 minutes. We&rsquo;ll run out of time before we run out of topics. So we tell the room, &ldquo;If there&rsquo;s one you&rsquo;d hate to miss, call it early.&rdquo;</p>
     </div>
     <div class="board-area">
@@ -159,7 +159,7 @@ section + section { border-top: 1px solid var(--rule); }
           <p class="board-cap">Pick a number!</p>
           <p class="clock" aria-hidden="true">60:00</p>
         </div>
-        <div class="board" id="board" role="group" aria-label="Sample board of 30 frameworks"></div>
+        <div class="board" id="board" role="group" aria-label="Sample board of 15 frameworks"></div>
         <p class="board-note">A sample board. Tap any number.</p>
       </div>
       <div class="menu">
@@ -189,7 +189,7 @@ section + section { border-top: 1px solid var(--rule); }
     </div>
     <ol class="steps">
       <li><strong>The bell.</strong><span>A volunteer rings the opening bell, and a countdown clock starts where everyone can see it.</span></li>
-      <li><strong>The board.</strong><span>Thirty numbers go up, handpicked for your audience. Somebody calls one out, and that&rsquo;s what we do next.</span></li>
+      <li><strong>The board.</strong><span>Fifteen numbers go up, handpicked for your audience. Somebody calls one out, and that&rsquo;s what we do next.</span></li>
       <li><strong>The game.</strong><span>Every number is a game, a story, or an act with one idea attached. People scan a QR code, answer on their phones, buzz in, vote, stand up, and play.</span></li>
       <li><strong>Encore or next.</strong><span>The room decides whether to go deeper or move on.</span></li>
       <li><strong>The bell, again.</strong><span>When the clock hits zero, I stop. Mid-sentence, if necessary.</span></li>
@@ -237,7 +237,7 @@ section + section { border-top: 1px solid var(--rule); }
 <section class="close" id="call">
   <div class="wrap">
     <h2>Tell me about the room.</h2>
-    <p>Tell me the event, the audience, and the date. In one short call, we&rsquo;ll figure out which 30 topics fit your crowd.</p>
+    <p>Tell me the event, the audience, and the date. In one short call, we&rsquo;ll figure out which 15 topics fit your crowd.</p>
     <p class="guarantee">People participate as much or as little as they like. And they will participate. I guarantee it.</p>
     <a class="btn" href="https://calendar.app.google/34nNXvaNUgAk4H3YA" rel="noopener">Book a call</a>
     <p class="alt">Prefer email? <a href="mailto:danielhofsteinspeaker@gmail.com">danielhofsteinspeaker@gmail.com</a></p>
@@ -260,36 +260,21 @@ section + section { border-top: 1px solid var(--rule); }
 (function () {
   var KIND = { own: "Own", time: "Time", nerve: "Nerve", rules: "Rules" };
   var TILES = [
-    [1, "own", "The Coin That Pays 60%", "Everyone gets $25 and a coin tilted in their favor. A surprising number go broke."],
-    [2, "own", "How to Think About a P/E Ratio", "Everything you need to know in one ratio?"],
-    [3, "own", "Pay Yourself First", "Savings that wait for what's left over get nothing. Move the money before you can spend it, and invest more every month."],
-    [4, "own", "Get Rich Quick: Ponzi Schemes, Sports Betting, and Twelve Percent, Guaranteed", "Three offers that sound great. The room hunts for the catch."],
+    [1, "own", "Risk of Ruin", "You get $100 and the odds in your favor. Maximize your winnings."],
+    [2, "own", "You Only Know Enough to Get in Trouble", "A few things you should consider before investing."],
+    [3, "own", "Pay Yourself First", "A one-minute rant."],
+    [4, "own", "Get Rich Quick", "Pick your poison."],
     [5, "own", "The 20-Year Retirement Plan", "What it takes to make work optional 20 years from today."],
     [6, "own", "Would You Rather?", "A mini-game show!"],
     [7, "own", "The Drag", "Why that triple-leveraged ETF may not be all it's cracked up to be."],
-    [8, "own", "Roth Versus Traditional", "Pay the tax now or pay it later. Retirement accounting explained."],
-    [9, "own", "Simple, Not Easy: Six-Pack Abs and a Million Dollars", "Everyone knows how to get both. Eat less, move more, spend less, invest more. Discuss."],
-    [10, "own", "The Rule of 72", "How to compound your money."],
-    [11, "own", "Should I Buy TJ Maxx Stock?", "You shop there, so should you own it? The room runs one real company through a few simple questions."],
-    [12, "own", "It's Bad Luck to Be Superstitious", "Lucky socks, hot streaks, and stocks that are \"due.\" How to tell a pattern from a coincidence."],
-    [13, "own", "The Only Guaranteed 24%", "The one investment with a guaranteed return."],
-    [14, "own", "Stocks, Brokerages, and Index Funds: What's What?", "Three terms everyone nods along to. What you own, where it lives, and how to own a little of everything."],
-    [15, "own", "$10 a Year, Forever", "One winner chooses."],
-    [16, "own", "Who Wants to Be a Millionaire?", "A mini-game show!"],
-    [17, "own", "You Only Know Enough to Get in Trouble", "A few things you should consider before investing."],
-    [18, "own", "The 1% That Eats Your Money", "Is hiring an advisor worthwhile?"],
-    [19, "own", "Twenty Business Ideas You Can Steal", "Exactly what it sounds like."],
-    [20, "own", "Learn to Count Cards in Five Minutes or Less", "Rule #1: don't get caught, and this never happened."],
-    [21, "own", "Price Is What You Pay, Value Is What You Get", "And advice from Warren Buffett."],
-    [22, "own", "The Proper Order for Building Wealth", "A discussion."],
-    [23, "own", "Fact or Fiction?", "Money claims you've heard your whole life. The room votes, then sees the numbers."],
-    [24, "own", "More Risk, Less Reward?", "How the risk/reward curve truly works."],
-    [25, "own", "A Tribute to the GOATs: Standing on the Shoulders of Giants", "The greatest investors in a few minutes each, and the handful of things they all agreed on."],
-    [26, "own", "You Only Have to Get Rich Once", "Charlie Munger's advice."],
-    [27, "own", "The Luckiest Person in the Room", "Let's play a game."],
-    [28, "own", "How to Save the World: Eliminate All Debt?", "What did the old world know that we've forgotten?"],
-    [29, "own", "The Retirement Account Menu: 401(k), 403(b), 457, and SEP", "Let's discuss the government and your employer."],
-    [30, "own", "Invest in Chips, Buy the Dip", "You have to be in the room for this one."]
+    [8, "own", "Double, Double!", "How to compound your money."],
+    [9, "own", "Should I Buy TJ Maxx Stock?", "You shop there, so should you own it? The room runs one real company through a few simple questions."],
+    [10, "own", "$2 a Year... Forever", "One winner chooses."],
+    [11, "own", "Speed Run", "Ten frameworks as fast as possible."],
+    [12, "own", "Fact or Fiction?", "Money claims you've heard your whole life. The room votes, then sees the numbers."],
+    [13, "own", "Shakespeare", "To invest or not to invest, that is the question!"],
+    [14, "own", "Tricks", "The known ways to beat a casino."],
+    [15, "own", "Freedom!", "Ask any question."]
   ];
   var board = document.getElementById("board");
   var menu = document.getElementById("menu");
