@@ -296,9 +296,9 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
 
 <script src="../seminar/vendor/qrcode.js?v=13"></script>
 <script src="../seminar/vendor/mqtt.min.js?v=13"></script>
-<script src="../seminar/topics.js?v=13"></script>
-<script src="../seminar/acts.js?v=13"></script>
-<script src="../seminar/net.js?v=13"></script>
+<script src="../seminar/topics.js?v=14"></script>
+<script src="../seminar/acts.js?v=14"></script>
+<script src="../seminar/net.js?v=14"></script>
 <script>
 (function () {
   "use strict";
@@ -760,7 +760,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
   function stepInfo() {
     if (!run) return null;
     var s = curStep(), title = typeof run.key === "number" ? (S.TILES[tileAt(run.key)] || [0, ""])[1] : SEGS[run.key].title;
-    return { t: clean(title, 60), p: stepLabel(), h: run.gate != null ? "Encore, or next?" : run.i < 0 ? "The title card" : stepHead(s), note: s && run.gate == null ? clean(s.note || "", 400) : "", secs: s && run.gate == null ? Number(s.secs) || 0 : 0, n: run.steps.length };
+    return { t: clean(title, 60), p: stepLabel(), h: run.gate != null ? "Encore, or retire it?" : run.i < 0 ? "The title card" : stepHead(s), note: s && run.gate == null ? clean(s.note || "", 400) : "", secs: s && run.gate == null ? Number(s.secs) || 0 : 0, n: run.steps.length };
   }
   function paintStepBar() { var on = !!(run && run.steps.length); $("st-prev").disabled = $("st-next").disabled = !on; $("st-pos").textContent = on ? stepLabel() : run ? "No steps yet" : ""; }
   function stepDirty() { if (!stepRaf) stepRaf = requestAnimationFrame(function () { stepRaf = 0; if (run && run.gate == null) { var s = curStep(); if (s && (s.k === "ruin" || s.k === "room" || s.k === "results" || s.k === "ruinlog")) renderStep(); } }); }
@@ -773,7 +773,7 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
     $("c-top").textContent = stepping ? stepInfo().t : "";
     renderPace(); box.textContent = "";
     if (!stepping) { fitCardText(); return; }
-    if (run.gate != null) { box.appendChild(el("h2", "s-h", "Encore, or next?")); box.appendChild(el("p", "s-sub", "Shout it out.")); }
+    if (run.gate != null) { box.appendChild(el("h2", "s-h", "Encore, or retire it?")); box.appendChild(el("p", "s-sub", "Shout it out.")); }
     else if (s.k === "slide") drawSlide(box, s);
     else if (s.k === "table") drawTable(box, s);
     else if (s.k === "ask" || s.k === "pick") drawAsk(box, s);
@@ -1059,8 +1059,8 @@ body.poll-many .p-row { font-size: 2.5vh; } body.poll-many .p-track { height: 3v
     var e = $("c-pace"), c = paceCounts(), need = Math.max(3, Math.ceil(count(store.people) / 2)), hot = c[2] >= need, on = !!run && (c[0] || c[1] || c[2]);
     e.hidden = !on; e.classList.toggle("hot", hot); e.textContent = "";
     if (!on) return;
-    if (hot) { e.textContent = "The room says next! " + c[2]; return; }
-    [["Slow down", c[0]], ["Speed up", c[1]], ["Next", c[2]]].forEach(function (x, i) { if (!x[1]) return; if (e.childNodes.length) e.appendChild(document.createTextNode(" \u00b7 ")); e.appendChild(document.createTextNode(x[0] + " ")); e.appendChild(el("b", "", String(x[1]))); });
+    if (hot) { e.textContent = "The room says retire it! " + c[2]; return; }
+    [["Slow down", c[0]], ["Speed up", c[1]], ["Retire it", c[2]]].forEach(function (x, i) { if (!x[1]) return; if (e.childNodes.length) e.appendChild(document.createTextNode(" \u00b7 ")); e.appendChild(document.createTextNode(x[0] + " ")); e.appendChild(el("b", "", String(x[1]))); });
   }
   function paceDirty() { if (!paceRaf) paceRaf = requestAnimationFrame(function () { paceRaf = 0; renderPace(); pushSide(); }); }
   setInterval(function () { if (count(pace)) paceDirty(); }, 5000);             /* Slow down and Speed up fade after a minute and a half */

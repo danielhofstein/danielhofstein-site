@@ -289,7 +289,7 @@
       { k: "slide", h: "About me, and this project." },
       { k: "slide", h: "The menu.", sub: "{numbers} numbers. You call the show." },
       { k: "slide", build: true, h: "How to play",
-        lines: ["A {mins}-minute timer.", "Start. Stop. Shout.", "Your controller: slow down, speed up, next topic, or ask a question.", "The prize: $2 a year, forever. Or a lump sum today. You name the amount. I choose between the two.", "Five winners throughout the day. One game at the end between them."] }
+        lines: ["A {mins}-minute timer.", "Start. Stop. Shout.", "Your controller: slow down, speed up, retire it, or ask a question.", "The prize: $2 a year, forever. Or a lump sum today. You name the amount. I choose between the two.", "Five winners throughout the day. One game at the end between them."] }
     ] },
     finale: { title: "The $2 Winner Game", steps: null },   /* filled from the $2 topic below */
     thanks: { title: "Thank you", steps: [
